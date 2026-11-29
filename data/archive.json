@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-11-29",
+    "top_headline": "College Board confirms data breach after unauthorized password changes",
+    "total_incidents": 7,
+    "critical_threats": 0,
+    "overall_threat_level": "NOMINAL (LEVEL BLUE)"
+  },
+  {
     "date": "2026-11-28",
     "top_headline": "Unpatched Cacti zero-day with public PoC gives remote code execution",
     "total_incidents": 10,
