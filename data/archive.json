@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-01",
+    "top_headline": "Canada says AI-driven attack breached its export permit system",
+    "total_incidents": 10,
+    "critical_threats": 0,
+    "overall_threat_level": "GUARDED (LEVEL YELLOW)"
+  },
+  {
     "date": "2026-11-30",
     "top_headline": "Boston Scientific Data Breach Exposes 177,000 People",
     "total_incidents": 10,
