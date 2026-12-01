@@ -1,11 +1,11 @@
 {
   "date": "2026-12-01",
-  "generated_at": "2026-12-01 19:56:48 UTC",
+  "generated_at": "2026-12-01 20:28:13 UTC",
   "metrics": {
     "total_incidents": 10,
     "critical_threats": 0,
-    "high_threats": 3,
-    "medium_threats": 7,
+    "high_threats": 2,
+    "medium_threats": 8,
     "low_threats": 0,
     "unique_cves_count": 1,
     "unique_cves": [
@@ -13,11 +13,10 @@
     ],
     "top_affected_vendors": [
       "Google",
-      "AWS",
       "Apple"
     ],
-    "overall_threat_level": "GUARDED (LEVEL YELLOW)",
-    "threat_badge": "HIGH SURGE"
+    "overall_threat_level": "NOMINAL (LEVEL BLUE)",
+    "threat_badge": "MODERATE"
   },
   "articles": [
     {
@@ -73,30 +72,30 @@
       "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Japan's largest power company JERA hacked, operations unaffected \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "easyDNS Data Breach Impacts Customer Information",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/easydns-data-breach-impacts-customer-information/",
-      "published_at": "2026-12-01T13:37:38+00:00",
-      "threat_category": "Data Breach",
-      "severity": "HIGH",
-      "severity_score": 8.2,
+      "title": "UK probes suspected AI-powered cyberattack on pensions department",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+      "published_at": "2026-12-01T19:59:41+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
       ],
       "affected_vendors": [
-        "AWS"
+        "General Industry"
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "easyDNS Data Breach Impacts Customer Information. The exposed information includes AWS keys, names, contact details, limited billing data, and email password hashes.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting AWS. Further technical telemetry is developing.",
+      "executive_summary": "UK probes suspected AI-powered cyberattack on pensions department. The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: easyDNS Data Breach Impacts Customer Information \u2014 Impacting AWS. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: UK probes suspected AI-powered cyberattack on pensions department \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
       "title": "Anthropic cryptography disclosure draws backlash after RSA panic",
