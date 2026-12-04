@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-04",
+    "top_headline": "DoorDash discloses data breach caused by AI-powered cyberattack",
+    "total_incidents": 10,
+    "critical_threats": 0,
+    "overall_threat_level": "GUARDED (LEVEL YELLOW)"
+  },
+  {
     "date": "2026-12-03",
     "top_headline": "Osaic Wealth data breach impacts personal info of 3.3 million people",
     "total_incidents": 10,
