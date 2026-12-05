@@ -1,36 +1,62 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05 11:13:13 UTC",
+  "generated_at": "2026-12-05 11:31:06 UTC",
   "metrics": {
     "total_incidents": 10,
     "critical_threats": 0,
-    "high_threats": 1,
-    "medium_threats": 9,
+    "high_threats": 0,
+    "medium_threats": 10,
     "low_threats": 0,
-    "unique_cves_count": 3,
+    "unique_cves_count": 4,
     "unique_cves": [
       "CVE-2026-114938",
       "CVE-2026-136858",
+      "CVE-2026-58072",
       "CVE-2026-80325"
     ],
     "top_affected_vendors": [
-      "Microsoft",
-      "Apple",
       "Google",
-      "Linux"
+      "Apple",
+      "Microsoft"
     ],
     "overall_threat_level": "ELEVATED (LEVEL ORANGE)",
     "threat_badge": "CRITICAL RISK"
   },
   "articles": [
     {
-      "title": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
-      "published_at": "2026-12-04T16:16:11+00:00",
-      "threat_category": "Nation-State/APT",
-      "severity": "HIGH",
-      "severity_score": 8.5,
+      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "published_at": "2026-12-05T11:17:01+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Google"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns. Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Google. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns \u2014 Impacting Google. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "The State of Cybersecurity in the Age of AI",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "published_at": "2026-12-05T11:16:48+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -40,14 +66,42 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin. Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024.",
+      "executive_summary": "The State of Cybersecurity in the Age of AI. Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change.",
       "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: The State of Cybersecurity in the Age of AI \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "published_at": "2026-12-05T11:04:59+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [
+        "CVE-2026-58072"
+      ],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks. The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
       "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
@@ -236,58 +290,6 @@
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
       "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Exposing a Vulnerable Keycloak Server to the Internet, (Fri, Dec 4th) \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "November's Outages Are a Resilience Wake-up Call",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cyber-risk/november-outages-resilience-wake-up-call",
-      "published_at": "2026-12-04T16:25:19+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "Microsoft"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "November's Outages Are a Resilience Wake-up Call. From the FAA to Microsoft, a month of major outages traces back to authorized changes gone wrong, exposing how fragile networks remain against their o.",
-      "technical_breakdown": "Analysis of incident reported by Dark Reading. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: November's Outages Are a Resilience Wake-up Call \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
-      "published_at": "2026-12-04T15:13:53+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "Linux"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities. Noteworthy stories that might have slipped under the radar: Nvidia chips tied to Iran satellite AI, Perplexity fends off AI attacker, OpenEMR exploitation, Gemini CLI flaw.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting Linux. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities \u2014 Impacting Linux. Immediate patching and log auditing recommended."
     }
   ]
 }
