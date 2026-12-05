@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-05",
+    "top_headline": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
+    "total_incidents": 10,
+    "critical_threats": 0,
+    "overall_threat_level": "ELEVATED (LEVEL ORANGE)"
+  },
+  {
     "date": "2026-12-04",
     "top_headline": "DoorDash discloses data breach caused by AI-powered cyberattack",
     "total_incidents": 10,
