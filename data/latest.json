@@ -1,21 +1,18 @@
 {
   "date": "2026-12-07",
-  "generated_at": "2026-12-07 12:10:13 UTC",
+  "generated_at": "2026-12-07 12:43:11 UTC",
   "metrics": {
     "total_incidents": 10,
-    "critical_threats": 3,
+    "critical_threats": 2,
     "high_threats": 2,
-    "medium_threats": 5,
+    "medium_threats": 6,
     "low_threats": 0,
-    "unique_cves_count": 3,
+    "unique_cves_count": 1,
     "unique_cves": [
-      "CVE-2026-129817",
-      "CVE-2026-139934",
-      "CVE-2026-145693"
+      "CVE-2026-139934"
     ],
     "top_affected_vendors": [
-      "Microsoft",
-      "Apache"
+      "Microsoft"
     ],
     "overall_threat_level": "ELEVATED (LEVEL ORANGE)",
     "threat_badge": "CRITICAL RISK"
@@ -76,34 +73,6 @@
       "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: Microsoft warns of Exchange Server zero-day exploited in attacks \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
     },
     {
-      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-      "published_at": "2026-12-07T06:16:21+00:00",
-      "threat_category": "0-Day & Exploit",
-      "severity": "CRITICAL",
-      "severity_score": 9.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "Microsoft"
-      ],
-      "cve_ids": [
-        "CVE-2026-145693"
-      ],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available. Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
-    },
-    {
       "title": "NRG Energy discloses data breach exposing customer information",
       "source": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
@@ -156,6 +125,32 @@
       "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
+      "title": "TeamViewer urges customers to patch max severity RCE chain",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+      "published_at": "2026-12-07T12:21:42+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "TeamViewer urges customers to patch max severity RCE chain. Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: TeamViewer urges customers to patch max severity RCE chain \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
       "title": "Mixpanel Resets Credentials in Response to Cyberattack",
       "source": "SecurityWeek",
       "url": "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/",
@@ -180,6 +175,32 @@
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
       "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Mixpanel Resets Credentials in Response to Cyberattack \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Poland\u2019s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
+      "published_at": "2026-12-07T11:39:40+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Poland\u2019s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware. Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political opponents, including himself and his family.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Poland\u2019s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
       "title": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
@@ -260,34 +281,6 @@
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
       "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256 \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
-      "published_at": "2026-12-07T05:42:14+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "Apache"
-      ],
-      "cve_ids": [
-        "CVE-2026-129817"
-      ],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned. Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Apache. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned \u2014 Impacting Apache. Immediate patching and log auditing recommended."
     }
   ]
 }
