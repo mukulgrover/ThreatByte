@@ -1,32 +1,116 @@
 {
-  "date": "2026-12-06",
-  "generated_at": "2026-12-06 11:25:35 UTC",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07 11:57:15 UTC",
   "metrics": {
     "total_incidents": 10,
-    "critical_threats": 0,
-    "high_threats": 0,
-    "medium_threats": 10,
+    "critical_threats": 3,
+    "high_threats": 2,
+    "medium_threats": 5,
     "low_threats": 0,
-    "unique_cves_count": 1,
+    "unique_cves_count": 3,
     "unique_cves": [
-      "CVE-2026-58072"
+      "CVE-2026-129817",
+      "CVE-2026-139934",
+      "CVE-2026-145693"
     ],
     "top_affected_vendors": [
-      "Google",
-      "Apple"
+      "Microsoft",
+      "Apache"
     ],
-    "overall_threat_level": "NOMINAL (LEVEL BLUE)",
-    "threat_badge": "MODERATE"
+    "overall_threat_level": "ELEVATED (LEVEL ORANGE)",
+    "threat_badge": "CRITICAL RISK"
   },
   "articles": [
     {
-      "title": "Mixpanel discloses new security breach impacting customers",
+      "title": "CISA warns of actively exploited Microsoft Azure vulnerability",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
-      "published_at": "2026-12-05T20:33:30+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+      "published_at": "2026-12-07T09:34:17+00:00",
+      "threat_category": "0-Day & Exploit",
+      "severity": "CRITICAL",
+      "severity_score": 9.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Microsoft"
+      ],
+      "cve_ids": [
+        "CVE-2026-139934"
+      ],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "CISA warns of actively exploited Microsoft Azure vulnerability. The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: CISA warns of actively exploited Microsoft Azure vulnerability \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+      "published_at": "2026-12-07T08:30:41+00:00",
+      "threat_category": "0-Day & Exploit",
+      "severity": "CRITICAL",
+      "severity_score": 9.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Microsoft"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Microsoft warns of Exchange Server zero-day exploited in attacks. On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: Microsoft warns of Exchange Server zero-day exploited in attacks \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "published_at": "2026-12-07T06:16:21+00:00",
+      "threat_category": "0-Day & Exploit",
+      "severity": "CRITICAL",
+      "severity_score": 9.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Microsoft"
+      ],
+      "cve_ids": [
+        "CVE-2026-145693"
+      ],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available. Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "NRG Energy discloses data breach exposing customer information",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+      "published_at": "2026-12-07T11:18:27+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -36,23 +120,23 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Mixpanel discloses new security breach impacting customers. Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems.",
+      "executive_summary": "NRG Energy discloses data breach exposing customer information. Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers.",
       "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Mixpanel discloses new security breach impacting customers \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: NRG Energy discloses data breach exposing customer information \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-      "published_at": "2026-12-05T19:29:11+00:00",
-      "threat_category": "Cloud & Supply Chain",
-      "severity": "MEDIUM",
-      "severity_score": 7.2,
+      "title": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+      "published_at": "2026-12-07T08:28:10+00:00",
+      "threat_category": "Nation-State/APT",
+      "severity": "HIGH",
+      "severity_score": 8.5,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -62,176 +146,20 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Anthropic, OpenAI confirm flaws in cryptography securing the internet. Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "executive_summary": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor. Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Anthropic, OpenAI confirm flaws in cryptography securing the internet \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "British Spy Chief Warns of AI\u2019s \u2018Catastrophic Risks\u2019 and Cyber Disruption Ahead",
+      "title": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
       "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/",
-      "published_at": "2026-12-05T18:48:22+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "British Spy Chief Warns of AI\u2019s \u2018Catastrophic Risks\u2019 and Cyber Disruption Ahead. She urged developers to open their labs and technologies to testing and keep humans involved in all key decisions.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: British Spy Chief Warns of AI\u2019s \u2018Catastrophic Risks\u2019 and Cyber Disruption Ahead \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
-      "published_at": "2026-12-05T18:12:30+00:00",
-      "threat_category": "Cloud & Supply Chain",
-      "severity": "MEDIUM",
-      "severity_score": 7.2,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing. Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
-      "published_at": "2026-12-05T17:28:53+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure. Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "GL.iNet admits using reverse shells on routers during breach response",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-      "published_at": "2026-12-05T15:05:15+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "GL.iNet admits using reverse shells on routers during breach response. GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: GL.iNet admits using reverse shells on routers during breach response \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
-      "published_at": "2026-12-05T11:17:01+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "Google"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns. Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Google. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns \u2014 Impacting Google. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "The State of Cybersecurity in the Age of AI",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
-      "published_at": "2026-12-05T11:16:48+00:00",
-      "threat_category": "Cloud & Supply Chain",
-      "severity": "MEDIUM",
-      "severity_score": 7.2,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "The State of Cybersecurity in the Age of AI. Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: The State of Cybersecurity in the Age of AI \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
-      "published_at": "2026-12-05T11:04:59+00:00",
+      "url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
+      "published_at": "2026-12-07T11:03:36+00:00",
       "threat_category": "Cloud & Supply Chain",
       "severity": "MEDIUM",
       "severity_score": 7.2,
@@ -243,23 +171,75 @@
         "General Industry"
       ],
       "cve_ids": [
-        "CVE-2026-58072"
+        "CVE-2026-139934"
       ],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks. The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "executive_summary": "CISA Adds Exploited Azure API Management Vulnerability to KEV. Tracked as CVE-2026-139934, the flaw could allow a remote, unauthorized attacker to perform operations with admin privileges.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: CISA Adds Exploited Azure API Management Vulnerability to KEV \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+      "title": "Critical PingIDM Vulnerabilities Exploited in Attacks",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
+      "published_at": "2026-12-07T10:49:47+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Critical PingIDM Vulnerabilities Exploited in Attacks. The flaws allow attackers to elevate their privileges and execute arbitrary scripts on the IDM server.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Critical PingIDM Vulnerabilities Exploited in Attacks \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
+      "published_at": "2026-12-07T09:35:00+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256. Anthropic and OpenAI say AI models uncovered flaws in the math behind existing cryptography as browser makers prepare to drop P-256.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256 \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
-      "published_at": "2026-12-05T05:55:22+00:00",
+      "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "published_at": "2026-12-07T05:42:14+00:00",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
       "severity_score": 6.5,
@@ -268,18 +248,46 @@
         "Critical Infrastructure"
       ],
       "affected_vendors": [
-        "Apple"
+        "Apache"
       ],
-      "cve_ids": [],
+      "cve_ids": [
+        "CVE-2026-129817"
+      ],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months. A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Apple. Further technical telemetry is developing.",
+      "executive_summary": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned. Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Apache. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months \u2014 Impacting Apple. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned \u2014 Impacting Apache. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+      "published_at": "2026-12-06T21:27:55+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers. An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to \"hack back\" and compromise the attacker's environment.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers \u2014 Impacting systems. Immediate patching and log auditing recommended."
     }
   ]
 }
