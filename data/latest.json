@@ -1,28 +1,31 @@
 {
-  "date": "2026-12-07",
-  "generated_at": "2026-12-07 12:43:11 UTC",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08 13:35:33 UTC",
   "metrics": {
     "total_incidents": 10,
     "critical_threats": 2,
-    "high_threats": 2,
-    "medium_threats": 6,
+    "high_threats": 1,
+    "medium_threats": 7,
     "low_threats": 0,
     "unique_cves_count": 1,
     "unique_cves": [
-      "CVE-2026-139934"
+      "CVE-2026-143532"
     ],
     "top_affected_vendors": [
-      "Microsoft"
+      "Google",
+      "Palo Alto",
+      "CrowdStrike",
+      "Linux"
     ],
     "overall_threat_level": "ELEVATED (LEVEL ORANGE)",
     "threat_badge": "CRITICAL RISK"
   },
   "articles": [
     {
-      "title": "CISA warns of actively exploited Microsoft Azure vulnerability",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
-      "published_at": "2026-12-07T09:34:17+00:00",
+      "title": "5 AI Attacks of 2026: What to Test on Your Website Now",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
+      "published_at": "2026-12-08T11:39:46+00:00",
       "threat_category": "0-Day & Exploit",
       "severity": "CRITICAL",
       "severity_score": 9.5,
@@ -31,52 +34,50 @@
         "Critical Infrastructure"
       ],
       "affected_vendors": [
-        "Microsoft"
-      ],
-      "cve_ids": [
-        "CVE-2026-139934"
-      ],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "CISA warns of actively exploited Microsoft Azure vulnerability. The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: CISA warns of actively exploited Microsoft Azure vulnerability \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-      "published_at": "2026-12-07T08:30:41+00:00",
-      "threat_category": "0-Day & Exploit",
-      "severity": "CRITICAL",
-      "severity_score": 9.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "Microsoft"
+        "General Industry"
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Microsoft warns of Exchange Server zero-day exploited in attacks. On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
+      "executive_summary": "5 AI Attacks of 2026: What to Test on Your Website Now. TL;DR AI agents did real operational work in 2026.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: Microsoft warns of Exchange Server zero-day exploited in attacks \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: 5 AI Attacks of 2026: What to Test on Your Website Now \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "NRG Energy discloses data breach exposing customer information",
+      "title": "CISA orders feds to mitigate exploited Exchange flaw by Thursday",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
-      "published_at": "2026-12-07T11:18:27+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/",
+      "published_at": "2026-12-08T11:35:20+00:00",
+      "threat_category": "0-Day & Exploit",
+      "severity": "CRITICAL",
+      "severity_score": 9.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "CISA orders feds to mitigate exploited Exchange flaw by Thursday. The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to mitigate an actively exploited Exchange Server flaw.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: CISA orders feds to mitigate exploited Exchange flaw by Thursday \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Australia Post discloses data breach affecting 5 million customers",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
+      "published_at": "2026-12-08T09:57:06+00:00",
       "threat_category": "Data Breach",
       "severity": "HIGH",
       "severity_score": 8.2,
@@ -89,72 +90,20 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "NRG Energy discloses data breach exposing customer information. Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers.",
+      "executive_summary": "Australia Post discloses data breach affecting 5 million customers. Australia Post has disclosed a data breach after attackers stole the data of 5 million customers and 335,000 current and former employees.",
       "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: NRG Energy discloses data breach exposing customer information \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Australia Post discloses data breach affecting 5 million customers \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
-      "published_at": "2026-12-07T08:28:10+00:00",
-      "threat_category": "Nation-State/APT",
-      "severity": "HIGH",
-      "severity_score": 8.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor. Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "TeamViewer urges customers to patch max severity RCE chain",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
-      "published_at": "2026-12-07T12:21:42+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "TeamViewer urges customers to patch max severity RCE chain. Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: TeamViewer urges customers to patch max severity RCE chain \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Mixpanel Resets Credentials in Response to Cyberattack",
+      "title": "HashiCorp Restricts Software Releases Following Cyberattack",
       "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/",
-      "published_at": "2026-12-07T12:00:38+00:00",
+      "url": "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/",
+      "published_at": "2026-12-08T13:29:32+00:00",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
       "severity_score": 6.5,
@@ -167,20 +116,20 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Mixpanel Resets Credentials in Response to Cyberattack. Hackers exploited a vulnerability in third-party, open source software to access its systems.",
+      "executive_summary": "HashiCorp Restricts Software Releases Following Cyberattack. Attackers abused two HashiCorp bot accounts to steal secrets, including credentials that could be used to sign and ship releases.",
       "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Mixpanel Resets Credentials in Response to Cyberattack \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: HashiCorp Restricts Software Releases Following Cyberattack \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Poland\u2019s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
-      "published_at": "2026-12-07T11:39:40+00:00",
+      "title": "Cybersecurity M&A Roundup: 31 Deals Announced in November 2026",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/cybersecurity-ma-roundup-31-deals-announced-in-november-2026/",
+      "published_at": "2026-12-08T11:53:13+00:00",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
       "severity_score": 6.5,
@@ -189,55 +138,56 @@
         "Critical Infrastructure"
       ],
       "affected_vendors": [
-        "General Industry"
+        "Palo Alto",
+        "CrowdStrike"
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Poland\u2019s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware. Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political opponents, including himself and his family.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "executive_summary": "Cybersecurity M&A Roundup: 31 Deals Announced in November 2026. CrowdStrike, Palo Alto Networks, IBM, Cogent and Cohere announced significant cybersecurity deals.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting Palo Alto, CrowdStrike. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Poland\u2019s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Cybersecurity M&A Roundup: 31 Deals Announced in November 2026 \u2014 Impacting Palo Alto, CrowdStrike. Immediate patching and log auditing recommended."
     },
     {
-      "title": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
-      "published_at": "2026-12-07T11:03:36+00:00",
-      "threat_category": "Cloud & Supply Chain",
+      "title": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+      "published_at": "2026-12-08T11:20:18+00:00",
+      "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
-      "severity_score": 7.2,
+      "severity_score": 6.5,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
       ],
       "affected_vendors": [
-        "General Industry"
+        "Linux"
       ],
       "cve_ids": [
-        "CVE-2026-139934"
+        "CVE-2026-143532"
       ],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "CISA Adds Exploited Azure API Management Vulnerability to KEV. Tracked as CVE-2026-139934, the flaw could allow a remote, unauthorized attacker to perform operations with admin privileges.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "executive_summary": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw. A nine-year-old flaw in the Linux kernel allows an unprivileged local user to take over a TCP port that another user's service is listening on, so new connections intended for that service reach the attacker instead.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Linux. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: CISA Adds Exploited Azure API Management Vulnerability to KEV \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw \u2014 Impacting Linux. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Critical PingIDM Vulnerabilities Exploited in Attacks",
+      "title": "South Korean Battery Maker LG Energy Solution Resumes Production Following Cyberattack",
       "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
-      "published_at": "2026-12-07T10:49:47+00:00",
-      "threat_category": "Cloud & Supply Chain",
+      "url": "https://www.securityweek.com/south-korean-battery-maker-lg-energy-solution-resumes-production-following-cyberattack/",
+      "published_at": "2026-12-08T10:50:20+00:00",
+      "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
-      "severity_score": 7.2,
+      "severity_score": 6.5,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -247,23 +197,75 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Critical PingIDM Vulnerabilities Exploited in Attacks. The flaws allow attackers to elevate their privileges and execute arbitrary scripts on the IDM server.",
+      "executive_summary": "South Korean Battery Maker LG Energy Solution Resumes Production Following Cyberattack. LG Energy Solution, which supplies major automakers such as Tesla and General Motors, said in proactively took systems offline after detecting an \u201cexternal cyberattack\u201d.",
       "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Critical PingIDM Vulnerabilities Exploited in Attacks \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: South Korean Battery Maker LG Energy Solution Resumes Production Following Cyberattack \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
-      "published_at": "2026-12-07T09:35:00+00:00",
-      "threat_category": "Cloud & Supply Chain",
+      "title": "Google Releases Android 18 Beta 1 With NFC Relay Attack Protections and Rust PNG Codec",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html",
+      "published_at": "2026-12-08T10:49:13+00:00",
+      "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
-      "severity_score": 7.2,
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Google"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Google Releases Android 18 Beta 1 With NFC Relay Attack Protections and Rust PNG Codec. Google has previewed the next major iteration of Android, outlining changes for contactless payments and a Rust-based PNG codec in its Skia 2D graphics library.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Google. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Google Releases Android 18 Beta 1 With NFC Relay Attack Protections and Rust PNG Codec \u2014 Impacting Google. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Researcher Earns $75,000 for Google.com Vulnerability",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/researcher-earns-75000-for-google-com-vulnerability/",
+      "published_at": "2026-12-08T10:40:24+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Google"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Researcher Earns $75,000 for Google.com Vulnerability. A server-side template injection bug allowed the researcher to execute code and potentially access internal Google services.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting Google. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Researcher Earns $75,000 for Google.com Vulnerability \u2014 Impacting Google. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Nestle Investigating Potential Cyberattack as Hackers Claim Data Theft",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/",
+      "published_at": "2026-12-08T10:30:19+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -273,14 +275,14 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256. Anthropic and OpenAI say AI models uncovered flaws in the math behind existing cryptography as browser makers prepare to drop P-256.",
+      "executive_summary": "Nestle Investigating Potential Cyberattack as Hackers Claim Data Theft. Two hacking groups have claimed the theft of more than 987,000 employee and partner records from the company.",
       "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256 \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Nestle Investigating Potential Cyberattack as Hackers Claim Data Theft \u2014 Impacting systems. Immediate patching and log auditing recommended."
     }
   ]
 }
