@@ -1,11 +1,11 @@
 {
   "date": "2026-12-15",
-  "generated_at": "2026-12-15 22:11:47 UTC",
+  "generated_at": "2026-12-15 22:40:19 UTC",
   "metrics": {
     "total_incidents": 10,
     "critical_threats": 0,
-    "high_threats": 2,
-    "medium_threats": 8,
+    "high_threats": 1,
+    "medium_threats": 9,
     "low_threats": 0,
     "unique_cves_count": 0,
     "unique_cves": [],
@@ -44,30 +44,30 @@
       "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Hackers breach Redsys payment gateway, 500,000 credit cards exposed \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Trend Micro discloses data breach after NemesIIS attacks",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
-      "published_at": "2026-12-15T16:00:30+00:00",
-      "threat_category": "Data Breach",
-      "severity": "HIGH",
-      "severity_score": 8.2,
+      "title": "Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
+      "published_at": "2026-12-15T22:06:45+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
       ],
       "affected_vendors": [
-        "Microsoft"
+        "General Industry"
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Trend Micro discloses data breach after NemesIIS attacks. Cybersecurity company Trend Micro warns it suffered a data breach after threat actors exploited the widely targeted Microsoft IIS NemesIIS vulnerability to steal customer information, including partner portal credentials.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
+      "executive_summary": "Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain. Attackers used an Artex-like offensive framework to revise and redistribute credential-stealing malware seven times in less than two hours, affecting .",
+      "technical_breakdown": "Analysis of incident reported by Dark Reading. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Trend Micro discloses data breach after NemesIIS attacks \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
       "title": "'SoftSeal' Flaw Let Hackers Spoof 100+ Brands via Microsoft 365",
