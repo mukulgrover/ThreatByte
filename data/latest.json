@@ -1,33 +1,31 @@
 {
-  "date": "2026-12-16",
-  "generated_at": "2026-12-16 13:58:22 UTC",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17 08:45:32 UTC",
   "metrics": {
     "total_incidents": 10,
-    "critical_threats": 0,
-    "high_threats": 0,
-    "medium_threats": 10,
+    "critical_threats": 1,
+    "high_threats": 3,
+    "medium_threats": 6,
     "low_threats": 0,
-    "unique_cves_count": 2,
+    "unique_cves_count": 1,
     "unique_cves": [
-      "CVE-2026-120017",
-      "CVE-2026-151084"
+      "CVE-2026-142383"
     ],
     "top_affected_vendors": [
-      "SAP",
-      "Microsoft"
+      "Fortinet"
     ],
-    "overall_threat_level": "NOMINAL (LEVEL BLUE)",
-    "threat_badge": "MODERATE"
+    "overall_threat_level": "GUARDED (LEVEL YELLOW)",
+    "threat_badge": "HIGH SURGE"
   },
   "articles": [
     {
-      "title": "Oracle Patches 797 Vulnerabilities With December 2026 CSPU",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/",
-      "published_at": "2026-12-16T13:05:45+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
+      "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+      "published_at": "2026-12-17T07:14:15+00:00",
+      "threat_category": "0-Day & Exploit",
+      "severity": "CRITICAL",
+      "severity_score": 9.5,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -37,23 +35,23 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Oracle Patches 797 Vulnerabilities With December 2026 CSPU. Oracle rolled out 305 new security patches, including one for Oracle24Shell, a critical Database flaw lingering for 24 years.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "executive_summary": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data. Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Oracle Patches 797 Vulnerabilities With December 2026 CSPU \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Webinar: How browser-based attacks bypass traditional security defenses",
+      "title": "US Justice Department confirms cyberattack amid AI hacking wave",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/webinar-how-browser-based-attacks-bypass-traditional-security-defenses/",
-      "published_at": "2026-12-16T13:01:09+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
+      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+      "published_at": "2026-12-17T01:34:34+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -63,206 +61,72 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Webinar: How browser-based attacks bypass traditional security defenses. Join BleepingComputer and Nord Security for a live webinar exploring how browser-based attacks bypass traditional EDR and SSE defenses, and how organizations can better protect their users, sessions, and credentials.",
+      "executive_summary": "US Justice Department confirms cyberattack amid AI hacking wave. The U.S.",
       "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Webinar: How browser-based attacks bypass traditional security defenses \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: US Justice Department confirms cyberattack amid AI hacking wave \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "$1 Billion Funding Round Lifts Cyera Valuation to $20 Billion",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/1-billion-funding-round-lifts-cyera-valuation-to-20-billion/",
-      "published_at": "2026-12-16T13:00:23+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "$1 Billion Funding Round Lifts Cyera Valuation to $20 Billion. The data security company has raised $2.4 billion this year and plans to accelerate its expansion in AI agent security.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: $1 Billion Funding Round Lifts Cyera Valuation to $20 Billion \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Trend Micro Hacked via NemesIIS Vulnerability",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/trend-micro-hacked-via-nemesiis-vulnerability/",
-      "published_at": "2026-12-16T12:30:20+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Trend Micro Hacked via NemesIIS Vulnerability. Attackers exploited NemesIIS on one of Trend Micro\u2019s IIS servers to steal partner portal usernames, passwords and contact details.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Trend Micro Hacked via NemesIIS Vulnerability \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Rebuild the planet",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/rebuild-planet.html",
-      "published_at": "2026-12-16T11:46:04+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Rebuild the planet. For the last twelve months, I\u2019ve worried that I was overestimating how fast this would change.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Rebuild the planet \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/",
-      "published_at": "2026-12-16T11:31:30+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents. Three major US insurers revealed intrusions this week, with MetLife and Athene reporting data exposure and Allstate blaming AI.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
-      "published_at": "2026-12-16T11:24:34+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [
-        "CVE-2026-151084"
-      ],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images. GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/",
-      "published_at": "2026-12-16T11:18:31+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "SAP"
-      ],
-      "cve_ids": [
-        "CVE-2026-120017"
-      ],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks. CVE-2026-120017 is a missing authentication bug that could allow unauthenticated attackers to fully compromise vulnerable systems.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting SAP. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks \u2014 Impacting SAP. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Governors of Missouri and Virginia Announce Actions Over Cyberattacks on Unemployment Systems",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/",
-      "published_at": "2026-12-16T11:08:31+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Governors of Missouri and Virginia Announce Actions Over Cyberattacks on Unemployment Systems. The cyberattacks across the country hit several states\u2019 unemployment insurance portals.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Governors of Missouri and Virginia Announce Actions Over Cyberattacks on Unemployment Systems \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Microsoft fixes Windows Hello issues caused by December updates",
+      "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/",
-      "published_at": "2026-12-16T10:54:04+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+      "published_at": "2026-12-16T22:32:21+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Luxury watchmaker OMEGA discloses data breach impacting customers. Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Luxury watchmaker OMEGA discloses data breach impacting customers \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Hostelworld data breach exposes guest bookings, contact details",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+      "published_at": "2026-12-16T21:37:40+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Hostelworld data breach exposes guest bookings, contact details. Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Hostelworld data breach exposes guest bookings, contact details \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+      "published_at": "2026-12-17T08:01:26+00:00",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
       "severity_score": 6.5,
@@ -271,18 +135,150 @@
         "Critical Infrastructure"
       ],
       "affected_vendors": [
-        "Microsoft"
+        "General Industry"
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Microsoft fixes Windows Hello issues caused by December updates. Microsoft has resolved a known issue that caused Windows Hello sign-in problems after installing the December 2026 Windows security updates.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
+      "executive_summary": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools. Hackers broke into a U.S.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Microsoft fixes Windows Hello issues caused by December updates \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "UAE, Saudi Institutions Targeted by Hackers for Hire",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/uae-saudi-institutions-hackers-hire",
+      "published_at": "2026-12-17T06:00:00+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "UAE, Saudi Institutions Targeted by Hackers for Hire. A mysterious threat group working on behalf of unknown clients is collecting data on Gulf region policies and investment strategies..",
+      "technical_breakdown": "Analysis of incident reported by Dark Reading. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: UAE, Saudi Institutions Targeted by Hackers for Hire \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Irregular Bags $200 Million at $1.5 Billion Valuation",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/irregular-bags-200-million-at-1-5-billion-valuation/",
+      "published_at": "2026-12-17T05:31:30+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Irregular Bags $200 Million at $1.5 Billion Valuation. The company will invest in more talent across its research and engineering teams, and in compute and training infrastructure.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Irregular Bags $200 Million at $1.5 Billion Valuation \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+      "published_at": "2026-12-17T05:16:22+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Fortinet"
+      ],
+      "cve_ids": [
+        "CVE-2026-142383"
+      ],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching. A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Fortinet. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching \u2014 Impacting Fortinet. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks",
+      "published_at": "2026-12-16T22:23:17+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks. Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit comple.",
+      "technical_breakdown": "Analysis of incident reported by Dark Reading. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Resy dining reservation service taken offline after security incident",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+      "published_at": "2026-12-16T20:46:03+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Resy dining reservation service taken offline after security incident. Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Resy dining reservation service taken offline after security incident \u2014 Impacting systems. Immediate patching and log auditing recommended."
     }
   ]
 }
