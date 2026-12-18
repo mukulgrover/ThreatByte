@@ -1,161 +1,35 @@
 {
-  "date": "2026-12-17",
-  "generated_at": "2026-12-17 09:17:46 UTC",
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18 08:39:44 UTC",
   "metrics": {
     "total_incidents": 10,
-    "critical_threats": 1,
+    "critical_threats": 0,
     "high_threats": 3,
-    "medium_threats": 6,
+    "medium_threats": 7,
     "low_threats": 0,
-    "unique_cves_count": 1,
+    "unique_cves_count": 3,
     "unique_cves": [
-      "CVE-2026-142383"
+      "CVE-2026-138442",
+      "CVE-2026-149556",
+      "CVE-2026-152654"
     ],
     "top_affected_vendors": [
-      "Fortinet"
+      "Microsoft",
+      "Linux",
+      "VMware"
     ],
-    "overall_threat_level": "GUARDED (LEVEL YELLOW)",
-    "threat_badge": "HIGH SURGE"
+    "overall_threat_level": "ELEVATED (LEVEL ORANGE)",
+    "threat_badge": "CRITICAL RISK"
   },
   "articles": [
     {
-      "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
-      "published_at": "2026-12-17T07:14:15+00:00",
-      "threat_category": "0-Day & Exploit",
-      "severity": "CRITICAL",
-      "severity_score": 9.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data. Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "US Justice Department confirms cyberattack amid AI hacking wave",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
-      "published_at": "2026-12-17T01:34:34+00:00",
-      "threat_category": "Data Breach",
-      "severity": "HIGH",
-      "severity_score": 8.2,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "US Justice Department confirms cyberattack amid AI hacking wave. The U.S.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: US Justice Department confirms cyberattack amid AI hacking wave \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
-      "published_at": "2026-12-16T22:32:21+00:00",
-      "threat_category": "Data Breach",
-      "severity": "HIGH",
-      "severity_score": 8.2,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Luxury watchmaker OMEGA discloses data breach impacting customers. Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Luxury watchmaker OMEGA discloses data breach impacting customers \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Hostelworld data breach exposes guest bookings, contact details",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
-      "published_at": "2026-12-16T21:37:40+00:00",
-      "threat_category": "Data Breach",
-      "severity": "HIGH",
-      "severity_score": 8.2,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Hostelworld data breach exposes guest bookings, contact details. Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Hostelworld data breach exposes guest bookings, contact details \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
-      "published_at": "2026-12-17T08:01:26+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools. Hackers broke into a U.S.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "UAE, Saudi Institutions Targeted by Hackers for Hire",
+      "title": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall",
       "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/uae-saudi-institutions-hackers-hire",
-      "published_at": "2026-12-17T06:00:00+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
+      "published_at": "2026-12-17T22:35:32+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -165,20 +39,72 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "UAE, Saudi Institutions Targeted by Hackers for Hire. A mysterious threat group working on behalf of unknown clients is collecting data on Gulf region policies and investment strategies..",
+      "executive_summary": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall. The healthcare giant is juggling cyber incidents across two separate divisions, which affect millions..",
       "technical_breakdown": "Analysis of incident reported by Dark Reading. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: UAE, Saudi Institutions Targeted by Hackers for Hire \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Abbott Suffers 14M+ Data Breach & Class 1 Device Recall \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Irregular Bags $200 Million at $1.5 Billion Valuation",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/irregular-bags-200-million-at-1-5-billion-valuation/",
-      "published_at": "2026-12-17T05:31:30+00:00",
+      "title": "What We Missed: Chinese Code Found in Air Force's Platform One",
+      "source": "Dark Reading",
+      "url": "https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one",
+      "published_at": "2026-12-17T21:30:07+00:00",
+      "threat_category": "Nation-State/APT",
+      "severity": "HIGH",
+      "severity_score": 8.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Microsoft"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "What We Missed: Chinese Code Found in Air Force's Platform One. In this video, Dark Reading editors discuss some of the news they didn't get a chance to cover, including a major breach at HashiCorp and a new warnin.",
+      "technical_breakdown": "Analysis of incident reported by Dark Reading. The threat involves attack vectors targeting Microsoft. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: What We Missed: Chinese Code Found in Air Force's Platform One \u2014 Impacting Microsoft. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Booking.com warns of third-party breach exposing ID verification data",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+      "published_at": "2026-12-17T20:19:23+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Booking.com warns of third-party breach exposing ID verification data. Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Booking.com warns of third-party breach exposing ID verification data \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "1Password links November security breach to fake job interview",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+      "published_at": "2026-12-18T08:13:51+00:00",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
       "severity_score": 6.5,
@@ -191,20 +117,20 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Irregular Bags $200 Million at $1.5 Billion Valuation. The company will invest in more talent across its research and engineering teams, and in compute and training infrastructure.",
-      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "executive_summary": "1Password links November security breach to fake job interview. 1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview.",
+      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Irregular Bags $200 Million at $1.5 Billion Valuation \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: 1Password links November security breach to fake job interview \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
-      "published_at": "2026-12-17T05:16:22+00:00",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "published_at": "2026-12-18T06:04:58+00:00",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
       "severity_score": 6.5,
@@ -213,26 +139,134 @@
         "Critical Infrastructure"
       ],
       "affected_vendors": [
-        "Fortinet"
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft. An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published yesterday.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "published_at": "2026-12-18T06:00:54+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Linux"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks. Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Linux. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks \u2014 Impacting Linux. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "published_at": "2026-12-18T05:21:43+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
       ],
       "cve_ids": [
-        "CVE-2026-142383"
+        "CVE-2026-138442"
       ],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching. A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Fortinet. Further technical telemetry is developing.",
+      "executive_summary": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution. ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching \u2014 Impacting Fortinet. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks",
-      "published_at": "2026-12-16T22:23:17+00:00",
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "published_at": "2026-12-18T05:21:26+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [
+        "CVE-2026-152654"
+      ],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability. SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "published_at": "2026-12-18T05:18:19+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "VMware"
+      ],
+      "cve_ids": [
+        "CVE-2026-149556"
+      ],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts. Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including four critical issues that could be exploited to execute arbitrary code on the system.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting VMware. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts \u2014 Impacting VMware. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Proactive Leadership Communication as Part of Incident Management, (Fri, Dec 18th)",
+      "source": "SANS Internet Storm Center",
+      "url": "https://isc.sans.edu/diary/rss/33636",
+      "published_at": "2026-12-18T01:04:20+00:00",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
       "severity_score": 6.5,
@@ -245,40 +279,14 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks. Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit comple.",
-      "technical_breakdown": "Analysis of incident reported by Dark Reading. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "executive_summary": "Proactive Leadership Communication as Part of Incident Management, (Fri, Dec 18th). If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out.",
+      "technical_breakdown": "Analysis of incident reported by SANS Internet Storm Center. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Insurance Sector's Cybersecurity Challenges Spiral Amid Spate of Attacks \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Resy dining reservation service taken offline after security incident",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
-      "published_at": "2026-12-16T20:46:03+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Resy dining reservation service taken offline after security incident. Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Resy dining reservation service taken offline after security incident \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Proactive Leadership Communication as Part of Incident Management, (Fri, Dec 18th) \u2014 Impacting systems. Immediate patching and log auditing recommended."
     }
   ]
 }

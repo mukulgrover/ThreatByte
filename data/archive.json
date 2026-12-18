@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-18",
+    "top_headline": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall",
+    "total_incidents": 10,
+    "critical_threats": 0,
+    "overall_threat_level": "ELEVATED (LEVEL ORANGE)"
+  },
+  {
     "date": "2026-12-17",
     "top_headline": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
     "total_incidents": 10,
