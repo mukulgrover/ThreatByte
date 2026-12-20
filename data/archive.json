@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-20",
+    "top_headline": "Russian Jailed in US for Role in ICS Hacking Spree",
+    "total_incidents": 10,
+    "critical_threats": 0,
+    "overall_threat_level": "NOMINAL (LEVEL BLUE)"
+  },
+  {
     "date": "2026-12-19",
     "top_headline": "Quest Diagnostics breach exposes health data of 2.45 million patients",
     "total_incidents": 10,
