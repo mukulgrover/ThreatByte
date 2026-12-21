@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-21",
+    "top_headline": "Konami Data Breach May Affect 2.2 Million Records",
+    "total_incidents": 6,
+    "critical_threats": 0,
+    "overall_threat_level": "NOMINAL (LEVEL BLUE)"
+  },
+  {
     "date": "2026-12-20",
     "top_headline": "Russian Jailed in US for Role in ICS Hacking Spree",
     "total_incidents": 10,
