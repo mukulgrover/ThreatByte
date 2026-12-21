@@ -1,19 +1,45 @@
 {
   "date": "2026-12-21",
-  "generated_at": "2026-12-21 09:44:31 UTC",
+  "generated_at": "2026-12-21 10:06:59 UTC",
   "metrics": {
-    "total_incidents": 6,
+    "total_incidents": 7,
     "critical_threats": 0,
-    "high_threats": 2,
+    "high_threats": 3,
     "medium_threats": 4,
     "low_threats": 0,
     "unique_cves_count": 0,
     "unique_cves": [],
     "top_affected_vendors": [],
-    "overall_threat_level": "NOMINAL (LEVEL BLUE)",
-    "threat_badge": "MODERATE"
+    "overall_threat_level": "GUARDED (LEVEL YELLOW)",
+    "threat_badge": "HIGH SURGE"
   },
   "articles": [
+    {
+      "title": "Guitar Center Data Breach Hits Nearly 4.4 Million People",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/",
+      "published_at": "2026-12-21T09:50:31+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Guitar Center Data Breach Hits Nearly 4.4 Million People. Guitar Center told Oregon regulators that nearly 4.4 million people were affected by an incident that exposed payment card data.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Guitar Center Data Breach Hits Nearly 4.4 Million People \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
     {
       "title": "Konami Data Breach May Affect 2.2 Million Records",
       "source": "SecurityWeek",

@@ -1,10 +1,10 @@
 [
   {
     "date": "2026-12-21",
-    "top_headline": "Konami Data Breach May Affect 2.2 Million Records",
-    "total_incidents": 6,
+    "top_headline": "Guitar Center Data Breach Hits Nearly 4.4 Million People",
+    "total_incidents": 7,
     "critical_threats": 0,
-    "overall_threat_level": "NOMINAL (LEVEL BLUE)"
+    "overall_threat_level": "GUARDED (LEVEL YELLOW)"
   },
   {
     "date": "2026-12-20",
