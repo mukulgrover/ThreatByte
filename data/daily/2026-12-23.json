@@ -1,23 +1,48 @@
 {
   "date": "2026-12-23",
-  "generated_at": "2026-12-23 09:10:10 UTC",
+  "generated_at": "2026-12-23 09:35:56 UTC",
   "metrics": {
     "total_incidents": 10,
-    "critical_threats": 1,
-    "high_threats": 4,
-    "medium_threats": 5,
+    "critical_threats": 2,
+    "high_threats": 5,
+    "medium_threats": 3,
     "low_threats": 0,
     "unique_cves_count": 0,
     "unique_cves": [],
     "top_affected_vendors": [
       "Microsoft",
-      "Ivanti",
-      "Google"
+      "Ivanti"
     ],
-    "overall_threat_level": "GUARDED (LEVEL YELLOW)",
-    "threat_badge": "HIGH SURGE"
+    "overall_threat_level": "ELEVATED (LEVEL ORANGE)",
+    "threat_badge": "CRITICAL RISK"
   },
   "articles": [
+    {
+      "title": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+      "published_at": "2026-12-23T09:22:29+00:00",
+      "threat_category": "0-Day & Exploit",
+      "severity": "CRITICAL",
+      "severity_score": 9.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day. The sandbox escape could allow remote, unauthenticated attackers to execute arbitrary code on affected instances.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
     {
       "title": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
       "source": "SecurityWeek",
@@ -43,6 +68,32 @@
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
       "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: Critical Trellix Vulnerabilities Linked to Zero-Day Attacks \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Voya Financial Discloses Data Breach Impacting Thousands",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
+      "published_at": "2026-12-23T09:15:10+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Voya Financial Discloses Data Breach Impacting Thousands. Hackers accessed two Voya portals in October and stole financial advisors\u2019 personal data, including Social Security numbers.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Voya Financial Discloses Data Breach Impacting Thousands \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
       "title": "Man pleads guilty to laundering crypto stolen in $190 million heist",
@@ -226,58 +277,6 @@
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
       "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Insurance giant Sompo warns of breach exposing 27.6 million records \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Zero-Click RCE Chain Opens Devices to Takeover via Google Messages",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages",
-      "published_at": "2026-12-22T19:22:06+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "Google"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Zero-Click RCE Chain Opens Devices to Takeover via Google Messages. A researcher chained a path traversal flaw with a number of issues in Google Messages to achieve remote code execution without any user interaction..",
-      "technical_breakdown": "Analysis of incident reported by Dark Reading. The threat involves attack vectors targeting Google. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Zero-Click RCE Chain Opens Devices to Takeover via Google Messages \u2014 Impacting Google. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "German police investigate teen behind AI-built Prime Market drug platform",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
-      "published_at": "2026-12-22T18:50:58+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "German police investigate teen behind AI-built Prime Market drug platform. German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: German police investigate teen behind AI-built Prime Market drug platform \u2014 Impacting systems. Immediate patching and log auditing recommended."
     }
   ]
 }
