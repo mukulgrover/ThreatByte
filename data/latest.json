@@ -1,11 +1,11 @@
 {
   "date": "2026-12-27",
-  "generated_at": "2026-12-27 09:29:33 UTC",
+  "generated_at": "2026-12-27 09:50:25 UTC",
   "metrics": {
-    "total_incidents": 6,
+    "total_incidents": 7,
     "critical_threats": 0,
     "high_threats": 0,
-    "medium_threats": 6,
+    "medium_threats": 7,
     "low_threats": 0,
     "unique_cves_count": 0,
     "unique_cves": [],
@@ -16,6 +16,32 @@
     "threat_badge": "MODERATE"
   },
   "articles": [
+    {
+      "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
+      "source": "SANS Internet Storm Center",
+      "url": "https://isc.sans.edu/diary/rss/33656",
+      "published_at": "2026-12-27T09:37:43+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Wireshark 5.0.1 Released, (Sun, Dec 27th). Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs..",
+      "technical_breakdown": "Analysis of incident reported by SANS Internet Storm Center. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Wireshark 5.0.1 Released, (Sun, Dec 27th) \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
     {
       "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
       "source": "BleepingComputer",
