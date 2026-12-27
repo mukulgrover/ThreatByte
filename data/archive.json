@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-27",
+    "top_headline": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+    "total_incidents": 6,
+    "critical_threats": 0,
+    "overall_threat_level": "NOMINAL (LEVEL BLUE)"
+  },
+  {
     "date": "2026-12-26",
     "top_headline": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
     "total_incidents": 10,
