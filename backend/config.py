@@ -27,7 +27,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 DAILY_DIR = DATA_DIR / "daily"
 FRONTEND_DIR = BASE_DIR / "frontend"
-SUBSCRIBERS_FILE = DATA_DIR / "subscribers.json"
+# Chat IDs are personal data and this repository is public, so the list is stored encrypted
+SUBSCRIBERS_FILE = DATA_DIR / "subscribers.enc"
+LEGACY_SUBSCRIBERS_FILE = DATA_DIR / "subscribers.json"  # old plaintext list, migrated on first use
 
 # Ensure directories exist
 DATA_DIR.mkdir(parents=True, exist_ok=True)

@@ -106,7 +106,7 @@ ThreatByte/
 ├── data/
 │   ├── latest.json                   # Latest day's structured threat intelligence
 │   ├── archive.json                  # Historical archive index
-│   ├── subscribers.json              # Registered Telegram bot subscriber chat IDs
+│   ├── subscribers.enc               # Subscriber chat IDs, encrypted with a key derived from the bot token
 │   └── daily/                        # Historical daily intelligence payloads
 ├── frontend/
 │   ├── index.html                    # Editorial Web Portal SPA

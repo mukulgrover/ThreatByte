@@ -59,18 +59,13 @@ def start_bot_polling():
 
                 chat = msg.get("chat", {})
                 chat_id = chat.get("id")
-                from_user = msg.get("from", {})
                 text = (msg.get("text") or "").strip().lower()
 
                 if not chat_id:
                     continue
 
                 # Register user
-                register_subscriber(chat_id, {
-                    "first_name": from_user.get("first_name") or chat.get("title") or "Subscriber",
-                    "username": from_user.get("username") or "",
-                    "date": str(msg.get("date", ""))
-                })
+                register_subscriber(chat_id)
 
                 # Handle commands
                 if text.startswith("/start") or text.startswith("/subscribe"):

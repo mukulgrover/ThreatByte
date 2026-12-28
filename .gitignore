@@ -1,3 +1,6 @@
+# Plaintext subscriber list (personal data); only the encrypted copy is committed
+data/subscribers.json
+
 # Environment variables & API keys
 .env
 *.env

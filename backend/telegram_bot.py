@@ -5,9 +5,12 @@ Handles automated subscriber registration, welcome messages, and morning intelli
 import sys
 import json
 import html
+import base64
+import hashlib
 from pathlib import Path
-from typing import List, Dict, Any, Set
+from typing import List, Dict, Any, Optional, Set
 import requests
+from cryptography.fernet import Fernet, InvalidToken
 
 # Ensure repository root is on sys.path
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -22,6 +25,7 @@ from backend.config import (
     TOP_STORIES_FOR_TELEGRAM,
     TOP_STORIES_PER_SECTION,
     SUBSCRIBERS_FILE,
+    LEGACY_SUBSCRIBERS_FILE,
     DATA_DIR
 )
 
@@ -31,42 +35,76 @@ def escape_html(text: str) -> str:
         return ""
     return html.escape(str(text))
 
-def load_subscribers() -> List[Dict[str, Any]]:
-    """Load list of registered Telegram chat IDs from data/subscribers.json."""
+def _subscriber_cipher() -> Optional[Fernet]:
+    """Encryption key derived from the bot token, which is already kept secret."""
+    if not TELEGRAM_BOT_TOKEN:
+        return None
+    digest = hashlib.sha256(f"threatbyte-subscribers:{TELEGRAM_BOT_TOKEN}".encode()).digest()
+    return Fernet(base64.urlsafe_b64encode(digest))
+
+def _read_subscribers() -> Optional[List[Dict[str, Any]]]:
+    """Decrypt the stored list. None means it exists but cannot be read."""
     if not SUBSCRIBERS_FILE.exists():
         return []
+    cipher = _subscriber_cipher()
+    if not cipher:
+        return None
     try:
-        with open(SUBSCRIBERS_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception as e:
-        print(f"[!] Error loading subscribers.json: {e}")
-        return []
+        return json.loads(cipher.decrypt(SUBSCRIBERS_FILE.read_bytes().strip()))
+    except (InvalidToken, ValueError, OSError):
+        print("[!] Could not decrypt the subscriber list. It was encrypted with a different TELEGRAM_BOT_TOKEN, "
+              "or the file is damaged. It has been left unchanged.")
+        return None
 
-def save_subscribers(subscribers: List[Dict[str, Any]]):
-    """Save subscribers list to data/subscribers.json."""
+def save_subscribers(subscribers: List[Dict[str, Any]]) -> bool:
+    """Encrypt and save the list, never overwriting one that cannot be read."""
+    cipher = _subscriber_cipher()
+    if not cipher or _read_subscribers() is None:
+        return False
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    with open(SUBSCRIBERS_FILE, "w", encoding="utf-8") as f:
-        json.dump(subscribers, f, indent=2)
+    SUBSCRIBERS_FILE.write_bytes(cipher.encrypt(json.dumps(subscribers).encode()))
+    return True
 
-def register_subscriber(chat_id: int | str, user_info: Dict[str, Any] = None) -> bool:
+def migrate_plaintext_subscribers():
+    """Move the old plaintext list into the encrypted file, then delete it."""
+    if not LEGACY_SUBSCRIBERS_FILE.exists():
+        return
+    subscribers = _read_subscribers()
+    if subscribers is None or not _subscriber_cipher():
+        return
+    try:
+        with open(LEGACY_SUBSCRIBERS_FILE, "r", encoding="utf-8") as f:
+            known = {str(s["chat_id"]) for s in subscribers}
+            # Names and usernames are not needed to send a message, so they are dropped
+            subscribers += [
+                {"chat_id": str(s["chat_id"]), "active": s.get("active", True)}
+                for s in json.load(f) if str(s["chat_id"]) not in known
+            ]
+    except (OSError, ValueError, KeyError, TypeError):
+        print("[!] The old subscribers.json could not be read, so it was not migrated.")
+        return
+    if save_subscribers(subscribers):
+        LEGACY_SUBSCRIBERS_FILE.unlink()
+        print(f"[*] Moved {len(subscribers)} subscriber(s) to encrypted storage.")
+
+def load_subscribers() -> List[Dict[str, Any]]:
+    """Load registered Telegram chat IDs."""
+    migrate_plaintext_subscribers()
+    return _read_subscribers() or []
+
+def register_subscriber(chat_id: int | str) -> bool:
     """Register a new user or channel chat_id for daily broadcasts."""
     chat_id_str = str(chat_id)
     subscribers = load_subscribers()
-    
-    existing = next((s for s in subscribers if str(s.get("chat_id")) == chat_id_str), None)
-    if existing:
+
+    if any(str(s.get("chat_id")) == chat_id_str for s in subscribers):
         return False  # Already registered
 
-    info = {
-        "chat_id": chat_id_str,
-        "first_name": (user_info or {}).get("first_name", "Anonymous"),
-        "username": (user_info or {}).get("username", ""),
-        "subscribed_at": user_info.get("date", "") if user_info else "",
-        "active": True
-    }
-    subscribers.append(info)
-    save_subscribers(subscribers)
-    print(f"[+] New ThreatByte subscriber registered: {info['first_name']} (@{info['username']}, ID: {chat_id_str})")
+    subscribers.append({"chat_id": chat_id_str, "active": True})
+    if not save_subscribers(subscribers):
+        return False
+    # Workflow logs are public, so say nothing about who subscribed
+    print("[+] New ThreatByte subscriber registered.")
     return True
 
 def sync_telegram_subscribers(welcome_existing: bool = True) -> int:
@@ -79,6 +117,7 @@ def sync_telegram_subscribers(welcome_existing: bool = True) -> int:
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
     new_subs_count = 0
+    migrate_plaintext_subscribers()
 
     try:
         resp = requests.get(url, timeout=12)
@@ -93,15 +132,10 @@ def sync_telegram_subscribers(welcome_existing: bool = True) -> int:
 
             chat = msg.get("chat", {})
             chat_id = chat.get("id")
-            from_user = msg.get("from", {})
             text = (msg.get("text") or "").strip()
 
             if chat_id:
-                is_new = register_subscriber(chat_id, {
-                    "first_name": from_user.get("first_name") or chat.get("title") or "Subscriber",
-                    "username": from_user.get("username") or chat.get("username") or "",
-                    "date": str(msg.get("date", ""))
-                })
+                is_new = register_subscriber(chat_id)
                 
                 if is_new or (welcome_existing and text in ["/start", "/subscribe", "/help"]):
                     send_welcome_message(chat_id)
@@ -247,10 +281,10 @@ def send_telegram_message(text: str, chat_id: str, bot_token: str = TELEGRAM_BOT
         if resp.status_code == 200:
             return True
         else:
-            print(f"[!] Telegram API error for chat {chat_id} ({resp.status_code}): {resp.text}")
+            print(f"[!] Telegram API error ({resp.status_code}): {resp.json().get('description', '')}")
             return False
     except Exception as e:
-        print(f"[!] Exception sending Telegram message to {chat_id}: {e}")
+        print(f"[!] Exception sending Telegram message: {type(e).__name__}")
         return False
 
 def broadcast_daily_briefing(
@@ -287,7 +321,7 @@ def broadcast_daily_briefing(
         return True
 
     if not target_chats:
-        print(f"[*] No subscribers yet in data/subscribers.json.")
+        print(f"[*] No subscribers yet.")
         print(f"    Users can start receiving broadcasts by opening: https://t.me/{TELEGRAM_BOT_USERNAME} and pressing START.")
         return True
 
