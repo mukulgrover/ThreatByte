@@ -1,29 +1,31 @@
 {
-  "date": "2026-12-27",
-  "generated_at": "2026-12-27 09:50:25 UTC",
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28 10:11:43 UTC",
   "metrics": {
-    "total_incidents": 7,
-    "critical_threats": 0,
-    "high_threats": 0,
-    "medium_threats": 7,
+    "total_incidents": 10,
+    "critical_threats": 2,
+    "high_threats": 2,
+    "medium_threats": 6,
     "low_threats": 0,
-    "unique_cves_count": 0,
-    "unique_cves": [],
-    "top_affected_vendors": [
-      "Linux"
+    "unique_cves_count": 1,
+    "unique_cves": [
+      "CVE-2026-160591"
     ],
-    "overall_threat_level": "NOMINAL (LEVEL BLUE)",
-    "threat_badge": "MODERATE"
+    "top_affected_vendors": [
+      "Apache"
+    ],
+    "overall_threat_level": "ELEVATED (LEVEL ORANGE)",
+    "threat_badge": "CRITICAL RISK"
   },
   "articles": [
     {
-      "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
-      "source": "SANS Internet Storm Center",
-      "url": "https://isc.sans.edu/diary/rss/33656",
-      "published_at": "2026-12-27T09:37:43+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
+      "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+      "published_at": "2026-12-28T07:27:09+00:00",
+      "threat_category": "0-Day & Exploit",
+      "severity": "CRITICAL",
+      "severity_score": 9.5,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -33,101 +35,49 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Wireshark 5.0.1 Released, (Sun, Dec 27th). Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs..",
-      "technical_breakdown": "Analysis of incident reported by SANS Internet Storm Center. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "executive_summary": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks. PaperCut recommends disconnecting servers from the internet until patches are released on December 28.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Wireshark 5.0.1 Released, (Sun, Dec 27th) \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "published_at": "2026-12-26T16:49:38+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack. Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-      "published_at": "2026-12-26T15:32:34+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "General Industry"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals. Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals \u2014 Impacting systems. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
-      "published_at": "2026-12-26T14:31:40+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
-      "target_sectors": [
-        "Enterprise",
-        "Critical Infrastructure"
-      ],
-      "affected_vendors": [
-        "Linux"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Kali Linux 2026.4 released with 5 new tools, GNOME 51. Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches.",
-      "technical_breakdown": "Analysis of incident reported by BleepingComputer. The threat involves attack vectors targeting Linux. Further technical telemetry is developing.",
-      "actionable_mitigations": [
-        "Review firewall and perimeter access logs for anomalous traffic patterns.",
-        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
-        "Audit exposed external assets and apply vendor security patches immediately."
-      ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Kali Linux 2026.4 released with 5 new tools, GNOME 51 \u2014 Impacting Linux. Immediate patching and log auditing recommended."
-    },
-    {
-      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-      "published_at": "2026-12-26T08:47:44+00:00",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "MEDIUM",
-      "severity_score": 6.5,
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "published_at": "2026-12-28T04:16:20+00:00",
+      "threat_category": "0-Day & Exploit",
+      "severity": "CRITICAL",
+      "severity_score": 9.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "Apache"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled. A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting Apache. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *CRITICAL Threat*: Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled \u2014 Impacting Apache. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+      "published_at": "2026-12-28T05:41:08+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
       "target_sectors": [
         "Enterprise",
         "Critical Infrastructure"
@@ -137,20 +87,46 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs. Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers.",
+      "executive_summary": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026. Hackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026 \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "published_at": "2026-12-28T04:34:56+00:00",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved. An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week.",
       "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *HIGH Threat*: Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supr\u00e9 Customers\u2019 Credit Card Data",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
-      "published_at": "2026-12-26T06:46:11+00:00",
+      "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
+      "published_at": "2026-12-28T09:57:23+00:00",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
       "severity_score": 6.5,
@@ -163,20 +139,46 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "WebRTC Skimmer May Have Stolen 32,000+ Supr\u00e9 Customers\u2019 Credit Card Data. Australian fashion retailer Supr\u00e9 has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light.",
-      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "executive_summary": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack. The company said \u201climited information\u201d about some customers was accessed and that affected users were told by email.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: WebRTC Skimmer May Have Stolen 32,000+ Supr\u00e9 Customers\u2019 Credit Card Data \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack \u2014 Impacting systems. Immediate patching and log auditing recommended."
     },
     {
-      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
-      "published_at": "2026-12-25T22:10:54+00:00",
+      "title": "Blackboard Breach Triggers Global Learning Platform Outage",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+      "published_at": "2026-12-28T09:04:53+00:00",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "MEDIUM",
+      "severity_score": 7.2,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Blackboard Breach Triggers Global Learning Platform Outage. The outage hit customers in the Americas, Europe, the Middle East, Africa, and Asia Pacific, and also affected the company\u2019s US government cloud.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Blackboard Breach Triggers Global Learning Platform Outage \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/",
+      "published_at": "2026-12-28T07:50:08+00:00",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
       "severity_score": 6.5,
@@ -189,14 +191,94 @@
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Under Investigation",
-      "executive_summary": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects. A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime.",
+      "executive_summary": "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns. The court said the use of the smart glasses with built-in cameras can lead to \u201clarge-scale and structural\u201d privacy breaches.",
+      "technical_breakdown": "Analysis of incident reported by SecurityWeek. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "published_at": "2026-12-28T05:46:55+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups. A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found.",
       "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
       "actionable_mitigations": [
         "Review firewall and perimeter access logs for anomalous traffic patterns.",
         "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
         "Audit exposed external assets and apply vendor security patches immediately."
       ],
-      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects \u2014 Impacting systems. Immediate patching and log auditing recommended."
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "published_at": "2026-12-28T03:49:24+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public. Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working proof-of-concept code, according to the researcher who developed it and the security companies that reviewed his code.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public \u2014 Impacting systems. Immediate patching and log auditing recommended."
+    },
+    {
+      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "published_at": "2026-12-28T03:04:29+00:00",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": 6.5,
+      "target_sectors": [
+        "Enterprise",
+        "Critical Infrastructure"
+      ],
+      "affected_vendors": [
+        "General Industry"
+      ],
+      "cve_ids": [
+        "CVE-2026-160591"
+      ],
+      "threat_actor": "Unknown / Under Investigation",
+      "executive_summary": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks. Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday.",
+      "technical_breakdown": "Analysis of incident reported by The Hacker News. The threat involves attack vectors targeting standard services. Further technical telemetry is developing.",
+      "actionable_mitigations": [
+        "Review firewall and perimeter access logs for anomalous traffic patterns.",
+        "Verify all endpoint detection (EDR) agents are updated with latest behavioral signatures.",
+        "Audit exposed external assets and apply vendor security patches immediately."
+      ],
+      "telegram_snippet": "\ud83d\udea8 *MEDIUM Threat*: Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks \u2014 Impacting systems. Immediate patching and log auditing recommended."
     }
   ]
 }
