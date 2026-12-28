@@ -90,6 +90,8 @@
         <a href="#feed-section" class="btn btn-primary">
           <i class="fa-solid fa-arrow-down"></i> Explore All Incidents
         </a>
+        <a href="#ai" class="btn btn-outline"><i class="fa-solid fa-robot"></i> AI Security</a>
+        <a href="#india" class="btn btn-outline"><i class="fa-solid fa-location-dot"></i> Cyberattacks in India</a>
       </div>
     </section>
 
@@ -134,6 +136,20 @@
         </a>
       </div>
     </section>
+
+    <!-- Section Switcher -->
+    <nav class="section-tabs" id="section-tabs" aria-label="Briefing sections">
+      <button class="section-tab active" data-section="all" aria-pressed="true">
+        <i class="fa-solid fa-newspaper"></i> Daily Briefing <span class="section-count" id="count-all">0</span>
+      </button>
+      <button class="section-tab" data-section="ai" aria-pressed="false">
+        <i class="fa-solid fa-robot"></i> AI Security <span class="section-count" id="count-ai">0</span>
+      </button>
+      <button class="section-tab" data-section="india" aria-pressed="false">
+        <i class="fa-solid fa-location-dot"></i> Cyberattacks in India <span class="section-count" id="count-india">0</span>
+      </button>
+    </nav>
+    <p class="section-intro" id="section-intro"></p>
 
     <!-- Filter & Search Toolbar -->
     <section class="toolbar-wrap" id="feed-section">

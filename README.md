@@ -64,6 +64,8 @@
   - Anyone can open [t.me/threatbytebot](https://t.me/threatbytebot) and press **Start** to subscribe.
   - Automatically receives morning bulletins every day at `08:00 AM IST` (`02:30 UTC`).
   - Supports on-demand intelligence commands: `/today`, `/subscribe`, `/help`.
+- 🤖 **AI Security section**: AI-related hacking and security events from the past 7 days (attacks on AI systems, AI-assisted intrusions, deepfakes, model risks).
+- 🇮🇳 **Cyberattacks in India section**: Attacks, data breaches and online fraud affecting India from the past 7 days. Stories known only from a Google News headline are labelled as such and carry no generated analysis.
 - 📰 **Editorial Web Portal**: Designed with an authentic, human-curated publication layout featuring lead story focus, verified source tags, interactive mitigation accordions, live CVE search, and historical date archives.
 - 💸 **Zero-Maintenance & 100% Free-Tier Architecture**:
   - **Scheduler**: GitHub Actions (Scheduled Cron)
@@ -96,6 +98,7 @@ ThreatByte/
 │   ├── config.py                     # CTI feed configs, prompts, and settings
 │   ├── scraper.py                    # RSS & feed scrapers with deduplication
 │   ├── ai_enricher.py                # NVIDIA NIM AI reasoning & threat analysis
+│   ├── sections.py                   # AI Security & India section collection
 │   ├── telegram_bot.py               # Telegram subscriber manager & broadcaster
 │   ├── bot_service.py                # Background Telegram bot interactive listener
 │   ├── generator.py                  # Master orchestration pipeline
@@ -142,6 +145,7 @@ SITE_URL=https://mukulgrover.github.io/ThreatByte
 ### 3. Run Pipeline
 ```bash
 # Execute aggregation, AI reasoning, and data generation
+# (skips if today's edition exists; set FORCE_RUN=true to rebuild and re-send)
 python backend/generator.py
 
 # Launch web portal locally

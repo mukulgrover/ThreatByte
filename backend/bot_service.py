@@ -78,7 +78,12 @@ def start_bot_polling():
                 elif text.startswith("/today") or text.startswith("/latest") or text.startswith("/news"):
                     payload = load_latest_payload()
                     if payload and payload.get("articles"):
-                        chunks = format_telegram_digest(payload["articles"], payload.get("date", "Today"))
+                        chunks = format_telegram_digest(
+                            payload["articles"],
+                            payload.get("date", "Today"),
+                            payload.get("ai_articles"),
+                            payload.get("india_articles")
+                        )
                         for chunk in chunks:
                             send_telegram_message(chunk, chat_id=str(chat_id))
                     else:

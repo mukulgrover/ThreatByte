@@ -48,6 +48,7 @@ NVIDIA_FALLBACK_MODEL = "meta/llama-3.2-11b-vision-instruct"
 # Maximum items to analyze per run
 MAX_ITEMS_TO_ANALYZE = 10
 TOP_STORIES_FOR_TELEGRAM = 5
+TOP_STORIES_PER_SECTION = 3
 
 # Curated High-Fidelity Cybersecurity News & CTI Feeds
 RSS_FEEDS = [
@@ -82,6 +83,77 @@ RSS_FEEDS = [
         "category": "Incident Handling"
     }
 ]
+
+# Extra feeds for the focused "AI Security" and "India" sections (see sections.py).
+# The general feeds above are also scanned for both sections.
+#   security_only: the source publishes only security news, so no security keyword is required
+#   google_news:   items carry a headline and publisher but no usable summary
+SECTION_FEEDS = [
+    {
+        "name": "SecurityWeek AI",
+        "url": "https://www.securityweek.com/category/artificial-intelligence/feed/",
+        "category": "AI Security",
+        "sections": ["ai"],
+        "security_only": True
+    },
+    {
+        "name": "CyberScoop",
+        "url": "https://cyberscoop.com/feed/",
+        "category": "AI Security",
+        "sections": ["ai"],
+        "security_only": True
+    },
+    {
+        "name": "The Record",
+        "url": "https://therecord.media/feed",
+        "category": "Threat Intelligence",
+        "sections": ["ai", "india"],
+        "security_only": True
+    },
+    {
+        "name": "The Register",
+        "url": "https://www.theregister.com/security/headlines.atom",
+        "category": "Threat Intelligence",
+        "sections": ["ai", "india"],
+        "security_only": True
+    },
+    {
+        "name": "The Cyber Express",
+        "url": "https://thecyberexpress.com/feed/",
+        "category": "Threat Intelligence",
+        "sections": ["ai", "india"],
+        "security_only": True
+    },
+    {
+        "name": "ET CISO",
+        "url": "https://ciso.economictimes.indiatimes.com/rss/topstories",
+        "category": "India",
+        "sections": ["india"]
+    },
+    {
+        "name": "MediaNama",
+        "url": "https://www.medianama.com/feed/",
+        "category": "India",
+        "sections": ["india"]
+    },
+    {
+        "name": "The Hindu",
+        "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+        "category": "India",
+        "sections": ["india"]
+    },
+    {
+        "name": "Google News India",
+        "url": "https://news.google.com/rss/search?q=India+(cyberattack+OR+%22data+breach%22+OR+ransomware+OR+hackers+OR+%22cyber+fraud%22)+when:7d&hl=en-IN&gl=IN&ceid=IN:en",
+        "category": "India",
+        "sections": ["india"],
+        "google_news": True
+    }
+]
+
+SECTION_MAX_ITEMS = 8
+SECTION_MAX_AGE_HOURS = 168  # 7 days: these topics publish less often than general news
+SECTION_MAX_PER_SOURCE = 3
 
 # AI Threat Analyst Prompt
 CTI_SYSTEM_PROMPT = """You are a senior cybersecurity threat intelligence analyst for ThreatByte.

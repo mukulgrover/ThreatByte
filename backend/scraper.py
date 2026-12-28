@@ -5,6 +5,7 @@ import re
 import sys
 import html
 import time
+import calendar
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from typing import List, Dict, Any
@@ -41,13 +42,13 @@ def parse_published_time(entry: Any) -> datetime:
     
     if hasattr(entry, "published_parsed") and entry.published_parsed:
         try:
-            return datetime.fromtimestamp(time.mktime(entry.published_parsed), tz=timezone.utc)
+            return datetime.fromtimestamp(calendar.timegm(entry.published_parsed), tz=timezone.utc)
         except Exception:
             pass
             
     if hasattr(entry, "updated_parsed") and entry.updated_parsed:
         try:
-            return datetime.fromtimestamp(time.mktime(entry.updated_parsed), tz=timezone.utc)
+            return datetime.fromtimestamp(calendar.timegm(entry.updated_parsed), tz=timezone.utc)
         except Exception:
             pass
 
@@ -102,12 +103,25 @@ def fetch_feed_articles(feed_info: Dict[str, str], max_age_hours: int = 36) -> L
                 
             clean_content = clean_html_text(summary)
             
+            article_source = source_name
+            headline_only = False
+            if feed_info.get("google_news"):
+                # Titles end in " - Publisher" and the summary only repeats the headline
+                publisher = entry.get("source", {}).get("title", "")
+                if publisher:
+                    for suffix in (f" - {publisher}", f" | {publisher}"):
+                        clean_title = clean_title.removesuffix(suffix)
+                article_source = publisher or source_name
+                clean_content = ""
+                headline_only = True
+
             # Skip empty or trivially short items
-            if not clean_title or len(clean_content) < 30:
+            if not clean_title or (not headline_only and len(clean_content) < 30):
                 continue
 
             articles.append({
-                "source": source_name,
+                "source": article_source,
+                "headline_only": headline_only,
                 "category_hint": category_hint,
                 "title": clean_title,
                 "url": link,

@@ -2,8 +2,24 @@
  * ThreatByte — Dynamic Application Logic & Feed Manager
  */
 
+// Briefing sections: which payload array each tab shows
+const SECTIONS = {
+  all: { field: 'articles', label: 'Daily Briefing', intro: '' },
+  ai: {
+    field: 'ai_articles',
+    label: 'AI Security',
+    intro: 'AI-related hacking and security events from the past 7 days: attacks on AI systems, AI-assisted intrusions, deepfakes and model risks.'
+  },
+  india: {
+    field: 'india_articles',
+    label: 'Cyberattacks in India',
+    intro: 'Cyberattacks, data breaches and online fraud affecting India from the past 7 days.'
+  }
+};
+
 // Application State
 const state = {
+  selectedSection: 'all',
   currentPayload: null,
   allArticles: [],
   filteredArticles: [],
@@ -31,6 +47,8 @@ const elements = {
   resultsCountText: document.getElementById('results-count-text'),
   feedGeneratedTime: document.getElementById('feed-generated-time'),
   cardsGrid: document.getElementById('threat-cards-grid'),
+  sectionTabs: document.getElementById('section-tabs'),
+  sectionIntro: document.getElementById('section-intro'),
   btnCopyBriefing: document.getElementById('btn-copy-briefing'),
   toastContainer: document.getElementById('toast-container'),
   modal: document.getElementById('incident-modal'),
@@ -47,6 +65,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupEventListeners();
   await loadArchiveIndex();
   await loadBriefingData('latest');
+  applySectionFromHash();
 });
 
 /**
@@ -117,11 +136,54 @@ async function loadBriefingData(targetDate = 'latest') {
     return;
   }
 
+  Object.entries(SECTIONS).forEach(([name, section]) => {
+    if (payload[section.field]) payload[section.field] = payload[section.field].map(normalizeArticle);
+    document.getElementById(`count-${name}`).textContent = (payload[section.field] || []).length;
+  });
+
   state.currentPayload = payload;
-  state.allArticles = payload.articles || [];
   
   updateDashboardHeader(payload);
+  showSection(state.selectedSection);
+}
+
+/**
+ * Feed text is untrusted: keep only known severities, well-formed CVE IDs and web links.
+ */
+function normalizeArticle(art) {
+  const severity = String(art.severity || '').toUpperCase();
+  return {
+    ...art,
+    severity: ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].includes(severity) ? severity : 'MEDIUM',
+    cve_ids: (art.cve_ids || []).filter(c => /^CVE-\d{4}-\d+$/i.test(c)),
+    url: /^https?:\/\//i.test(art.url || '') ? art.url : '#'
+  };
+}
+
+/**
+ * Switch between the Daily Briefing, AI Security and India tabs
+ */
+function showSection(name) {
+  state.selectedSection = SECTIONS[name] ? name : 'all';
+  const section = SECTIONS[state.selectedSection];
+
+  elements.sectionTabs.querySelectorAll('.section-tab').forEach(tab => {
+    const active = tab.getAttribute('data-section') === state.selectedSection;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-pressed', active);
+  });
+  elements.sectionIntro.textContent = section.intro;
+  elements.sectionIntro.classList.toggle('hidden', !section.intro);
+
+  state.allArticles = (state.currentPayload && state.currentPayload[section.field]) || [];
   applyFilters();
+}
+
+function applySectionFromHash() {
+  const name = window.location.hash.slice(1);
+  if (!SECTIONS[name]) return;
+  showSection(name);
+  elements.sectionTabs.scrollIntoView();
 }
 
 /**
@@ -130,18 +192,19 @@ async function loadBriefingData(targetDate = 'latest') {
 function updateDashboardHeader(payload) {
   const metrics = payload.metrics || {};
   const dateStr = payload.date || 'Today';
+  const briefing = payload.articles || [];
 
   elements.heroEditionDate.textContent = `${dateStr} Edition`;
   elements.heroThreatStatus.textContent = `Threat Status: ${metrics.threat_badge || 'ACTIVE TELEMETRY'}`;
 
   // Animate stats
-  elements.statTotal.textContent = metrics.total_incidents || state.allArticles.length;
+  elements.statTotal.textContent = metrics.total_incidents || briefing.length;
   elements.statCritical.textContent = metrics.critical_threats || 0;
   elements.statCves.textContent = metrics.unique_cves_count || 0;
 
   // Lead Hero Article
-  if (state.allArticles.length > 0) {
-    const lead = state.allArticles[0];
+  if (briefing.length > 0) {
+    const lead = briefing[0];
     elements.heroTitle.textContent = lead.title;
     elements.heroSummary.textContent = lead.executive_summary || '';
   }
@@ -157,6 +220,16 @@ function setupEventListeners() {
   elements.briefingDateSelect.addEventListener('change', (e) => {
     loadBriefingData(e.target.value);
   });
+
+  // Section Tabs
+  elements.sectionTabs.addEventListener('click', (e) => {
+    const tab = e.target.closest('.section-tab');
+    if (!tab) return;
+    const name = tab.getAttribute('data-section');
+    history.replaceState(null, '', name === 'all' ? window.location.pathname : `#${name}`);
+    showSection(name);
+  });
+  window.addEventListener('hashchange', applySectionFromHash);
 
   // Category Pills
   elements.categoryPills.addEventListener('click', (e) => {
@@ -213,7 +286,7 @@ function applyFilters() {
     if (category !== 'ALL' && art.threat_category !== category) {
       return false;
     }
-    if (severity !== 'ALL' && art.severity !== severity) {
+    if (severity !== 'ALL' && (art.headline_only || art.severity !== severity)) {
       return false;
     }
     if (query) {
@@ -237,6 +310,17 @@ function applyFilters() {
  * Render Feed Grid
  */
 function renderFeedGrid() {
+  const section = SECTIONS[state.selectedSection];
+  if (state.currentPayload && !state.currentPayload[section.field]) {
+    elements.cardsGrid.innerHTML = `
+      <div class="feed-empty">
+        <h3>No ${section.label} stories in this edition</h3>
+        <p>This edition was generated before the section existed. It fills from the next pipeline run.</p>
+      </div>
+    `;
+    return;
+  }
+
   if (state.filteredArticles.length === 0) {
     elements.cardsGrid.innerHTML = `
       <div class="feed-empty">
@@ -274,8 +358,9 @@ function renderFeedGrid() {
         <div>
           <div class="article-meta-top">
             <div class="meta-tags-left">
+              ${art.headline_only ? '<span class="tag-category">Headline</span>' : `
               <span class="tag-severity ${sev}">${sev}</span>
-              <span class="tag-category">${escapeHtml(art.threat_category || 'Security')}</span>
+              <span class="tag-category">${escapeHtml(art.threat_category || 'Security')}</span>`}
             </div>
             <div class="meta-source-time">
               <span>${escapeHtml(art.source || 'CTI Feed')}</span> &bull; <span>${timeAgo}</span>
@@ -286,12 +371,12 @@ function renderFeedGrid() {
             ${escapeHtml(art.title)}
           </h3>
 
-          <div class="article-cvss-bar-row">
+          ${art.headline_only ? '' : `<div class="article-cvss-bar-row">
             <div class="cvss-label">CVSS Impact: <strong>${score}/10</strong></div>
             <div class="cvss-progress-track">
               <div class="cvss-progress-fill ${sev}" style="width: ${scorePercent}%;"></div>
             </div>
-          </div>
+          </div>`}
 
           ${cvesHtml || vendorsHtml ? `
             <div class="cve-vendor-row">
@@ -300,6 +385,9 @@ function renderFeedGrid() {
             </div>
           ` : ''}
 
+          ${art.headline_only ? `
+          <p class="headline-note">Headline only. Open the source for the full report.</p>
+          ` : `
           <p class="article-summary">
             ${escapeHtml(art.executive_summary || '')}
           </p>
@@ -317,7 +405,7 @@ function renderFeedGrid() {
                 <ul class="mitigation-checklist">${mitigationsHtml}</ul>
               ` : ''}
             </div>
-          </div>
+          </div>`}
         </div>
 
         <div class="article-card-footer">
@@ -361,7 +449,8 @@ function openDetailModal(articleIndex) {
 
   elements.modalSevBadge.textContent = art.severity;
   elements.modalSevBadge.className = `modal-badge-sev tag-severity ${art.severity}`;
-  elements.modalCategory.textContent = art.threat_category;
+  elements.modalCategory.textContent = art.headline_only ? 'Headline' : art.threat_category;
+  elements.modalSevBadge.classList.toggle('hidden', !!art.headline_only);
 
   const cves = (art.cve_ids || []).join(', ') || 'None assigned';
   const vendors = (art.affected_vendors || []).join(', ') || 'General Enterprise';
@@ -393,6 +482,13 @@ function openDetailModal(articleIndex) {
     </div>
   `;
 
+  if (art.headline_only) {
+    elements.modalBody.innerHTML = `
+      <h2 style="font-family: var(--font-serif); font-size: 24px; color: #fff; margin-bottom: 16px;">${escapeHtml(art.title)}</h2>
+      <p class="headline-note">Reported by ${escapeHtml(art.source)}. Only the headline is available here; open the original source for details.</p>
+    `;
+  }
+
   elements.modalSourceLink.href = art.url || '#';
   elements.modalCopyBtn.onclick = () => copyCardDossier(articleIndex);
   elements.modal.classList.remove('hidden');
@@ -409,7 +505,8 @@ function copyCardDossier(idx) {
   const art = state.filteredArticles[idx];
   if (!art) return;
 
-  const text = `🛡️ [THREATBYTE] ${art.severity}: ${art.title}\n` +
+  const text = art.headline_only ? `🛡️ [THREATBYTE] ${art.title}\n\nSource: ${art.url}` :
+               `🛡️ [THREATBYTE] ${art.severity}: ${art.title}\n` +
                `Category: ${art.threat_category} | CVEs: ${(art.cve_ids || []).join(', ') || 'N/A'}\n\n` +
                `Executive Summary:\n${art.executive_summary}\n\n` +
                `Defense Recommendations:\n${(art.actionable_mitigations || []).map(m => '- ' + m).join('\n')}\n\n` +
@@ -425,15 +522,15 @@ function copyFullBriefingToClipboard() {
 
   const date = state.currentPayload.date || 'Today';
   const lines = [
-    `🛡️ THREATBYTE // DAILY CYBER INTELLIGENCE BRIEFING (${date})`,
-    `Curated 24-hour threat telemetry across verified security sources.`,
+    `🛡️ THREATBYTE // ${SECTIONS[state.selectedSection].label.toUpperCase()} (${date})`,
+    `Curated threat telemetry across verified security sources.`,
     `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
     ``
   ];
 
   state.allArticles.slice(0, 5).forEach((art, i) => {
-    lines.push(`${i + 1}. [${art.severity}] ${art.title}`);
-    lines.push(`   ${art.executive_summary}`);
+    lines.push(`${i + 1}. ${art.headline_only ? '' : `[${art.severity}] `}${art.title}`);
+    if (art.executive_summary) lines.push(`   ${art.executive_summary}`);
     lines.push(`   Link: ${art.url}`);
     lines.push(``);
   });

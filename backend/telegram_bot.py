@@ -20,6 +20,7 @@ from backend.config import (
     TELEGRAM_BOT_USERNAME,
     SITE_URL,
     TOP_STORIES_FOR_TELEGRAM,
+    TOP_STORIES_PER_SECTION,
     SUBSCRIBERS_FILE,
     DATA_DIR
 )
@@ -68,7 +69,7 @@ def register_subscriber(chat_id: int | str, user_info: Dict[str, Any] = None) ->
     print(f"[+] New ThreatByte subscriber registered: {info['first_name']} (@{info['username']}, ID: {chat_id_str})")
     return True
 
-def sync_telegram_subscribers() -> int:
+def sync_telegram_subscribers(welcome_existing: bool = True) -> int:
     """
     Fetch recent updates from Telegram Bot API to register anyone who clicked /start
     or messaged the bot, and send them a welcome confirmation.
@@ -102,7 +103,7 @@ def sync_telegram_subscribers() -> int:
                     "date": str(msg.get("date", ""))
                 })
                 
-                if is_new or text in ["/start", "/subscribe", "/help"]:
+                if is_new or (welcome_existing and text in ["/start", "/subscribe", "/help"]):
                     send_welcome_message(chat_id)
                     if is_new:
                         new_subs_count += 1
@@ -126,7 +127,24 @@ def send_welcome_message(chat_id: str | int):
     )
     send_telegram_message(welcome_text, chat_id=str(chat_id))
 
-def format_telegram_digest(articles: List[Dict[str, Any]], date_str: str, site_url: str = SITE_URL) -> List[str]:
+def format_section_block(heading: str, items: List[Dict[str, Any]], anchor: str, site_url: str) -> str:
+    """Compact headline list for a focused section of the bulletin."""
+    lines = [f"<b>{heading}</b>"]
+    for item in items:
+        lines.append(
+            f"• <a href=\"{escape_html(item.get('url', '#'))}\">{escape_html(item.get('title', 'Untitled'))}</a>"
+            f" <i>({escape_html(item.get('source', 'CTI Feed'))})</i>"
+        )
+    lines.append(f"👉 <a href=\"{site_url.rstrip('/')}/frontend/index.html#{anchor}\">All {anchor.upper() if anchor == 'ai' else anchor.title()} stories</a>")
+    return "\n".join(lines) + "\n\n"
+
+def format_telegram_digest(
+    articles: List[Dict[str, Any]],
+    date_str: str,
+    ai_articles: List[Dict[str, Any]] = None,
+    india_articles: List[Dict[str, Any]] = None,
+    site_url: str = SITE_URL
+) -> List[str]:
     """
     Format enriched cyber intelligence items into a human-readable,
     editorial morning dispatch.
@@ -177,6 +195,23 @@ def format_telegram_digest(articles: List[Dict[str, Any]], date_str: str, site_u
         else:
             current_chunk += entry_text
 
+    # AI and India headlines, skipping stories already listed above
+    shown = {a.get("url") for a in items_to_send}
+    for heading, section_items, anchor in (
+        ("🤖 AI SECURITY WATCH", ai_articles, "ai"),
+        ("🇮🇳 INDIA CYBER WATCH", india_articles, "india"),
+    ):
+        fresh = [a for a in (section_items or []) if a.get("url") not in shown][:TOP_STORIES_PER_SECTION]
+        if not fresh:
+            continue
+        shown.update(a.get("url") for a in fresh)
+        block = format_section_block(heading, fresh, anchor, site_url)
+        if len(current_chunk) + len(block) > 3500:
+            chunks.append(current_chunk)
+            current_chunk = block
+        else:
+            current_chunk += block
+
     # Footer
     footer = (
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
@@ -218,7 +253,12 @@ def send_telegram_message(text: str, chat_id: str, bot_token: str = TELEGRAM_BOT
         print(f"[!] Exception sending Telegram message to {chat_id}: {e}")
         return False
 
-def broadcast_daily_briefing(articles: List[Dict[str, Any]], date_str: str) -> bool:
+def broadcast_daily_briefing(
+    articles: List[Dict[str, Any]],
+    date_str: str,
+    ai_articles: List[Dict[str, Any]] = None,
+    india_articles: List[Dict[str, Any]] = None
+) -> bool:
     """
     Main broadcast entrypoint.
     1. Syncs all users who interacted with the bot.
@@ -229,7 +269,7 @@ def broadcast_daily_briefing(articles: List[Dict[str, Any]], date_str: str) -> b
     if new_count > 0:
         print(f"[*] Registered {new_count} new subscriber(s) before broadcast.")
 
-    chunks = format_telegram_digest(articles, date_str)
+    chunks = format_telegram_digest(articles, date_str, ai_articles, india_articles)
     subscribers = load_subscribers()
     target_chats: Set[str] = {str(s["chat_id"]) for s in subscribers if s.get("active", True)}
 

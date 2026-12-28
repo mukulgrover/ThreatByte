@@ -1,6 +1,7 @@
 """
 Master Orchestration Script for CyberPulse Threat Intelligence Pipeline.
 """
+import os
 import sys
 import json
 from datetime import datetime, timezone
@@ -15,7 +16,8 @@ if str(ROOT_DIR) not in sys.path:
 from backend.config import DATA_DIR, DAILY_DIR
 from backend.scraper import collect_daily_intelligence
 from backend.ai_enricher import enrich_article
-from backend.telegram_bot import broadcast_daily_briefing
+from backend.sections import build_sections
+from backend.telegram_bot import broadcast_daily_briefing, sync_telegram_subscribers
 
 def calculate_daily_metrics(articles: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Calculate summary threat statistics for the daily executive dashboard."""
@@ -96,10 +98,13 @@ def update_archive_registry(date_str: str, metrics: Dict[str, Any], top_headline
 
     print(f"[+] Updated historical archive registry ({len(archive_data)} days archived).")
 
-def run_daily_pipeline(mock_mode: bool = False):
+def run_daily_pipeline(mock_mode: bool = False, force: bool = False):
     """
     Execute full CTI aggregation, AI reasoning, datastore persistence,
     and Telegram broadcast.
+
+    Runs once per UTC day: if today's edition already exists, nothing is rebuilt
+    or broadcast unless force is set.
     """
     now = datetime.now(timezone.utc)
     date_str = now.strftime("%Y-%m-%d")
@@ -108,6 +113,14 @@ def run_daily_pipeline(mock_mode: bool = False):
     print("\n" + "="*60, flush=True)
     print(f"🛡️  THREATBYTE CTI PIPELINE STARTING | {timestamp_str}", flush=True)
     print("="*60, flush=True)
+
+    daily_file = DAILY_DIR / f"{date_str}.json"
+    if daily_file.exists() and not force:
+        print(f"[*] The {date_str} edition already exists, so no bulletin will be sent again.", flush=True)
+        print("    Set FORCE_RUN=true to rebuild and re-send it.", flush=True)
+        # Still pick up people who joined since the earlier run
+        sync_telegram_subscribers(welcome_existing=False)
+        return
 
     # 1. Ingestion
     raw_articles = collect_daily_intelligence(max_age_hours=36)
@@ -131,15 +144,23 @@ def run_daily_pipeline(mock_mode: bool = False):
     metrics = calculate_daily_metrics(enriched_articles)
     top_headline = enriched_articles[0].get("title", "Cyber Threat Intelligence Briefing") if enriched_articles else "Daily Briefing"
 
+    # AI and India sections: a failure here must not block the main briefing
+    try:
+        sections = build_sections(enriched_articles)
+    except Exception as e:
+        print(f"[!] Could not build AI/India sections: {e}", flush=True)
+        sections = {}
+
     payload = {
         "date": date_str,
         "generated_at": timestamp_str,
         "metrics": metrics,
-        "articles": enriched_articles
+        "articles": enriched_articles,
+        "ai_articles": sections.get("ai", []),
+        "india_articles": sections.get("india", [])
     }
 
     # 4. Save to JSON files
-    daily_file = DAILY_DIR / f"{date_str}.json"
     latest_file = DATA_DIR / "latest.json"
 
     with open(daily_file, "w", encoding="utf-8") as f:
@@ -155,7 +176,9 @@ def run_daily_pipeline(mock_mode: bool = False):
 
     # 6. Broadcast to Telegram Subscribers
     print("\n[*] Preparing Telegram Subscriber Broadcast...", flush=True)
-    broadcast_daily_briefing(enriched_articles, date_str)
+    broadcast_daily_briefing(
+        enriched_articles, date_str, payload["ai_articles"], payload["india_articles"]
+    )
 
     print("\n" + "="*60, flush=True)
     print(f"✅ THREATBYTE DAILY PIPELINE COMPLETED SUCCESSFULLY!", flush=True)
@@ -163,4 +186,4 @@ def run_daily_pipeline(mock_mode: bool = False):
     print("="*60 + "\n", flush=True)
 
 if __name__ == "__main__":
-    run_daily_pipeline()
+    run_daily_pipeline(force=os.getenv("FORCE_RUN", "").strip().lower() == "true")

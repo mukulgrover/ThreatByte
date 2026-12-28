@@ -2,7 +2,8 @@ name: ThreatByte Daily Threat Intelligence Pipeline
 
 on:
   schedule:
-    # Multiple cron slots to guarantee delivery despite GitHub Actions queue delays
+    # Multiple cron slots to guarantee delivery despite GitHub Actions queue delays.
+    # Only the first successful run of the day sends; the later ones are backups.
     # Primary: 02:30 UTC (08:00 AM IST)
     # Secondary: 02:45 UTC (08:15 AM IST)
     # Tertiary: 03:00 UTC (08:30 AM IST)
@@ -10,6 +11,11 @@ on:
     - cron: '45 2 * * *'
     - cron: '0 3 * * *'
   workflow_dispatch: # Allows manual run button from GitHub Actions UI
+    inputs:
+      force:
+        description: "Rebuild and re-send even if today's edition already exists"
+        type: boolean
+        default: false
 
 # Permissions for committing updated data and deploying to GitHub Pages
 permissions:
@@ -28,6 +34,8 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
+          # Branch tip, not the trigger-time commit, so a queued run sees the earlier run's edition
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -44,6 +52,7 @@ jobs:
 
       - name: Execute CTI Ingestion, AI Reasoning & Telegram Broadcast
         env:
+          FORCE_RUN: ${{ inputs.force }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

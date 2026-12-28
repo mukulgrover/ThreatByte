@@ -36,6 +36,10 @@ def extract_cves_heuristic(text: str) -> list:
     matches = re.findall(r"CVE-\d{4}-\d{4,7}", text, re.IGNORECASE)
     return list(set([m.upper() for m in matches]))
 
+def mentions(text: str, terms: list) -> bool:
+    """Whole-word match, so "apt" does not match "laptop" nor "aws" match "laws"."""
+    return any(re.search(rf"\b{re.escape(term)}(?:s|\d+)?\b", text) for term in terms)
+
 def fallback_heuristic_enrichment(raw_article: Dict[str, Any]) -> Dict[str, Any]:
     """
     Intelligent local heuristic fallback when NVIDIA API key is not configured
@@ -53,23 +57,23 @@ def fallback_heuristic_enrichment(raw_article: Dict[str, Any]) -> Dict[str, Any]
     # Determine category & severity based on threat keywords
     lower_text = combined_text.lower()
     
-    if any(k in lower_text for k in ["zero-day", "0-day", "actively exploited", "unauthenticated rce", "critical cve"]):
+    if mentions(lower_text, ["zero-day", "0-day", "actively exploited", "unauthenticated rce", "critical cve"]):
         category = "0-Day & Exploit"
         severity = "CRITICAL"
         score = 9.5
-    elif any(k in lower_text for k in ["ransomware", "encryptor", "lockbit", "blackcat", "extortion", "ransom"]):
+    elif mentions(lower_text, ["ransomware", "encryptor", "lockbit", "blackcat", "extortion", "ransom"]):
         category = "Ransomware"
         severity = "HIGH"
         score = 8.8
-    elif any(k in lower_text for k in ["data breach", "leaked", "records exposed", "hacked database", "breached"]):
+    elif mentions(lower_text, ["data breach", "leaked", "records exposed", "hacked database", "breached", "data leak"]):
         category = "Data Breach"
         severity = "HIGH"
         score = 8.2
-    elif any(k in lower_text for k in ["apt", "nation-state", "espionage", "russian", "chinese", "iranian", "north korean"]):
+    elif mentions(lower_text, ["apt", "nation-state", "espionage", "russian", "chinese", "iranian", "north korean"]):
         category = "Nation-State/APT"
         severity = "HIGH"
         score = 8.5
-    elif any(k in lower_text for k in ["cloud", "aws", "azure", "kubernetes", "supply chain", "npm", "pypi"]):
+    elif mentions(lower_text, ["cloud", "aws", "azure", "kubernetes", "supply chain", "npm", "pypi"]):
         category = "Cloud & Supply Chain"
         severity = "MEDIUM"
         score = 7.2
@@ -110,6 +114,25 @@ def fallback_heuristic_enrichment(raw_article: Dict[str, Any]) -> Dict[str, Any]
         ],
         "telegram_snippet": f"🚨 *{severity} Threat*: {title} — Impacting {', '.join(vendors) if vendors else 'systems'}. Immediate patching and log auditing recommended."
     }
+
+def headline_only_enrichment(raw_article: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Record for a story known only by its headline: a keyword-based category and
+    severity, with no summary, score or technical detail invented around it.
+    """
+    record = fallback_heuristic_enrichment(raw_article)
+    record.update({
+        "headline_only": True,
+        "severity_score": None,
+        "target_sectors": [],
+        "affected_vendors": [],
+        "threat_actor": "",
+        "executive_summary": "",
+        "technical_breakdown": "",
+        "actionable_mitigations": [],
+        "telegram_snippet": ""
+    })
+    return record
 
 def analyze_with_nvidia_nim(raw_article: Dict[str, Any], model: str = NVIDIA_DEFAULT_MODEL) -> Optional[Dict[str, Any]]:
     """
