@@ -22,3 +22,6 @@ env/
 # OS generated
 .DS_Store
 Thumbs.db
+
+# Netlify build output
+dist/

@@ -1,0 +1,16 @@
+# Publishes only the website and its data. The backend and the subscriber list stay out.
+[build]
+  command = "rm -rf dist && mkdir -p dist/data && cp index.html dist/ && cp -r frontend dist/ && cp -r data/daily data/latest.json data/archive.json dist/data/"
+  publish = "dist"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
