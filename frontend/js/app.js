@@ -1,575 +1,477 @@
 /**
- * ThreatByte — Dynamic Application Logic & Feed Manager
+ * ThreatByte dashboard: loads an edition, then renders the summary, tabs and stories.
  */
 
-// Briefing sections: which payload array each tab shows
+// Which payload array each tab shows
 const SECTIONS = {
-  all: { field: 'articles', label: 'Daily Briefing', intro: '' },
+  all: { field: 'articles', label: 'Daily briefing', intro: '' },
   ai: {
     field: 'ai_articles',
-    label: 'AI Security',
-    intro: 'AI-related hacking and security events from the past 7 days: attacks on AI systems, AI-assisted intrusions, deepfakes and model risks.'
+    label: 'AI security',
+    intro: 'Attacks on AI systems, AI-assisted intrusions, deepfakes and model risks from the past 7 days.'
   },
   india: {
     field: 'india_articles',
-    label: 'Cyberattacks in India',
+    label: 'India',
     intro: 'Cyberattacks, data breaches and online fraud affecting India from the past 7 days.'
   }
 };
 
-// Application State
+const SEVERITIES = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'];
+const TREND_EDITIONS = 30;
+const STALE_AFTER_HOURS = 36;
+
+// Placeholders that earlier editions stored in place of real values
+const PLACEHOLDER = /^(general (industry|enterprise)|none|n\/?a|unknown.*|unattributed|vendor name)$/i;
+const BOILERPLATE = /Further technical telemetry is developing/;
+
+const $ = id => document.getElementById(id);
+
 const state = {
-  selectedSection: 'all',
-  currentPayload: null,
-  allArticles: [],
-  filteredArticles: [],
-  selectedCategory: 'ALL',
-  selectedSeverity: 'ALL',
-  searchQuery: '',
-  archiveList: []
+  section: 'all',
+  edition: 'latest',
+  payload: null,
+  archive: [],
+  visible: [],
+  request: 0
 };
 
-// DOM References
-const elements = {
-  briefingDateSelect: document.getElementById('briefing-date-select'),
-  heroEditionDate: document.getElementById('hero-edition-date'),
-  heroThreatStatus: document.getElementById('hero-threat-status'),
-  heroTitle: document.getElementById('lead-hero-title'),
-  heroSummary: document.getElementById('lead-hero-summary'),
-  statTotal: document.getElementById('stat-total-incidents'),
-  statCritical: document.getElementById('stat-critical-threats'),
-  statCves: document.getElementById('stat-unique-cves'),
-  statAiModel: document.getElementById('stat-ai-model'),
-  categoryPills: document.getElementById('category-pills-container'),
-  severityFilters: document.getElementById('severity-filters-container'),
-  searchInput: document.getElementById('search-input'),
-  clearSearchBtn: document.getElementById('clear-search-btn'),
-  resultsCountText: document.getElementById('results-count-text'),
-  feedGeneratedTime: document.getElementById('feed-generated-time'),
-  cardsGrid: document.getElementById('threat-cards-grid'),
-  sectionTabs: document.getElementById('section-tabs'),
-  sectionIntro: document.getElementById('section-intro'),
-  btnCopyBriefing: document.getElementById('btn-copy-briefing'),
-  toastContainer: document.getElementById('toast-container'),
-  modal: document.getElementById('incident-modal'),
-  modalBody: document.getElementById('modal-body-content'),
-  modalCloseBtn: document.getElementById('modal-close-btn'),
-  modalSevBadge: document.getElementById('modal-sev-badge'),
-  modalCategory: document.getElementById('modal-category'),
-  modalSourceLink: document.getElementById('modal-source-link'),
-  modalCopyBtn: document.getElementById('modal-copy-btn')
-};
-
-// Initialize Application
 document.addEventListener('DOMContentLoaded', async () => {
   setupEventListeners();
-  await loadArchiveIndex();
-  await loadBriefingData('latest');
-  applySectionFromHash();
+  state.section = sectionFromHash();
+  const date = new URLSearchParams(location.search).get('date');
+  await loadArchive();
+  await loadEdition(/^\d{4}-\d{2}-\d{2}$/.test(date || '') ? date : 'latest');
+  if (state.section !== 'all') $('section-tabs').scrollIntoView();
 });
 
-/**
- * Load archive index to populate historical date dropdown
- */
-async function loadArchiveIndex() {
-  try {
-    const cacheBuster = `?v=${Date.now()}`;
-    const res = await fetch(`../data/archive.json${cacheBuster}`, { cache: 'no-store' });
-    if (res.ok) {
-      const data = await res.json();
-      state.archiveList = data;
-      populateDateSelector(data);
-    }
-  } catch (err) {
-    console.warn("Archive index not available, running in single edition mode.");
-  }
+/* ---------- Loading ---------- */
+
+async function fetchJson(path) {
+  const res = await fetch(`../data/${path}?v=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
 }
 
-function populateDateSelector(archives) {
-  elements.briefingDateSelect.innerHTML = '<option value="latest">Latest Edition (Live)</option>';
-  archives.forEach(item => {
-    const opt = document.createElement('option');
-    opt.value = item.date;
-    opt.textContent = `${item.date} (${item.total_incidents} stories)`;
-    elements.briefingDateSelect.appendChild(opt);
-  });
-}
-
-/**
- * Load daily briefing payload
- */
-async function loadBriefingData(targetDate = 'latest') {
-  elements.cardsGrid.innerHTML = `
-    <div class="feed-loading">
-      <div class="editorial-spinner"></div>
-      <p>Loading curated threat intelligence dispatch...</p>
-    </div>
-  `;
-
-  let payload = null;
-  const cacheBuster = `?v=${Date.now()}`;
-  const path = targetDate === 'latest' ? `../data/latest.json${cacheBuster}` : `../data/daily/${targetDate}.json${cacheBuster}`;
-
+async function loadArchive() {
   try {
-    const res = await fetch(path, { cache: 'no-store' });
-    if (res.ok) {
-      payload = await res.json();
-    } else {
-      throw new Error(`HTTP ${res.status}`);
-    }
+    state.archive = await fetchJson('archive.json');
   } catch (err) {
-    console.warn(`Failed to fetch ${path}, retrying with root fallback:`, err);
-    try {
-      const altPath = targetDate === 'latest' ? `data/latest.json${cacheBuster}` : `data/daily/${targetDate}.json${cacheBuster}`;
-      const altRes = await fetch(altPath, { cache: 'no-store' });
-      if (altRes.ok) payload = await altRes.json();
-    } catch (e) {}
-  }
-
-  if (!payload) {
-    elements.cardsGrid.innerHTML = `
-      <div class="feed-empty">
-        <h3>Could not load intelligence feed</h3>
-        <p>Please check your local web server or generate data using <code>python backend/generator.py</code>.</p>
-      </div>
-    `;
+    console.warn('Archive index not available:', err);
     return;
   }
+  // The newest edition is already the "Latest edition" option
+  state.archive.slice(1).forEach(item => {
+    $('briefing-date-select').add(new Option(formatDate(item.date), item.date));
+  });
+}
 
-  Object.entries(SECTIONS).forEach(([name, section]) => {
-    if (payload[section.field]) payload[section.field] = payload[section.field].map(normalizeArticle);
-    document.getElementById(`count-${name}`).textContent = (payload[section.field] || []).length;
+async function loadEdition(edition) {
+  // The newest dated edition and "latest" are the same thing
+  if (state.archive.length && edition === state.archive[0].date) edition = 'latest';
+  const request = ++state.request;
+
+  let payload;
+  try {
+    payload = await fetchJson(edition === 'latest' ? 'latest.json' : `daily/${edition}.json`);
+  } catch (err) {
+    console.warn(`Could not load edition ${edition}:`, err);
+    if (request !== state.request) return;
+    if (state.payload) {
+      $('briefing-date-select').value = state.edition;
+      showToast('That edition could not be loaded.');
+    } else {
+      $('edition-line').textContent = '';
+      $('lead-title').textContent = 'The briefing could not be loaded';
+      $('feed').innerHTML = emptyState('The briefing could not be loaded', 'Check your connection, then try again.', 'Try again', 'retry');
+    }
+    return;
+  }
+  if (request !== state.request) return; // a newer choice was made meanwhile
+
+  Object.values(SECTIONS).forEach(({ field }) => {
+    if (Array.isArray(payload[field])) payload[field] = payload[field].map(normalizeArticle);
+    else delete payload[field];
   });
 
-  state.currentPayload = payload;
-  
-  updateDashboardHeader(payload);
-  showSection(state.selectedSection);
+  state.payload = payload;
+  state.edition = edition;
+  $('briefing-date-select').value = edition;
+  updateUrl();
+  renderSummary();
+  renderTrend();
+  showSection(state.section);
 }
 
 /**
- * Feed text is untrusted: keep only known severities, well-formed CVE IDs and web links.
+ * Feed and model text is untrusted: keep only known severities, well-formed CVE IDs
+ * and web links, and drop placeholder text saved by earlier editions.
  */
 function normalizeArticle(art) {
   const severity = String(art.severity || '').toUpperCase();
+  const title = String(art.title || 'Untitled');
+  const basic = art.analysis === 'basic' || BOILERPLATE.test(art.technical_breakdown || '');
+  const texts = list => (Array.isArray(list) ? list : []).filter(v => typeof v === 'string' && v && !PLACEHOLDER.test(v));
+
+  let summary = String(art.executive_summary || '');
+  if (summary.startsWith(`${title}. `)) summary = summary.slice(title.length + 2);
+
   return {
-    ...art,
-    severity: ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].includes(severity) ? severity : 'MEDIUM',
-    cve_ids: (art.cve_ids || []).filter(c => /^CVE-\d{4}-\d+$/i.test(c)),
-    url: /^https?:\/\//i.test(art.url || '') ? art.url : '#'
+    title,
+    summary: summary === title ? '' : summary,
+    source: String(art.source || 'Unknown source'),
+    url: /^https?:\/\//i.test(art.url || '') ? art.url : '',
+    publishedAt: art.published_at,
+    severity: SEVERITIES.includes(severity) ? severity : 'MEDIUM',
+    score: basic ? null : Number(art.severity_score) || null,
+    category: /\|/.test(art.threat_category || '') ? 'Uncategorised' : String(art.threat_category || 'Uncategorised'),
+    cves: (art.cve_ids || []).filter(c => /^CVE-\d{4}-\d{4,}$/i.test(c)).map(c => c.toUpperCase()),
+    vendors: texts(art.affected_vendors),
+    actor: PLACEHOLDER.test(art.threat_actor || '') ? '' : String(art.threat_actor || ''),
+    breakdown: basic ? '' : String(art.technical_breakdown || ''),
+    mitigations: basic ? [] : texts(art.actionable_mitigations),
+    headlineOnly: !!art.headline_only,
+    basic
   };
 }
 
-/**
- * Switch between the Daily Briefing, AI Security and India tabs
- */
-function showSection(name) {
-  state.selectedSection = SECTIONS[name] ? name : 'all';
-  const section = SECTIONS[state.selectedSection];
+/* ---------- Summary ---------- */
 
-  elements.sectionTabs.querySelectorAll('.section-tab').forEach(tab => {
-    const active = tab.getAttribute('data-section') === state.selectedSection;
+function renderSummary() {
+  const { payload, edition } = state;
+  const stories = payload.articles || [];
+  const count = severity => stories.filter(a => a.severity === severity).length;
+
+  const generated = parseGenerated(payload.generated_at);
+  $('edition-line').textContent = formatDate(payload.date, { weekday: 'long' }) +
+    (generated ? ` · Updated ${edition === 'latest' ? timeAgo(generated) : formatDateTime(generated)}` : '');
+
+  const level = ((payload.metrics || {}).overall_threat_level || '').split(' (')[0].toLowerCase();
+  $('stat-level').textContent = level ? level[0].toUpperCase() + level.slice(1) : '–';
+  $('stat-total').textContent = stories.length;
+  $('stat-critical').textContent = count('CRITICAL');
+  $('stat-high').textContent = count('HIGH');
+  $('stat-cves').textContent = new Set(stories.flatMap(a => a.cves)).size;
+
+  const notices = [];
+  const ageHours = generated ? (Date.now() - generated) / 36e5 : 0;
+  if (edition === 'latest' && ageHours > STALE_AFTER_HOURS) {
+    notices.push('Today\'s edition has not been published yet, so this is the most recent one.');
+  }
+  if (stories.length && stories.every(a => a.basic)) {
+    notices.push('AI analysis was not available for this edition. Topics and severity are estimated from keywords.');
+  }
+  $('edition-notice').textContent = notices.join(' ');
+  $('edition-notice').classList.toggle('hidden', !notices.length);
+
+  const lead = stories[0];
+  $('lead-title').textContent = lead ? lead.title : 'No stories in this edition';
+  $('lead-summary').textContent = lead ? lead.summary : '';
+  $('lead-meta').innerHTML = lead
+    ? `${severityTag(lead)}<span>${escapeHtml(lead.source)}</span>${sourceLink(lead)}`
+    : '';
+
+  Object.entries(SECTIONS).forEach(([name, { field }]) => {
+    $(`count-${name}`).textContent = payload[field] ? payload[field].length : '';
+  });
+}
+
+function renderTrend() {
+  const editions = state.archive.slice(0, TREND_EDITIONS).reverse();
+  if (!editions.length) {
+    $('trend-readout').textContent = 'No past editions are available.';
+    return;
+  }
+  const max = Math.max(1, ...editions.map(e => e.critical_threats || 0));
+  $('trend').innerHTML = editions.map(e => {
+    const n = e.critical_threats || 0;
+    const current = e.date === state.payload.date;
+    return `<button type="button" class="trend-bar${n ? '' : ' zero'}${current ? ' current' : ''}" data-date="${escapeHtml(e.date)}"
+      ${current ? 'aria-current="true"' : ''} aria-label="${escapeHtml(trendLabel(e))}"><span style="height:${n / max * 100}%"></span></button>`;
+  }).join('');
+  $('trend-axis').innerHTML = `<span>${formatDate(editions[0].date, { year: undefined })}</span>` +
+    `<span>Highest: ${max}</span><span>${formatDate(editions[editions.length - 1].date, { year: undefined })}</span>`;
+  resetTrendReadout();
+}
+
+const trendLabel = e => `${formatDate(e.date)}: ${e.critical_threats || 0} critical of ${e.total_incidents} stories`;
+
+function resetTrendReadout() {
+  const current = state.archive.find(e => state.payload && e.date === state.payload.date);
+  $('trend-readout').textContent = current ? trendLabel(current) : 'Select a bar to open that edition.';
+}
+
+/* ---------- Sections and filters ---------- */
+
+function sectionFromHash() {
+  const name = location.hash.slice(1);
+  return Object.hasOwn(SECTIONS, name) ? name : 'all';
+}
+
+function updateUrl() {
+  const query = state.edition === 'latest' ? '' : `?date=${state.edition}`;
+  const hash = state.section === 'all' ? '' : `#${state.section}`;
+  history.replaceState(null, '', location.pathname + query + hash);
+}
+
+function showSection(name) {
+  state.section = name;
+  $('section-tabs').querySelectorAll('.tab').forEach(tab => {
+    const active = tab.dataset.section === name;
     tab.classList.toggle('active', active);
     tab.setAttribute('aria-pressed', active);
   });
-  elements.sectionIntro.textContent = section.intro;
-  elements.sectionIntro.classList.toggle('hidden', !section.intro);
-
-  state.allArticles = (state.currentPayload && state.currentPayload[section.field]) || [];
-  applyFilters();
+  $('section-intro').textContent = SECTIONS[name].intro;
+  renderFeed();
 }
 
-function applySectionFromHash() {
-  const name = window.location.hash.slice(1);
-  if (!SECTIONS[name]) return;
+function clearFilters() {
+  $('search-input').value = '';
+  $('category-filter').value = 'ALL';
+  $('severity-filter').value = 'ALL';
+}
+
+function selectSection(name) {
+  clearFilters(); // a filter left over from another tab can make this one look empty
   showSection(name);
-  elements.sectionTabs.scrollIntoView();
+  updateUrl();
 }
 
-/**
- * Update Header and Lead Story
- */
-function updateDashboardHeader(payload) {
-  const metrics = payload.metrics || {};
-  const dateStr = payload.date || 'Today';
-  const briefing = payload.articles || [];
+function renderFeed() {
+  if (!state.payload) return;
+  const { field, label } = SECTIONS[state.section];
+  const stories = state.payload[field];
+  $('results-count').textContent = '';
+  state.visible = [];
 
-  elements.heroEditionDate.textContent = `${dateStr} Edition`;
-  elements.heroThreatStatus.textContent = `Threat Status: ${metrics.threat_badge || 'ACTIVE TELEMETRY'}`;
-
-  // Animate stats
-  elements.statTotal.textContent = metrics.total_incidents || briefing.length;
-  elements.statCritical.textContent = metrics.critical_threats || 0;
-  elements.statCves.textContent = metrics.unique_cves_count || 0;
-
-  // Lead Hero Article
-  if (briefing.length > 0) {
-    const lead = briefing[0];
-    elements.heroTitle.textContent = lead.title;
-    elements.heroSummary.textContent = lead.executive_summary || '';
+  if (!stories) {
+    $('feed').innerHTML = emptyState(
+      `The ${label} section is not in this edition`,
+      state.edition === 'latest'
+        ? 'It will appear when the next daily edition is published.'
+        : 'This edition was published before the section was added.',
+      'Show the daily briefing', 'daily');
+    return;
+  }
+  if (!stories.length) {
+    $('feed').innerHTML = emptyState('No stories found', `Nothing matched the ${label} section for this edition.`);
+    return;
   }
 
-  elements.feedGeneratedTime.textContent = `Updated: ${payload.generated_at || dateStr}`;
+  const query = $('search-input').value.trim().toLowerCase();
+  const category = $('category-filter').value;
+  const severity = $('severity-filter').value;
+
+  state.visible = stories.filter(a =>
+    (category === 'ALL' || a.category === category) &&
+    // Severity is not shown for headline-only stories, so it does not match them either
+    (severity === 'ALL' || (!a.headlineOnly && a.severity === severity)) &&
+    (!query || [a.title, a.summary, a.source, a.actor, ...a.cves, ...a.vendors].some(t => t.toLowerCase().includes(query)))
+  );
+
+  $('results-count').textContent = state.visible.length === stories.length
+    ? `${stories.length} ${stories.length === 1 ? 'story' : 'stories'}`
+    : `${state.visible.length} of ${stories.length} stories`;
+
+  $('feed').innerHTML = state.visible.length
+    ? state.visible.map(storyCard).join('')
+    : emptyState('No stories match your filters', 'Try another keyword, topic or severity.', 'Clear filters', 'clear');
 }
 
-/**
- * Filter & Search Event Listeners
- */
+/* ---------- Templates ---------- */
+
+function severityTag(a) {
+  if (a.headlineOnly) return '';
+  const name = a.severity[0] + a.severity.slice(1).toLowerCase();
+  return `<span class="severity"><i class="dot ${a.severity}"></i>${name}</span>`;
+}
+
+function sourceLink(a) {
+  if (!a.url) return '';
+  return `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">Read source<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>`;
+}
+
+const storyTags = a => `${severityTag(a)}<span>${a.headlineOnly ? 'Headline only' : escapeHtml(a.category)}</span>`;
+
+const hasDetails = a => !!(a.breakdown || a.mitigations.length);
+
+function storyCard(a, i) {
+  const title = escapeHtml(a.title);
+  const heading = hasDetails(a) ? `<button type="button" data-action="details" data-index="${i}">${title}</button>`
+    : a.url ? `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${title}</a>`
+    : title;
+  const chips = a.cves.map(c => `<button type="button" class="chip" data-action="cve" data-cve="${c}" title="Show stories naming ${c}">${c}</button>`)
+    .concat(a.vendors.map(v => `<span class="chip">${escapeHtml(v)}</span>`)).join('');
+
+  return `
+    <article class="story">
+      <div class="story-tags">${storyTags(a)}</div>
+      <h3>${heading}</h3>
+      ${a.summary ? `<p class="story-summary">${escapeHtml(a.summary)}</p>` : ''}
+      ${chips ? `<div class="chips">${chips}</div>` : ''}
+      <div class="story-foot">
+        <span class="source">${escapeHtml(a.source)} · ${timeAgo(a.publishedAt)}</span>
+        ${hasDetails(a) ? `<button type="button" class="link-btn" data-action="details" data-index="${i}">Details</button>` : ''}
+        <button type="button" class="link-btn" data-action="copy" data-index="${i}">Copy</button>
+        ${sourceLink(a)}
+      </div>
+    </article>`;
+}
+
+function emptyState(title, text, button, action) {
+  return `<div class="empty"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p>
+    ${button ? `<button type="button" class="btn" data-action="${action}">${escapeHtml(button)}</button>` : ''}</div>`;
+}
+
+function openDetails(a) {
+  const facts = [
+    ['Severity score', a.score && `${a.score} out of 10 (AI estimate)`],
+    ['CVEs', a.cves.join(', ')],
+    ['Affected', a.vendors.join(', ')],
+    ['Threat actor', a.actor],
+    ['Source', `${a.source}, ${timeAgo(a.publishedAt)}`]
+  ].filter(([, value]) => value);
+
+  $('dialog-tags').innerHTML = storyTags(a);
+  $('dialog-body').innerHTML = `
+    <h2 id="dialog-title">${escapeHtml(a.title)}</h2>
+    <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>
+    ${a.summary ? `<h3>Summary</h3><p>${escapeHtml(a.summary)}</p>` : ''}
+    ${a.breakdown ? `<h3>How it works</h3><p>${escapeHtml(a.breakdown)}</p>` : ''}
+    ${a.mitigations.length ? `<h3>What to do</h3><ul>${a.mitigations.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul>` : ''}`;
+  $('dialog-source').classList.toggle('hidden', !a.url);
+  $('dialog-source').href = a.url;
+  $('dialog-copy').onclick = () => copyText(storyText(a), 'Summary copied');
+  $('story-dialog').showModal();
+  $('dialog-body').scrollTop = 0;
+}
+
+/* ---------- Events ---------- */
+
 function setupEventListeners() {
-  // Date Selector
-  elements.briefingDateSelect.addEventListener('change', (e) => {
-    loadBriefingData(e.target.value);
+  $('briefing-date-select').addEventListener('change', e => loadEdition(e.target.value));
+  $('search-input').addEventListener('input', renderFeed);
+  $('category-filter').addEventListener('change', renderFeed);
+  $('severity-filter').addEventListener('change', renderFeed);
+  $('btn-copy-briefing').addEventListener('click', copyBriefing);
+
+  $('section-tabs').addEventListener('click', e => {
+    const tab = e.target.closest('.tab');
+    if (tab) selectSection(tab.dataset.section);
+  });
+  window.addEventListener('hashchange', () => {
+    selectSection(sectionFromHash());
+    $('section-tabs').scrollIntoView();
   });
 
-  // Section Tabs
-  elements.sectionTabs.addEventListener('click', (e) => {
-    const tab = e.target.closest('.section-tab');
-    if (!tab) return;
-    const name = tab.getAttribute('data-section');
-    history.replaceState(null, '', name === 'all' ? window.location.pathname : `#${name}`);
-    showSection(name);
+  const trend = $('trend');
+  trend.addEventListener('click', e => {
+    const bar = e.target.closest('.trend-bar');
+    if (bar) loadEdition(bar.dataset.date);
   });
-  window.addEventListener('hashchange', applySectionFromHash);
+  const preview = e => {
+    const bar = e.target.closest('.trend-bar');
+    if (bar) $('trend-readout').textContent = bar.getAttribute('aria-label');
+  };
+  trend.addEventListener('mouseover', preview);
+  trend.addEventListener('focusin', preview);
+  trend.addEventListener('mouseleave', resetTrendReadout);
+  trend.addEventListener('focusout', resetTrendReadout);
 
-  // Category Pills
-  elements.categoryPills.addEventListener('click', (e) => {
-    const button = e.target.closest('.pill');
-    if (!button) return;
-    elements.categoryPills.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-    button.classList.add('active');
-    state.selectedCategory = button.getAttribute('data-category');
-    applyFilters();
-  });
-
-  // Severity Buttons
-  elements.severityFilters.addEventListener('click', (e) => {
-    const button = e.target.closest('.sev-btn');
-    if (!button) return;
-    elements.severityFilters.querySelectorAll('.sev-btn').forEach(p => p.classList.remove('active'));
-    button.classList.add('active');
-    state.selectedSeverity = button.getAttribute('data-severity');
-    applyFilters();
+  $('feed').addEventListener('click', e => {
+    const target = e.target.closest('[data-action]');
+    if (!target) return;
+    const story = state.visible[target.dataset.index];
+    switch (target.dataset.action) {
+      case 'details': openDetails(story); break;
+      case 'copy': copyText(storyText(story), 'Summary copied'); break;
+      case 'cve': $('search-input').value = target.dataset.cve; renderFeed(); break;
+      case 'clear': clearFilters(); renderFeed(); break;
+      case 'daily': selectSection('all'); break;
+      case 'retry': location.reload(); break;
+    }
   });
 
-  // Search Input
-  let debounceTimer;
-  elements.searchInput.addEventListener('input', (e) => {
-    clearTimeout(debounceTimer);
-    state.searchQuery = e.target.value.trim().toLowerCase();
-    elements.clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
-    debounceTimer = setTimeout(applyFilters, 120);
-  });
-
-  elements.clearSearchBtn.addEventListener('click', () => {
-    elements.searchInput.value = '';
-    state.searchQuery = '';
-    elements.clearSearchBtn.classList.add('hidden');
-    applyFilters();
-  });
-
-  // Copy Briefing Button
-  elements.btnCopyBriefing.addEventListener('click', copyFullBriefingToClipboard);
-
-  // Modal Handlers
-  elements.modalCloseBtn.addEventListener('click', closeModal);
-  elements.modal.addEventListener('click', (e) => {
-    if (e.target === elements.modal) closeModal();
-  });
+  const dialog = $('story-dialog');
+  $('dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 }
 
-function applyFilters() {
-  const query = state.searchQuery;
-  const category = state.selectedCategory;
-  const severity = state.selectedSeverity;
+/* ---------- Copying ---------- */
 
-  state.filteredArticles = state.allArticles.filter(art => {
-    if (category !== 'ALL' && art.threat_category !== category) {
-      return false;
-    }
-    if (severity !== 'ALL' && (art.headline_only || art.severity !== severity)) {
-      return false;
-    }
-    if (query) {
-      const matchTitle = (art.title || '').toLowerCase().includes(query);
-      const matchSummary = (art.executive_summary || '').toLowerCase().includes(query);
-      const matchCve = (art.cve_ids || []).some(c => c.toLowerCase().includes(query));
-      const matchVendor = (art.affected_vendors || []).some(v => v.toLowerCase().includes(query));
-      const matchActor = (art.threat_actor || '').toLowerCase().includes(query);
-      if (!matchTitle && !matchSummary && !matchCve && !matchVendor && !matchActor) {
-        return false;
-      }
-    }
-    return true;
-  });
-
-  renderFeedGrid();
-  elements.resultsCountText.textContent = `Showing ${state.filteredArticles.length} of ${state.allArticles.length} curated stories`;
+function storyText(a) {
+  return [
+    a.headlineOnly ? a.title : `[${a.severity}] ${a.title}`,
+    a.cves.length ? `CVEs: ${a.cves.join(', ')}` : '',
+    a.summary,
+    a.mitigations.length ? `What to do:\n${a.mitigations.map(m => `- ${m}`).join('\n')}` : '',
+    a.url ? `Source: ${a.url}` : ''
+  ].filter(Boolean).join('\n\n');
 }
 
-/**
- * Render Feed Grid
- */
-function renderFeedGrid() {
-  const section = SECTIONS[state.selectedSection];
-  if (state.currentPayload && !state.currentPayload[section.field]) {
-    elements.cardsGrid.innerHTML = `
-      <div class="feed-empty">
-        <h3>No ${section.label} stories in this edition</h3>
-        <p>This edition was generated before the section existed. It fills from the next pipeline run.</p>
-      </div>
-    `;
+function copyBriefing() {
+  const { field, label } = SECTIONS[state.section];
+  const stories = (state.payload && state.payload[field]) || [];
+  if (!stories.length) {
+    showToast('There are no stories to copy in this section.');
     return;
   }
-
-  if (state.filteredArticles.length === 0) {
-    elements.cardsGrid.innerHTML = `
-      <div class="feed-empty">
-        <i class="fa-solid fa-file-circle-question" style="font-size: 28px; margin-bottom: 10px;"></i>
-        <h3>No intelligence items match your current filter</h3>
-        <p>Try searching for a different keyword or selecting "All Topics".</p>
-      </div>
-    `;
-    return;
-  }
-
-  elements.cardsGrid.innerHTML = state.filteredArticles.map((art, idx) => {
-    const sev = art.severity || 'MEDIUM';
-    const score = art.severity_score || (sev === 'CRITICAL' ? 9.5 : sev === 'HIGH' ? 8.2 : 6.0);
-    const scorePercent = Math.min(100, Math.round((score / 10) * 100));
-
-    const cvesHtml = (art.cve_ids || []).map(cve => `
-      <span class="cve-badge" onclick="filterByCve('${escapeHtml(cve)}')">
-        <i class="fa-solid fa-bug"></i> ${escapeHtml(cve)}
-      </span>
-    `).join('');
-
-    const vendorsHtml = (art.affected_vendors || []).map(v => `
-      <span class="vendor-tag"><i class="fa-solid fa-layer-group"></i> ${escapeHtml(v)}</span>
-    `).join('');
-
-    const mitigationsHtml = (art.actionable_mitigations || []).map(m => `
-      <li>${escapeHtml(m)}</li>
-    `).join('');
-
-    const timeAgo = formatTimeAgo(art.published_at);
-
-    return `
-      <article class="article-card">
-        <div>
-          <div class="article-meta-top">
-            <div class="meta-tags-left">
-              ${art.headline_only ? '<span class="tag-category">Headline</span>' : `
-              <span class="tag-severity ${sev}">${sev}</span>
-              <span class="tag-category">${escapeHtml(art.threat_category || 'Security')}</span>`}
-            </div>
-            <div class="meta-source-time">
-              <span>${escapeHtml(art.source || 'CTI Feed')}</span> &bull; <span>${timeAgo}</span>
-            </div>
-          </div>
-
-          <h3 class="article-title" onclick="openDetailModal(${idx})">
-            ${escapeHtml(art.title)}
-          </h3>
-
-          ${art.headline_only ? '' : `<div class="article-cvss-bar-row">
-            <div class="cvss-label">CVSS Impact: <strong>${score}/10</strong></div>
-            <div class="cvss-progress-track">
-              <div class="cvss-progress-fill ${sev}" style="width: ${scorePercent}%;"></div>
-            </div>
-          </div>`}
-
-          ${cvesHtml || vendorsHtml ? `
-            <div class="cve-vendor-row">
-              ${cvesHtml}
-              ${vendorsHtml}
-            </div>
-          ` : ''}
-
-          ${art.headline_only ? `
-          <p class="headline-note">Headline only. Open the source for the full report.</p>
-          ` : `
-          <p class="article-summary">
-            ${escapeHtml(art.executive_summary || '')}
-          </p>
-
-          <div class="article-accordion">
-            <button class="accordion-btn" onclick="toggleAccordion(this)">
-              <span><i class="fa-solid fa-shield-halved"></i> Technical Breakdown & Defense</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="accordion-body">
-              <p><strong>Root Cause & Vector:</strong> ${escapeHtml(art.technical_breakdown || 'Telemetry developing.')}</p>
-              ${art.threat_actor && art.threat_actor !== 'Unknown' ? `<p style="margin-top: 6px;"><strong>Attributed Actor:</strong> <span class="actor-highlight">${escapeHtml(art.threat_actor)}</span></p>` : ''}
-              ${mitigationsHtml ? `
-                <div style="margin-top: 8px; font-weight: 600; color: var(--accent-emerald);">Actionable Defense:</div>
-                <ul class="mitigation-checklist">${mitigationsHtml}</ul>
-              ` : ''}
-            </div>
-          </div>`}
-        </div>
-
-        <div class="article-card-footer">
-          <a href="${escapeHtml(art.url || '#')}" target="_blank" rel="noopener noreferrer" class="source-link-btn">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> Full Source
-          </a>
-          <button class="card-copy-btn" onclick="copyCardDossier(${idx})" title="Copy Dossier to Clipboard">
-            <i class="fa-regular fa-copy"></i> Copy Dossier
-          </button>
-        </div>
-      </article>
-    `;
-  }).join('');
+  const items = stories.slice(0, 5).map((a, i) =>
+    [`${i + 1}. ${a.headlineOnly ? '' : `[${a.severity}] `}${a.title}`, a.summary, a.url].filter(Boolean).join('\n'));
+  // Always link to this dated edition, because "latest" will have moved on by tomorrow
+  const link = `${location.origin}${location.pathname}?date=${state.payload.date}${state.section === 'all' ? '' : `#${state.section}`}`;
+  copyText([`ThreatByte: ${label}, ${formatDate(state.payload.date)}`, ...items, `Full briefing: ${link}`].join('\n\n'), 'Briefing copied');
 }
 
-function toggleAccordion(btn) {
-  const content = btn.nextElementSibling;
-  const icon = btn.querySelector('.fa-chevron-down, .fa-chevron-up');
-  const isOpen = content.classList.contains('open');
-  
-  content.classList.toggle('open');
-  if (icon) {
-    icon.classList.toggle('fa-chevron-down', isOpen);
-    icon.classList.toggle('fa-chevron-up', !isOpen);
-  }
-}
-
-function filterByCve(cve) {
-  elements.searchInput.value = cve;
-  state.searchQuery = cve.toLowerCase();
-  elements.clearSearchBtn.classList.remove('hidden');
-  applyFilters();
-}
-
-/**
- * Modal View
- */
-function openDetailModal(articleIndex) {
-  const art = state.filteredArticles[articleIndex];
-  if (!art) return;
-
-  elements.modalSevBadge.textContent = art.severity;
-  elements.modalSevBadge.className = `modal-badge-sev tag-severity ${art.severity}`;
-  elements.modalCategory.textContent = art.headline_only ? 'Headline' : art.threat_category;
-  elements.modalSevBadge.classList.toggle('hidden', !!art.headline_only);
-
-  const cves = (art.cve_ids || []).join(', ') || 'None assigned';
-  const vendors = (art.affected_vendors || []).join(', ') || 'General Enterprise';
-  const mitigations = (art.actionable_mitigations || []).map(m => `<li>${escapeHtml(m)}</li>`).join('');
-
-  elements.modalBody.innerHTML = `
-    <h2 style="font-family: var(--font-serif); font-size: 24px; color: #fff; margin-bottom: 16px;">${escapeHtml(art.title)}</h2>
-    
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; font-size: 12px; background: var(--bg-surface); padding: 12px; border-radius: var(--radius-md);">
-      <div><span style="color: var(--text-muted)">CVE Identifiers:</span> <strong style="color: var(--accent-red)">${escapeHtml(cves)}</strong></div>
-      <div><span style="color: var(--text-muted)">Threat Actor:</span> <strong>${escapeHtml(art.threat_actor || 'Unknown')}</strong></div>
-      <div><span style="color: var(--text-muted)">Affected Products:</span> <strong>${escapeHtml(vendors)}</strong></div>
-      <div><span style="color: var(--text-muted)">Severity Rating:</span> <strong>${art.severity} (${art.severity_score || 'N/A'}/10)</strong></div>
-    </div>
-
-    <div style="margin-bottom: 16px;">
-      <h4 style="color: #fff; margin-bottom: 6px; font-size: 14px;">Executive Brief</h4>
-      <p style="color: var(--text-secondary); font-size: 13.5px;">${escapeHtml(art.executive_summary || '')}</p>
-    </div>
-
-    <div style="margin-bottom: 16px;">
-      <h4 style="color: #fff; margin-bottom: 6px; font-size: 14px;">Technical Anatomy & Root Cause</h4>
-      <p style="color: var(--text-secondary); font-size: 13.5px;">${escapeHtml(art.technical_breakdown || '')}</p>
-    </div>
-
-    <div>
-      <h4 style="color: var(--accent-emerald); margin-bottom: 6px; font-size: 14px;">Defense & Actionable Mitigations</h4>
-      <ul class="mitigation-checklist">${mitigations}</ul>
-    </div>
-  `;
-
-  if (art.headline_only) {
-    elements.modalBody.innerHTML = `
-      <h2 style="font-family: var(--font-serif); font-size: 24px; color: #fff; margin-bottom: 16px;">${escapeHtml(art.title)}</h2>
-      <p class="headline-note">Reported by ${escapeHtml(art.source)}. Only the headline is available here; open the original source for details.</p>
-    `;
-  }
-
-  elements.modalSourceLink.href = art.url || '#';
-  elements.modalCopyBtn.onclick = () => copyCardDossier(articleIndex);
-  elements.modal.classList.remove('hidden');
-}
-
-function closeModal() {
-  elements.modal.classList.add('hidden');
-}
-
-/**
- * Copy Actions
- */
-function copyCardDossier(idx) {
-  const art = state.filteredArticles[idx];
-  if (!art) return;
-
-  const text = art.headline_only ? `🛡️ [THREATBYTE] ${art.title}\n\nSource: ${art.url}` :
-               `🛡️ [THREATBYTE] ${art.severity}: ${art.title}\n` +
-               `Category: ${art.threat_category} | CVEs: ${(art.cve_ids || []).join(', ') || 'N/A'}\n\n` +
-               `Executive Summary:\n${art.executive_summary}\n\n` +
-               `Defense Recommendations:\n${(art.actionable_mitigations || []).map(m => '- ' + m).join('\n')}\n\n` +
-               `Source: ${art.url}`;
-
-  navigator.clipboard.writeText(text).then(() => {
-    showToast('Threat dossier copied to clipboard!');
-  });
-}
-
-function copyFullBriefingToClipboard() {
-  if (!state.currentPayload || !state.allArticles.length) return;
-
-  const date = state.currentPayload.date || 'Today';
-  const lines = [
-    `🛡️ THREATBYTE // ${SECTIONS[state.selectedSection].label.toUpperCase()} (${date})`,
-    `Curated threat telemetry across verified security sources.`,
-    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-    ``
-  ];
-
-  state.allArticles.slice(0, 5).forEach((art, i) => {
-    lines.push(`${i + 1}. ${art.headline_only ? '' : `[${art.severity}] `}${art.title}`);
-    if (art.executive_summary) lines.push(`   ${art.executive_summary}`);
-    lines.push(`   Link: ${art.url}`);
-    lines.push(``);
-  });
-
-  lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
-  lines.push(`🌐 Web Portal: ${window.location.href}`);
-  lines.push(`📲 Daily Telegram Bot: https://t.me/threatbytebot`);
-
-  navigator.clipboard.writeText(lines.join('\n')).then(() => {
-    showToast('Full ThreatByte briefing copied for sharing!');
-  });
-}
-
-function showToast(message) {
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--accent-emerald)"></i> ${escapeHtml(message)}`;
-  elements.toastContainer.appendChild(toast);
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    setTimeout(() => toast.remove(), 250);
-  }, 2800);
-}
-
-function formatTimeAgo(isoString) {
-  if (!isoString) return 'Today';
+async function copyText(text, message) {
   try {
-    const diffHours = Math.round((new Date() - new Date(isoString)) / (1000 * 60 * 60));
-    if (diffHours <= 1) return 'Just now';
-    if (diffHours < 24) return `${diffHours}h ago`;
-    return `${Math.round(diffHours / 24)}d ago`;
-  } catch (e) {
-    return 'Today';
+    await navigator.clipboard.writeText(text);
+    showToast(message);
+  } catch (err) {
+    showToast('Your browser blocked copying.');
   }
 }
 
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str)
+let toastTimer;
+function showToast(message) {
+  // An open dialog covers everything outside it, so show the toast inside
+  const dialog = $('story-dialog');
+  (dialog.open ? dialog : document.body).append($('toast'));
+  $('toast').textContent = message;
+  $('toast').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 2500);
+}
+
+/* ---------- Formatting ---------- */
+
+function formatDate(date, options = {}) {
+  const d = new Date(`${date}T00:00:00Z`);
+  if (isNaN(d)) return String(date || '');
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC', ...options });
+}
+
+// "2026-12-28 10:25:59 UTC" is not a format every browser can parse
+function parseGenerated(text) {
+  const d = new Date(String(text || '').replace(' UTC', 'Z').replace(' ', 'T'));
+  return isNaN(d) ? null : d;
+}
+
+const formatDateTime = d => d.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+function timeAgo(value) {
+  const d = new Date(value);
+  if (!value || isNaN(d)) return 'date unknown';
+  const minutes = Math.max(0, Math.round((Date.now() - d) / 6e4));
+  if (minutes < 60) return minutes < 2 ? 'just now' : `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 48) return `${hours}h ago`;
+  if (hours < 24 * 8) return `${Math.round(hours / 24)} days ago`;
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function escapeHtml(text) {
+  return String(text ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

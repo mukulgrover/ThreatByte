@@ -3,254 +3,145 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ThreatByte — Daily Cyber Threat Intelligence & Incident Briefing</title>
-  <meta name="description" content="ThreatByte delivers curated, analyst-grade daily cybersecurity briefings on zero-days, ransomware campaigns, data breaches, and active exploit telemetry.">
-  
-  <!-- Modern Editorial & Technical Typography -->
+  <title>ThreatByte — Daily Cyber Threat Briefing</title>
+  <meta name="description" content="A daily briefing on zero-days, ransomware, data breaches, AI security and cyberattacks in India.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23338ced' d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Top Announcement Bar -->
-  <aside class="announcement-bar" aria-label="Daily alert bulletin">
-    <div class="container announcement-container">
-      <div class="announcement-left">
-        <span class="live-pulse"></span>
-        <strong>DAILY INTEL DISPATCH</strong>
-        <span class="divider">/</span>
-        <span id="announcement-status">Curating 24-hour threat telemetry across verified security sources</span>
-      </div>
-      <div class="announcement-right">
-        <span class="status-indicator-tag"><i class="fa-solid fa-signal"></i> Live Feed Active</span>
-      </div>
-    </div>
-  </aside>
+  <!-- Icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.5V11c0 4.5 2.9 8.3 7 10 4.1-1.7 7-5.5 7-10V5.5z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V6a2 2 0 0 1 2-2h9v1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.5L18 7l-7 8 7 5z"/><path d="M9 13.5V20l3-3.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  </svg>
 
-  <!-- Editorial Header -->
-  <header class="main-header">
-    <div class="container header-container">
-      <div class="header-brand-wrap">
-        <a href="index.html" class="brand-link">
-          <div class="brand-mark">
-            <i class="fa-solid fa-shield-virus"></i>
-          </div>
-          <div class="brand-text">
-            <h1 class="brand-title">ThreatByte</h1>
-            <p class="brand-tagline">Cyber Threat Intelligence & Incident Analysis</p>
-          </div>
-        </a>
-      </div>
-
-      <nav class="header-nav">
-        <!-- Date Archive Dropdown -->
-        <div class="date-select-group">
-          <i class="fa-regular fa-calendar-check"></i>
-          <select id="briefing-date-select" aria-label="Select Edition Date">
-            <option value="latest">Latest Edition (Live)</option>
-          </select>
-        </div>
-
-        <!-- Telegram Join CTA -->
-        <a href="https://t.me/threatbytebot" target="_blank" class="btn btn-telegram-nav" title="Join on Telegram">
-          <i class="fa-brands fa-telegram"></i>
-          <span>Join Telegram Bot</span>
-        </a>
-
-        <!-- Copy Full Briefing -->
-        <button class="btn btn-outline" id="btn-copy-briefing" title="Copy Full Briefing for LinkedIn / Team Sharing">
-          <i class="fa-solid fa-share-nodes"></i>
-          <span>Share Briefing</span>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="index.html" class="brand">
+        <svg class="icon brand-icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        ThreatByte
+      </a>
+      <div class="header-actions">
+        <label class="visually-hidden" for="briefing-date-select">Edition</label>
+        <select class="control" id="briefing-date-select">
+          <option value="latest">Latest edition</option>
+        </select>
+        <button class="btn" id="btn-copy-briefing" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span>Copy briefing</span>
         </button>
-      </nav>
+        <a class="btn btn-primary" href="https://t.me/threatbytebot" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span>Telegram</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Executive Summary Dashboard -->
-  <main class="container page-content">
-    
-    <!-- Hero / Lead Story Section -->
-    <section class="lead-hero-section" id="lead-hero-section">
-      <div class="lead-hero-badge-row">
-        <span class="hero-edition-pill" id="hero-edition-date">Today's Edition</span>
-        <span class="hero-threat-status" id="hero-threat-status">Threat Level: Analyzing...</span>
-        <span class="hero-read-time"><i class="fa-regular fa-clock"></i> 4 min read</span>
-      </div>
-      <h2 class="lead-hero-title" id="lead-hero-title">
-        Loading today's lead threat intelligence report...
-      </h2>
-      <p class="lead-hero-summary" id="lead-hero-summary">
-        Aggregating intelligence on active zero-days, enterprise ransomware intrusions, and critical software vulnerabilities from the last 24 hours.
-      </p>
-      <div class="lead-hero-footer" id="lead-hero-footer">
-        <a href="#feed-section" class="btn btn-primary">
-          <i class="fa-solid fa-arrow-down"></i> Explore All Incidents
-        </a>
-        <a href="#ai" class="btn btn-outline"><i class="fa-solid fa-robot"></i> AI Security</a>
-        <a href="#india" class="btn btn-outline"><i class="fa-solid fa-location-dot"></i> Cyberattacks in India</a>
-      </div>
-    </section>
+  <main class="container">
 
-    <!-- Key Metrics Bar -->
-    <section class="metrics-grid">
-      <div class="metric-card">
-        <div class="metric-num" id="stat-total-incidents">0</div>
-        <div class="metric-title">24H Incidents Analyzed</div>
-        <div class="metric-desc">Curated across 6 major CTI feeds</div>
-      </div>
-      <div class="metric-card metric-critical">
-        <div class="metric-num" id="stat-critical-threats">0</div>
-        <div class="metric-title">Critical / Zero-Days</div>
-        <div class="metric-desc">Requiring immediate defender action</div>
-      </div>
-      <div class="metric-card metric-cve">
-        <div class="metric-num" id="stat-unique-cves">0</div>
-        <div class="metric-title">Tracked CVE Identifiers</div>
-        <div class="metric-desc">Actively targeted vulnerabilities</div>
-      </div>
-      <div class="metric-card metric-ai">
-        <div class="metric-num" id="stat-ai-model">NVIDIA NIM</div>
-        <div class="metric-title">Reasoning Engine</div>
-        <div class="metric-desc">Llama 3.2 CTI synthesis</div>
-      </div>
-    </section>
-
-    <!-- Telegram Free Subscription Box -->
-    <section class="telegram-sub-banner">
-      <div class="tg-sub-left">
-        <div class="tg-sub-icon">
-          <i class="fa-brands fa-telegram"></i>
-        </div>
-        <div class="tg-sub-content">
-          <h3>Get Daily Morning Cyber Intelligence on Telegram</h3>
-          <p>Subscribe to <strong>@threatbytebot</strong> for automated 08:00 AM IST (02:30 UTC) morning bulletins covering breaking data leaks, ransomware, and zero-day mitigations.</p>
-        </div>
-      </div>
-      <div class="tg-sub-right">
-        <a href="https://t.me/threatbytebot" target="_blank" class="btn btn-telegram-sub">
-          <i class="fa-brands fa-telegram"></i> Start Telegram Bot
-        </a>
-      </div>
-    </section>
-
-    <!-- Section Switcher -->
-    <nav class="section-tabs" id="section-tabs" aria-label="Briefing sections">
-      <button class="section-tab active" data-section="all" aria-pressed="true">
-        <i class="fa-solid fa-newspaper"></i> Daily Briefing <span class="section-count" id="count-all">0</span>
-      </button>
-      <button class="section-tab" data-section="ai" aria-pressed="false">
-        <i class="fa-solid fa-robot"></i> AI Security <span class="section-count" id="count-ai">0</span>
-      </button>
-      <button class="section-tab" data-section="india" aria-pressed="false">
-        <i class="fa-solid fa-location-dot"></i> Cyberattacks in India <span class="section-count" id="count-india">0</span>
-      </button>
-    </nav>
-    <p class="section-intro" id="section-intro"></p>
-
-    <!-- Filter & Search Toolbar -->
-    <section class="toolbar-wrap" id="feed-section">
-      <div class="search-bar">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="text" id="search-input" placeholder="Search by CVE (e.g. CVE-2026), vendor, ransomware group, or keyword..." autocomplete="off">
-        <button id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="filter-row">
-        <!-- Category Filter -->
-        <div class="pill-group" id="category-pills-container">
-          <button class="pill active" data-category="ALL">All Topics</button>
-          <button class="pill" data-category="0-Day & Exploit">Zero-Days & Exploits</button>
-          <button class="pill" data-category="Ransomware">Ransomware</button>
-          <button class="pill" data-category="Data Breach">Data Breaches</button>
-          <button class="pill" data-category="Nation-State/APT">Nation-State / APT</button>
-          <button class="pill" data-category="Cloud & Supply Chain">Supply Chain</button>
-          <button class="pill" data-category="Vulnerability / Advisory">Vulnerabilities</button>
-        </div>
-
-        <!-- Severity Filter -->
-        <div class="severity-group" id="severity-filters-container">
-          <button class="sev-btn active" data-severity="ALL">All Severity</button>
-          <button class="sev-btn sev-critical" data-severity="CRITICAL">Critical</button>
-          <button class="sev-btn sev-high" data-severity="HIGH">High</button>
-          <button class="sev-btn sev-medium" data-severity="MEDIUM">Medium</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feed Meta Bar -->
-    <div class="feed-meta-bar">
-      <span class="feed-count" id="results-count-text">Displaying curated incidents</span>
-      <span class="feed-time" id="feed-generated-time">Last updated: Syncing...</span>
+    <div class="page-heading">
+      <h1>Daily threat briefing</h1>
+      <p id="edition-line">Loading…</p>
     </div>
 
-    <!-- Threat Intelligence Article Feed -->
-    <section class="threat-feed-grid" id="threat-cards-grid">
-      <div class="feed-loading">
-        <div class="editorial-spinner"></div>
-        <p>Loading curated threat intelligence dispatch...</p>
-      </div>
+    <p class="notice hidden" id="edition-notice"></p>
+
+    <section class="kpis" aria-label="Edition summary">
+      <div class="kpi"><span class="kpi-label">Threat level</span><span class="kpi-value" id="stat-level">–</span></div>
+      <div class="kpi"><span class="kpi-label">Stories</span><span class="kpi-value" id="stat-total">–</span></div>
+      <div class="kpi"><span class="kpi-label"><i class="dot CRITICAL"></i>Critical</span><span class="kpi-value" id="stat-critical">–</span></div>
+      <div class="kpi"><span class="kpi-label"><i class="dot HIGH"></i>High</span><span class="kpi-value" id="stat-high">–</span></div>
+      <div class="kpi"><span class="kpi-label">CVEs</span><span class="kpi-value" id="stat-cves">–</span></div>
     </section>
+
+    <div class="overview">
+      <section class="panel lead" aria-labelledby="lead-title">
+        <div class="panel-label">Top story</div>
+        <h2 id="lead-title">Loading the latest briefing…</h2>
+        <p id="lead-summary"></p>
+        <div class="lead-meta" id="lead-meta"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="trend-title">
+        <h2 class="panel-label" id="trend-title">Critical stories per edition</h2>
+        <div class="trend" id="trend"></div>
+        <div class="trend-axis" id="trend-axis"></div>
+        <p class="trend-readout" id="trend-readout">Select a bar to open that edition.</p>
+      </section>
+    </div>
+
+    <nav class="tabs" id="section-tabs" aria-label="Briefing sections">
+      <button class="tab" type="button" data-section="all">Daily briefing <span class="count" id="count-all"></span></button>
+      <button class="tab" type="button" data-section="ai">AI security <span class="count" id="count-ai"></span></button>
+      <button class="tab" type="button" data-section="india">India <span class="count" id="count-india"></span></button>
+    </nav>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="visually-hidden" for="search-input">Search stories</label>
+        <input class="control" type="search" id="search-input" placeholder="Search by keyword, vendor or CVE" autocomplete="off">
+      </div>
+      <label class="visually-hidden" for="category-filter">Topic</label>
+      <select class="control" id="category-filter">
+        <option value="ALL">All topics</option>
+        <option value="0-Day & Exploit">Zero-days and exploits</option>
+        <option value="Ransomware">Ransomware</option>
+        <option value="Data Breach">Data breaches</option>
+        <option value="Nation-State/APT">Nation-state and APT</option>
+        <option value="Cloud & Supply Chain">Cloud and supply chain</option>
+        <option value="Vulnerability / Advisory">Vulnerabilities and advisories</option>
+      </select>
+      <label class="visually-hidden" for="severity-filter">Severity</label>
+      <select class="control" id="severity-filter">
+        <option value="ALL">All severities</option>
+        <option value="CRITICAL">Critical</option>
+        <option value="HIGH">High</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="LOW">Low</option>
+      </select>
+    </div>
+
+    <p class="feed-meta"><span id="section-intro"></span> <span id="results-count" role="status"></span></p>
+
+    <section class="feed" id="feed" aria-label="Stories"></section>
 
   </main>
 
-  <!-- Detailed Incident Modal Dialog -->
-  <div class="modal-overlay hidden" id="incident-modal" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div class="modal-tags">
-          <span class="modal-badge-sev" id="modal-sev-badge">CRITICAL</span>
-          <span class="modal-badge-cat" id="modal-category">Ransomware</span>
-        </div>
-        <button class="modal-close" id="modal-close-btn" aria-label="Close dialog">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="modal-body" id="modal-body-content">
-        <!-- Injected via JavaScript -->
-      </div>
-      <div class="modal-footer">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="modal-source-link">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> Read Original Source
-        </a>
-        <button class="btn btn-primary" id="modal-copy-btn">
-          <i class="fa-solid fa-copy"></i> Copy Dossier
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div class="toast-container" id="toast-container"></div>
-
-  <!-- Editorial Footer -->
-  <footer class="main-footer">
-    <div class="container footer-container">
-      <div class="footer-col-left">
-        <div class="footer-brand">
-          <i class="fa-solid fa-shield-virus"></i> ThreatByte
-        </div>
-        <p class="footer-about">
-          ThreatByte is an open-access, automated cybersecurity threat intelligence daily briefing platform. Ingesting, deduplicating, and reasoning over 24-hour global threat telemetry via NVIDIA NIM AI models.
-        </p>
-      </div>
-      <div class="footer-col-right">
-        <div class="footer-links">
-          <a href="https://t.me/threatbytebot" target="_blank"><i class="fa-brands fa-telegram"></i> Telegram Bot (@threatbytebot)</a>
-          <a href="https://github.com/mukulgrover/ThreatByte" target="_blank"><i class="fa-brands fa-github"></i> GitHub Repository</a>
-          <a href="https://www.linkedin.com/in/mukul-kumar-169215245/" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a>
-        </div>
-        <p class="footer-credit">
-          Automated Daily Pipeline • 100% Free-Tier Architecture • GitHub Actions + NVIDIA NIM + Telegram Bot API
-        </p>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>Stories are collected automatically from public security feeds. Severity is an automated estimate, not an official CVSS score. Check the original source before acting.</p>
+      <nav aria-label="Project links">
+        <a href="https://t.me/threatbytebot" target="_blank" rel="noopener noreferrer">Telegram bot</a>
+        <a href="https://github.com/mukulgrover/ThreatByte" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mukul-kumar-169215245/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
     </div>
   </footer>
+
+  <dialog id="story-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div class="story-tags" id="dialog-tags"></div>
+      <button class="icon-btn" id="dialog-close" type="button" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+    <div class="dialog-foot">
+      <button class="btn" id="dialog-copy" type="button">Copy summary</button>
+      <a class="btn btn-primary" id="dialog-source" target="_blank" rel="noopener noreferrer">Read the source</a>
+    </div>
+  </dialog>
+
+  <div class="toast hidden" id="toast" role="status"></div>
 
   <script src="js/app.js"></script>
 </body>

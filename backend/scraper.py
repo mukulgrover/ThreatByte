@@ -102,6 +102,8 @@ def fetch_feed_articles(feed_info: Dict[str, str], max_age_hours: int = 36) -> L
                 summary = entry.description
                 
             clean_content = clean_html_text(summary)
+            # WordPress feeds end every summary with this line
+            clean_content = re.sub(r"\s*The post .{0,300}? appeared first on .{0,80}$", "", clean_content)
             
             article_source = source_name
             headline_only = False

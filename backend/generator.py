@@ -160,6 +160,13 @@ def run_daily_pipeline(mock_mode: bool = False, force: bool = False):
         "india_articles": sections.get("india", [])
     }
 
+    # The run still succeeds without AI analysis, so raise it where it will be noticed
+    analysed = sum(1 for a in enriched_articles if a.get("analysis") == "ai")
+    print(f"[*] AI analysis succeeded for {analysed}/{len(enriched_articles)} briefing stories.", flush=True)
+    if analysed == 0:
+        print("::warning title=AI analysis unavailable::No story was analysed by NVIDIA NIM. Check NVIDIA_API_KEY "
+              "and NVIDIA_MODELS in backend/config.py; hosted models get retired.", flush=True)
+
     # 4. Save to JSON files
     latest_file = DATA_DIR / "latest.json"
 

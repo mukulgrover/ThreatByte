@@ -2,7 +2,7 @@
 
 [![Live Portal](https://img.shields.io/badge/Live%20Portal-ThreatByte-3b82f6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mukulgrover.github.io/ThreatByte)
 [![Daily Briefing](https://img.shields.io/badge/Daily%20Briefing-06%3A00%20UTC-3b82f6?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/daily_briefing.yml)
-[![AI Threat Engine](https://img.shields.io/badge/AI%20Engine-NVIDIA%20NIM%20(Llama%203.1)-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://build.nvidia.com)
+[![AI Threat Engine](https://img.shields.io/badge/AI%20Engine-NVIDIA%20NIM-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://build.nvidia.com)
 [![Telegram Bot](https://img.shields.io/badge/Telegram%20Bot-%40threatbytebot-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/threatbytebot)
 [![LinkedIn Post](https://img.shields.io/badge/LinkedIn-Announcement%20Post-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://lnkd.in/p/dQvbGb7g)
 [![License](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](LICENSE)
@@ -59,7 +59,7 @@
 
 ## ✨ Core Capabilities
 
-- 🧠 **Analyst-Grade AI Synthesis**: Employs **NVIDIA NIM** (`meta/llama-3.1-8b-instruct` / `70b`) to extract root causes, affected software versions, CVEs, and actionable defense checklists.
+- 🧠 **Analyst-Grade AI Synthesis**: Employs **NVIDIA NIM** (the models listed in `NVIDIA_MODELS`, `backend/config.py`, tried in order) to extract root causes, affected software versions, CVEs, and actionable defense checklists.
 - 🤖 **Automated Telegram Subscriber Delivery**:
   - Anyone can open [t.me/threatbytebot](https://t.me/threatbytebot) and press **Start** to subscribe.
   - Automatically receives morning bulletins every day at `08:00 AM IST` (`02:30 UTC`).
@@ -80,7 +80,7 @@
 | Component | Technology | Description |
 |---|---|---|
 | **Collector & Scraper** | Python 3.12, BeautifulSoup4, Feedparser | Multi-source CTI feed aggregation with 24h window deduplication |
-| **Reasoning Engine** | NVIDIA NIM API (`meta/llama-3.1-8b-instruct`) | Structured threat extraction, severity classification & mitigation generation |
+| **Reasoning Engine** | NVIDIA NIM API (`NVIDIA_MODELS` in `backend/config.py`) | Structured threat extraction, severity classification & mitigation generation |
 | **Broadcasting** | Telegram Bot API (`@threatbytebot`) | Subscriber registration and automated morning HTML bulletin delivery |
 | **Web Frontend** | Vanilla HTML5, CSS3, JavaScript (ES6+) | Dark editorial portal, live search, CVSS meters, and date archives |
 | **Automation** | GitHub Actions Workflow | Daily automated cron at 08:00 AM IST (02:30 UTC) with auto-commit & deploy |

@@ -44,8 +44,13 @@ SITE_URL = os.getenv("SITE_URL", "https://mukulgrover.github.io/ThreatByte").rst
 
 # NVIDIA NIM LLM Configuration
 NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
-NVIDIA_DEFAULT_MODEL = "meta/llama-3.2-11b-vision-instruct"
-NVIDIA_FALLBACK_MODEL = "meta/llama-3.2-11b-vision-instruct"
+# Tried in order. NVIDIA retires hosted models without notice (HTTP 410), so keep several here.
+# Current list: https://integrate.api.nvidia.com/v1/models
+NVIDIA_MODELS = [
+    "google/gemma-3-12b-it",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "qwen/qwen4-35b-a3b",
+]
 
 # Maximum items to analyze per run
 MAX_ITEMS_TO_ANALYZE = 10
@@ -167,7 +172,7 @@ Analyze the provided cybersecurity news and return ONLY a valid JSON object matc
   "severity_score": 8.5,
   "target_sectors": ["Enterprise", "Government"],
   "affected_vendors": ["Vendor Name"],
-  "cve_ids": ["CVE-2026-XXXX"],
+  "cve_ids": [],
   "threat_actor": "Actor name or 'Unknown / Unattributed'",
   "executive_summary": "2 concise sentences summarizing attack vector, impact and operational risk.",
   "technical_breakdown": "2 concise sentences detailing exploitation mechanics and root cause.",
@@ -178,4 +183,8 @@ Analyze the provided cybersecurity news and return ONLY a valid JSON object matc
   ],
   "telegram_snippet": "A concise 2-sentence summary suitable for a rapid morning Telegram bulletin."
 }
+Rules:
+- threat_category and severity must each be exactly ONE of the listed values.
+- Use only facts stated in the content. List a CVE only if it appears there, and leave
+  affected_vendors or cve_ids as [] when none are named.
 Return raw JSON only with NO markdown fences."""
