@@ -203,7 +203,7 @@ def analyze_with_nvidia_nim(raw_article: Dict[str, Any], model: str) -> Optional
             {"role": "user", "content": user_prompt}
         ],
         "temperature": 0.1,
-        "max_tokens": 1500
+        "max_tokens": 4000
     }
 
     try:
@@ -212,7 +212,8 @@ def analyze_with_nvidia_nim(raw_article: Dict[str, Any], model: str) -> Optional
         
         if resp.status_code == 200:
             data = resp.json()
-            raw_content = data["choices"][0]["message"]["content"]
+            # Reasoning models return no content if they use up max_tokens while thinking
+            raw_content = data["choices"][0]["message"].get("content") or ""
             cleaned = clean_json_text(raw_content)
             
             # Extract JSON object from output if surrounded by text

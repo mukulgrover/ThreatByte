@@ -47,9 +47,8 @@ NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 # Tried in order. NVIDIA retires hosted models without notice (HTTP 410), so keep several here.
 # Current list: https://integrate.api.nvidia.com/v1/models
 NVIDIA_MODELS = [
-    "google/gemma-3-12b-it",
-    "nvidia/nemotron-3.5-lightning-30b-a3b",
     "qwen/qwen4-35b-a3b",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
 ]
 
 # Maximum items to analyze per run
