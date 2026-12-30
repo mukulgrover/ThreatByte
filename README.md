@@ -1,7 +1,7 @@
 # 🛡️ ThreatByte — Automated Cyber Threat Intelligence & Incident Platform
 
 [![Live Portal](https://img.shields.io/badge/Live%20Portal-ThreatByte-3b82f6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mukulgrover.github.io/ThreatByte)
-[![Daily Briefing](https://img.shields.io/badge/Daily%20Briefing-06%3A00%20UTC-3b82f6?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/daily_briefing.yml)
+[![Daily Briefing](https://img.shields.io/badge/Daily%20Briefing-02%3A30%20UTC-3b82f6?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/daily_briefing.yml)
 [![AI Threat Engine](https://img.shields.io/badge/AI%20Engine-NVIDIA%20NIM-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://build.nvidia.com)
 [![Telegram Bot](https://img.shields.io/badge/Telegram%20Bot-%40threatbytebot-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/threatbytebot)
 [![LinkedIn Post](https://img.shields.io/badge/LinkedIn-Announcement%20Post-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://lnkd.in/p/dQvbGb7g)
@@ -62,7 +62,7 @@
 - 🧠 **Analyst-Grade AI Synthesis**: Employs **NVIDIA NIM** (the models listed in `NVIDIA_MODELS`, `backend/config.py`, tried in order) to extract root causes, affected software versions, CVEs, and actionable defense checklists.
 - 🤖 **Automated Telegram Subscriber Delivery**:
   - Anyone can open [t.me/threatbytebot](https://t.me/threatbytebot) and press **Start** to subscribe.
-  - Automatically receives morning bulletins every day at `08:00 AM IST` (`02:30 UTC`).
+  - Automatically receives morning bulletins every day at about `08:00 AM IST` (`02:30 UTC`). GitHub can start scheduled runs late, so the workflow tries every hour and only the first run of the day sends.
   - Supports on-demand intelligence commands: `/today`, `/subscribe`, `/help`.
 - 🤖 **AI Security section**: AI-related hacking and security events from the past 7 days (attacks on AI systems, AI-assisted intrusions, deepfakes, model risks).
 - 🇮🇳 **Cyberattacks in India section**: Attacks, data breaches and online fraud affecting India from the past 7 days. Stories known only from a Google News headline are labelled as such and carry no generated analysis.
@@ -83,7 +83,7 @@
 | **Reasoning Engine** | NVIDIA NIM API (`NVIDIA_MODELS` in `backend/config.py`) | Structured threat extraction, severity classification & mitigation generation |
 | **Broadcasting** | Telegram Bot API (`@threatbytebot`) | Subscriber registration and automated morning HTML bulletin delivery |
 | **Web Frontend** | Vanilla HTML5, CSS3, JavaScript (ES6+) | Dark editorial portal, live search, CVSS meters, and date archives |
-| **Automation** | GitHub Actions Workflow | Daily automated cron at 08:00 AM IST (02:30 UTC) with auto-commit & deploy |
+| **Automation** | GitHub Actions Workflow | Hourly cron that publishes once a day, aiming for 08:00 AM IST (02:30 UTC), with auto-commit & deploy |
 
 ---
 

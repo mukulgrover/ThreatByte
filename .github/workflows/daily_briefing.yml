@@ -2,14 +2,11 @@ name: ThreatByte Daily Threat Intelligence Pipeline
 
 on:
   schedule:
-    # Multiple cron slots to guarantee delivery despite GitHub Actions queue delays.
-    # Only the first successful run of the day sends; the later ones are backups.
-    # Primary: 02:30 UTC (08:00 AM IST)
-    # Secondary: 02:45 UTC (08:15 AM IST)
-    # Tertiary: 03:00 UTC (08:30 AM IST)
-    - cron: '30 2 * * *'
-    - cron: '45 2 * * *'
-    - cron: '0 3 * * *'
+    # GitHub starts scheduled runs hours late (6-8 hours is common), so one 08:00 AM IST slot
+    # arrives in the afternoon. Hourly slots mean a delayed one should land soon after the target.
+    # generator.py publishes in the first run after 02:00 UTC (07:30 AM IST); the rest only
+    # pick up new Telegram subscribers.
+    - cron: '17 * * * *'
   workflow_dispatch: # Allows manual run button from GitHub Actions UI
     inputs:
       force:

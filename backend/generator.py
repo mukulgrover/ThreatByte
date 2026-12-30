@@ -98,6 +98,9 @@ def update_archive_registry(date_str: str, metrics: Dict[str, Any], top_headline
 
     print(f"[+] Updated historical archive registry ({len(archive_data)} days archived).")
 
+# Scheduled runs come every hour; none publishes before this time (07:30 AM IST)
+EARLIEST_SCHEDULED_HOUR_UTC = 2
+
 def run_daily_pipeline(mock_mode: bool = False, force: bool = False):
     """
     Execute full CTI aggregation, AI reasoning, datastore persistence,
@@ -119,6 +122,11 @@ def run_daily_pipeline(mock_mode: bool = False, force: bool = False):
         print(f"[*] The {date_str} edition already exists, so no bulletin will be sent again.", flush=True)
         print("    Set FORCE_RUN=true to rebuild and re-send it.", flush=True)
         # Still pick up people who joined since the earlier run
+        sync_telegram_subscribers(welcome_existing=False)
+        return
+
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and now.hour < EARLIEST_SCHEDULED_HOUR_UTC and not force:
+        print(f"[*] Too early for the {date_str} edition; a later run will publish it.", flush=True)
         sync_telegram_subscribers(welcome_existing=False)
         return
 
