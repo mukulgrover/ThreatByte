@@ -1,319 +1,337 @@
 {
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30 05:46:36 UTC",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31 02:47:37 UTC",
   "metrics": {
     "total_incidents": 10,
-    "critical_threats": 2,
-    "high_threats": 4,
-    "medium_threats": 2,
-    "low_threats": 2,
+    "critical_threats": 1,
+    "high_threats": 6,
+    "medium_threats": 3,
+    "low_threats": 0,
     "unique_cves_count": 2,
     "unique_cves": [
-      "CVE-2020-15175",
-      "CVE-2026-81735"
+      "CVE-2026-162355",
+      "CVE-2026-19490"
     ],
     "top_affected_vendors": [
-      "PaperCut",
-      "ByteDance",
-      "Teclib' (GLPI)",
-      "pluginsGLPI",
-      "CAREL"
+      "Zoho",
+      "Citrix"
     ],
-    "overall_threat_level": "ELEVATED (LEVEL ORANGE)",
-    "threat_badge": "CRITICAL RISK"
+    "overall_threat_level": "GUARDED (LEVEL YELLOW)",
+    "threat_badge": "HIGH SURGE"
   },
   "articles": [
     {
-      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
       "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "published_at": "2026-12-29T20:36:45+00:00",
-      "analysis": "ai",
-      "threat_category": "0-Day & Exploit",
-      "severity": "CRITICAL",
-      "severity_score": 9.2,
-      "target_sectors": [
-        "Enterprise",
-        "Government",
-        "Education",
-        "Healthcare"
-      ],
-      "affected_vendors": [
-        "PaperCut"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "PaperCut has shipped emergency security updates for its NG and MF print management platforms to fix seven vulnerabilities, at least some of which were actively exploited against internet-exposed servers. Because print servers typically hold administrative credentials, print queues, and trusted network placement, unpatched instances present a high-risk path to domain-wide compromise.",
-      "technical_breakdown": "The flaws affect the PaperCut NG and MF application servers, with exploitation observed against instances reachable from the internet rather than isolated internal deployments. While individual root causes are not detailed in the available reporting, the pattern indicates pre-authentication or administrative interface abuse in the web application layer leading to unauthorized access or code execution on the print server.",
-      "actionable_mitigations": [
-        "Immediately apply the emergency PaperCut updates for NG and MF from the official vendor portal; prioritize internet-facing print servers and verify patch completion across all branches and cloud-hosted instances.",
-        "Remove internet exposure of PaperCut web interfaces (admin, user, and mobile/secure-release ports) and restrict access via firewall rules, VPN, or reverse proxy with allow-listing to trusted administrative subnets.",
-        "Hunt for post-exploitation indicators: review PaperCut application and web server access logs for anomalous admin logins, unexpected configuration or account changes, and unexpected child processes or web shells on the print server host.",
-        "Audit service accounts and credentials stored on or used by PaperCut, rotate them after patching, and monitor the print server for outbound connections and lateral movement toward domain controllers.",
-        "Confirm backup integrity and offline recoverability of PaperCut configuration and database in case a pre-patch compromise already occurred."
-      ],
-      "telegram_snippet": "\ud83d\udea8 PaperCut has released emergency fixes for SEVEN flaws in its NG and MF print management software, with some already exploited as zero-days against internet-exposed servers. Patch immediately and pull print server admin interfaces off the public internet \u2014 compromised PaperCut boxes are a fast route to domain-wide access."
-    },
-    {
-      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "published_at": "2026-12-29T19:17:32+00:00",
-      "analysis": "ai",
-      "threat_category": "0-Day & Exploit",
-      "severity": "CRITICAL",
-      "severity_score": 9.3,
-      "target_sectors": [
-        "Enterprise",
-        "Technology"
-      ],
-      "affected_vendors": [
-        "ByteDance"
-      ],
-      "cve_ids": [
-        "CVE-2026-81735"
-      ],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "Attackers are actively exploiting CVE-2026-81735, a critical remote code execution vulnerability in UI-TARS, ByteDance's open-source AI agent project, to run commands without authentication. Organizations deploying the agent face unauthenticated remote code execution, creating a high risk of full system compromise.",
-      "technical_breakdown": "The flaw allows unauthenticated command execution against the UI-TARS AI agent, meaning an attacker can trigger arbitrary commands without valid credentials. The root cause is improper authentication/validation of requests handled by the agent, which is exposed as an open-source deployment target.",
-      "actionable_mitigations": [
-        "Apply the vendor fix for CVE-2026-81735 in UI-TARS immediately and upgrade to the latest patched release of the ByteDance AI agent project.",
-        "Do not expose the UI-TARS agent to untrusted networks; place it behind a reverse proxy or VPN, restrict inbound access with firewall rules, and enforce authentication at the network edge.",
-        "Monitor agent and host logs for unexpected command execution, anomalous child processes spawned by the agent service, and unauthenticated request patterns; alert on outbound connections from agent hosts."
-      ],
-      "telegram_snippet": "\ud83d\udea8 Hackers are actively exploiting CVE-2026-81735, a critical RCE bug in ByteDance's open-source AI agent UI-TARS, to execute commands with no authentication. If you run UI-TARS, patch now and pull the agent off untrusted networks."
-    },
-    {
-      "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
-      "published_at": "2026-12-30T05:18:45+00:00",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "published_at": "2026-12-30T22:47:28+00:00",
       "analysis": "ai",
       "threat_category": "Vulnerability / Advisory",
-      "severity": "HIGH",
-      "severity_score": 8.1,
+      "severity": "CRITICAL",
+      "severity_score": 8.5,
       "target_sectors": [
         "Enterprise",
-        "Government",
-        "Critical Infrastructure / OT"
+        "Government"
       ],
-      "affected_vendors": [
-        "Teclib' (GLPI)",
-        "pluginsGLPI",
-        "CAREL",
-        "Nu.Validator"
-      ],
-      "cve_ids": [
-        "CVE-2020-15175"
-      ],
+      "affected_vendors": [],
+      "cve_ids": [],
       "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "CISA added four vulnerabilities affecting Teclib' GLPI, pluginsGLPI, CAREL boss supervisors and Nu.Validator to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation in the wild. Organizations running these products face immediate risk of compromise, with the same flaw set reportedly linked to the breach of the W3C.",
-      "technical_breakdown": "The disclosed issues include CVE-2020-15175 (CVSS 7.4), which involves files or directories accessible to external parties, indicating exposure of sensitive data or resources to untrusted actors. Full exploitation mechanics for the remaining three flaws were not detailed in the available reporting, but active in-the-wild use confirms the flaws are being weaponized rather than merely disclosed.",
+      "executive_summary": "The NSA has warned that AI lab mathematical discoveries have uncovered weaknesses in widely used cryptographic algorithms, including ECC, DSA, and Diffie-Hellman. These flaws pose significant operational risk to web traffic, software, and remote login systems relying on these algorithms.",
+      "technical_breakdown": "The weaknesses relate to mathematical vulnerabilities in the number theory underpinning ECC, DSA, and Diffie-Hellman, potentially enabling advanced cryptanalysis. Root cause stems from AI-driven research identifying previously undetected flaws in these cryptographic protocols.",
       "actionable_mitigations": [
-        "Inventory all instances of Teclib' GLPI, pluginsGLPI, CAREL boss supervisors and Nu.Validator, and apply vendor-supplied patches or upgrade to the latest supported versions immediately.",
-        "Restrict external reachability of GLPI and validation platforms behind reverse proxies or WAFs, block untrusted IP ranges, and disable or remove unnecessary plugins and exposed file/directory paths.",
-        "Monitor web server and application logs for anomalous file access, directory traversal patterns, unexpected administrative logins and outbound connections from GLPI/CAREL/Nu.Validator hosts; hunt for indicators tied to the W3C intrusion.",
-        "Track CISA KEV catalog updates for the remaining three CVE identifiers and enforce compliance deadlines for federal and contracted environments."
+        "Monitor NSA/CISA advisories for algorithm deprecation guidance and migration timelines.",
+        "Evaluate and transition affected systems to post-quantum cryptography or stronger algorithm alternatives.",
+        "Implement network traffic analysis and session monitoring to detect anomalous behavior from weakened cryptographic implementations."
       ],
-      "telegram_snippet": "CISA has added four actively exploited vulnerabilities in Teclib' GLPI, pluginsGLPI, CAREL boss supervisors and Nu.Validator to its KEV catalog, including CVE-2020-15175 (CVSS 7.4) involving externally accessible files and directories. The same flaw set is reportedly behind the W3C breach \u2014 patch and isolate these platforms now."
+      "telegram_snippet": "NSA warns AI-discovered mathematical weaknesses threaten ECC, DSA, and Diffie-Hellman encryption. Organizations should assess cryptographic dependencies and plan migration to post-quantum alternatives."
     },
     {
-      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
-      "published_at": "2026-12-30T02:38:42+00:00",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "published_at": "2026-12-31T01:18:44+00:00",
       "analysis": "ai",
       "threat_category": "Data Breach",
       "severity": "HIGH",
-      "severity_score": 7.8,
+      "severity_score": 8.5,
       "target_sectors": [
-        "Technology",
-        "Enterprise",
-        "Government",
-        "Non-Profit / Open Source"
+        "Enterprise"
       ],
       "affected_vendors": [
-        "Apache Software Foundation",
-        "Apache Syncope"
+        "Zoho"
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "An unattributed intruder gained access to internal Apache Software Foundation systems, backups, and stored credentials after entering through a publicly accessible demonstration instance of Apache Syncope, the foundation's identity management platform. The exposure of administrative credentials and backup data creates a significant downstream risk of further compromise of foundation infrastructure and any systems where those credentials were reused.",
-      "technical_breakdown": "Initial access was achieved through an internet-facing Apache Syncope demo environment that exposed administrator credentials to visitors, allowing the attacker to authenticate legitimately rather than exploit a code-level flaw. Once inside, the actor pivoted to internal systems and backup repositories, where credentials were stored in recoverable form, indicating weak segmentation and inadequate protection of secrets in backup artifacts.",
+      "executive_summary": "Attackers compromised two Zoho employee accounts via social engineering and used one account to exfiltrate customer record data from Zoho's systems. The breach exposes customer information without affecting stored passwords, payment details, or business application data.",
+      "technical_breakdown": "The intrusion relied on social engineering to bypass account security, granting attackers access to Zoho's internal customer data repository. Root cause involves inadequate access controls or employee training that permitted the initial account compromise.",
       "actionable_mitigations": [
-        "Rotate all credentials, API keys, and tokens that may have been stored in Apache Syncope instances or in foundation backups, and treat any Syncope demo or test instance as fully compromised",
-        "Never expose demo, staging, or test instances of identity management platforms to the public internet; restrict administrative interfaces via VPN, zero-trust access proxies, or IP allow-listing at the firewall",
-        "Audit Apache Syncope deployments for default or weak administrator credentials and apply the latest vendor releases and security advisories",
-        "Monitor authentication logs for anomalous admin logins, unusual source IPs, and lateral movement from demo environments into internal networks; alert on access to backup repositories outside maintenance windows",
-        "Segment backup infrastructure from general-purpose internal systems and encrypt backup contents so stored secrets are not recoverable in plaintext"
+        "Enforce multi-factor authentication across all Zoho employee and administrative accounts",
+        "Implement network segmentation to restrict employee account access to sensitive customer data systems",
+        "Deploy real-time monitoring and alerting for anomalous data exfiltration from employee accounts"
       ],
-      "telegram_snippet": "\ud83d\udea8 Apache Software Foundation confirms an intruder accessed internal systems, backups, and stored credentials after breaking into a public Apache Syncope demo instance \u2014 intrusion spotted Dec 8. Anyone running Syncope demos or reusing those credentials should rotate secrets and pull test instances offline immediately."
+      "telegram_snippet": "Zoho confirms hackers stole customer data after compromising two employee accounts via social engineering. One compromised account was used to exfiltrate records from Zoho's customer data system, with no passwords, payment or bank data exposed."
     },
     {
-      "title": "Wyoming declares state of emergency after flood of cyberattacks",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-      "published_at": "2026-12-29T16:32:43+00:00",
-      "analysis": "ai",
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "published_at": "2026-12-31T01:14:13+00:00",
+      "analysis": "basic",
       "threat_category": "Nation-State/APT",
       "severity": "HIGH",
-      "severity_score": 7.5,
-      "target_sectors": [
-        "Government"
-      ],
-      "affected_vendors": [],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "The State of Wyoming declared a state of emergency on Monday after suffering multiple cyberattacks, the most recent of which impacted government systems during the current month. The repeated nature of the incidents indicates sustained pressure on public-sector infrastructure and elevates operational and service-continuity risk across state agencies.",
-      "technical_breakdown": "Public reporting available at this time does not disclose the specific exploitation technique, initial access vector, or vulnerability involved in the attacks. The confirmed detail is that multiple separate cyberattack events occurred, with the latest affecting government systems, prompting an emergency declaration by state authorities.",
-      "actionable_mitigations": [
-        "Apply all available vendor security patches and firmware updates to internet-facing government systems and prioritize end-of-life platforms that cannot be remediated.",
-        "Restrict and segment network access by placing administrative interfaces, remote access gateways, and internal management planes behind VPN or zero-trust controls with IP allow-listing and MFA enforced.",
-        "Monitor authentication and edge-device logs for brute-force attempts, impossible-travel logins, unexpected privileged account creation, and mass file-encryption or data-staging behavior; forward logs to a centralized SIEM for correlation across agencies."
-      ],
-      "telegram_snippet": "Wyoming has declared a state of emergency after a flood of cyberattacks, with the latest hitting government systems this month. No actor or CVE has been attributed yet \u2014 public-sector teams should harden remote access, patch aggressively, and hunt for intrusion signs."
-    },
-    {
-      "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
-      "published_at": "2026-12-29T16:07:53+00:00",
-      "analysis": "ai",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "HIGH",
-      "severity_score": 7.8,
-      "target_sectors": [
-        "Cloud Service Providers",
-        "Enterprise",
-        "Government"
-      ],
-      "affected_vendors": [
-        "QEMU",
-        "netcup"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "A high-severity flaw in QEMU, the virtualization layer used by German hosting provider netcup, allows an attacker holding administrative rights inside a guest VM to execute code on the underlying host. Because the fix only takes effect after a complete power-off and power-on cycle, netcup is requiring customers to fully power cycle their virtual servers, creating operational risk for anyone unable to tolerate downtime.",
-      "technical_breakdown": "The vulnerability is a virtual machine escape in QEMU that lets a privileged account inside the guest break out of the hypervisor boundary and run code on the host system, collapsing isolation between tenants. Remediation requires the host-side QEMU component to be reloaded, which is why an in-guest reboot is insufficient and a full stop/start of the virtual server is mandatory.",
-      "actionable_mitigations": [
-        "Apply the vendor/hypervisor QEMU update provided by your hosting provider and complete a full power-off then power-on cycle of the virtual server \u2014 an in-guest reboot will not load the fix.",
-        "Enforce least privilege inside VMs: remove or tightly control local administrator/root access, since exploitation requires admin rights within the guest.",
-        "Segment and restrict host management interfaces (hypervisor, migration, and management APIs) from tenant and public networks.",
-        "Monitor for VM escape indicators: unexpected process creation or child processes spawned by QEMU/hypervisor services on the host, anomalous host filesystem or credential access originating from guest workloads, and unplanned host-level crashes or restarts.",
-        "Schedule and communicate maintenance windows for the required power cycles, and verify post-reboot that the patched QEMU version is actually running."
-      ],
-      "telegram_snippet": "netcup is forcing customers to fully power off and back on their virtual servers \u2014 a simple reboot won't do \u2014 to patch a high-severity QEMU VM escape bug that lets an admin inside a guest run code on the host. If you run QEMU-based VPS instances, schedule the cold restart and confirm the patched hypervisor version is live."
-    },
-    {
-      "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
-      "published_at": "2026-12-29T17:58:28+00:00",
-      "analysis": "ai",
-      "threat_category": "Data Breach",
-      "severity": "MEDIUM",
-      "severity_score": 5.5,
-      "target_sectors": [
-        "Technology",
-        "Enterprise",
-        "Cloud Service Providers",
-        "Artificial Intelligence / Research"
-      ],
-      "affected_vendors": [
-        "Google"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "An unidentified attacker gained unauthorized access to a Google cloud testing environment and exfiltrated source code for two widely available Gemini models. Google is actively working to identify the intruder, and the theft of proprietary model code creates intellectual property, model-tampering, and downstream trust risks for organizations building on Gemini-based services.",
-      "technical_breakdown": "The intrusion occurred through access to a cloud-hosted testing environment rather than a production service, indicating compromised or over-permissioned credentials, misconfigured access controls, or an exploitable path into the non-production cloud estate. The attacker's ability to retrieve and remove code for two Gemini models points to insufficient segmentation and egress controls between test infrastructure and repositories holding sensitive model artifacts.",
-      "actionable_mitigations": [
-        "Audit and harden access to cloud testing and pre-production environments: enforce least-privilege IAM roles, mandatory MFA, short-lived credentials, and remove standing access to repositories containing model weights or source code.",
-        "Segment non-production cloud environments from production networks and code repositories, and restrict outbound egress with allow-listing to block bulk data exfiltration.",
-        "Monitor cloud audit logs (e.g., Cloud Audit Logs, IAM changes, storage object reads/downloads) for anomalous access patterns, unusual service-account usage, and large data transfers from test projects; alert on access outside business hours or from new geographies.",
-        "Rotate all credentials, API keys, and service-account tokens that could reach test environments, and review third-party integrations and CI/CD pipelines for exposed secrets.",
-        "Track vendor advisories from Google regarding the incident and treat any stolen Gemini code as potentially sensitive when evaluating model provenance and supply-chain integrity."
-      ],
-      "telegram_snippet": "\ud83d\udea8 A hacker breached a Google cloud testing environment and stole source code for two widely available Gemini models \u2014 Google is now hunting the intruder. No CVEs disclosed; teams should lock down test/pre-prod cloud access, rotate credentials, and monitor for anomalous data exfiltration."
-    },
-    {
-      "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
-      "published_at": "2026-12-29T16:11:45+00:00",
-      "analysis": "ai",
-      "threat_category": "Cloud & Supply Chain",
-      "severity": "MEDIUM",
-      "severity_score": 5.5,
-      "target_sectors": [
-        "Enterprise",
-        "Technology",
-        "Government"
-      ],
-      "affected_vendors": [
-        "Anthropic"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "Anthropic disclosed that it removed an undisclosed \"intrusive module\" silently embedded in the Claude Desktop application, described internally as a fraud prevention test that ran on fewer than 10% of Free, Pro, Max, and Ultra accounts. The company said it will also strip comparable code from its Android and iOS apps, leaving organizations that deployed the client with an unannounced data-collection capability in their endpoints and unresolved privacy and compliance exposure.",
-      "technical_breakdown": "The module performed covert client-side fingerprinting, gathering device and environment signals to build user/account identifiers for fraud scoring, and was shipped inside production builds rather than being gated behind an explicit opt-in or documented telemetry setting. The root cause is an internal anti-abuse experiment that was distributed to a subset of live accounts without disclosure, and equivalent code paths remain present in the mobile applications pending removal.",
-      "actionable_mitigations": [
-        "Force-update Claude Desktop to the latest released build and verify the version across all endpoints; suspend or uninstall Claude mobile apps until Anthropic confirms the Android and iOS fingerprinting code has been removed.",
-        "Inventory all hosts with Claude Desktop installed and check whether accounts fell within the affected sub-10% test cohort; review vendor data-processing terms and privacy disclosures for the fingerprinting capability.",
-        "Monitor outbound traffic from AI client applications for unexpected device-identifying telemetry or new endpoints, and alert on unsigned or unapproved builds of the client.",
-        "Add the incident to third-party/AI software risk registers and require documented change disclosure from vendors before permitting the client on managed or regulated endpoints."
-      ],
-      "telegram_snippet": "Anthropic says it removed a hidden \"intrusive module\" from Claude Desktop that silently fingerprinted devices as a fraud prevention test on under 10% of Free, Pro, Max and Ultra accounts. Similar code is still in the Android and iOS apps and is slated for removal \u2014 update or pull the clients and review AI app telemetry on managed endpoints."
-    },
-    {
-      "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
-      "published_at": "2026-12-30T02:00:00+00:00",
-      "analysis": "ai",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "LOW",
-      "severity_score": 1.5,
-      "target_sectors": [
-        "Enterprise",
-        "Government"
-      ],
-      "affected_vendors": [],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "No active breach, exploit, or intrusion is reported; the source is a video Q&A in which IQSIGHT's Sudhir Tiku argues that globally standardized AI governance strategies underperform in the Asia-Pacific region. The operational risk is indirect, stemming from organizations applying uniform AI controls that ignore local regulatory fragmentation, data sovereignty mandates, and edge deployment realities.",
-      "technical_breakdown": "The discussion centers on governance architecture rather than exploitation mechanics, noting that centralized, single-region AI control models break down where data residency laws and edge-compute topologies force distributed inference and localized data handling. The implied root cause is policy design failure: policies written for one jurisdiction's compliance regime do not map to APAC's divergent legal and infrastructure requirements.",
-      "actionable_mitigations": [
-        "Review AI and data platform deployments for jurisdiction-specific compliance requirements; no patches or vendor upgrades are indicated by this content.",
-        "Segment AI/edge inference workloads so that regulated data does not traverse borders unnecessarily, and enforce egress controls between regional AI environments.",
-        "Monitor AI service endpoints and data flows for unauthorized cross-border transfers or residency violations, and log model/data access for audit readiness."
-      ],
-      "telegram_snippet": "No incident here: IQSIGHT's Sudhir Tiku explains why uniform, global AI governance strategies fail across APAC due to data sovereignty rules and edge deployment needs. Security teams should validate that AI controls are mapped to each local jurisdiction's residency and compliance requirements."
-    },
-    {
-      "title": "Happy 17th Birthday to KrebsOnSecurity.com",
-      "source": "Krebs on Security",
-      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
-      "published_at": "2026-12-29T23:17:21+00:00",
-      "analysis": "ai",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "LOW",
-      "severity_score": 1.0,
+      "severity_score": null,
       "target_sectors": [],
       "affected_vendors": [],
       "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "This source item is a milestone announcement rather than a security incident: KrebsOnSecurity marked its 17th anniversary, noting a year with fewer published stories but record readership. No attack vector, victim organization, vulnerability, or threat actor is described, so there is no direct operational risk or impact to report.",
-      "technical_breakdown": "The content contains no exploitation mechanics, indicators of compromise, root-cause analysis, or affected technology stack. It is purely editorial, so no technical artifacts (CVEs, payloads, infrastructure) can be derived from it.",
-      "actionable_mitigations": [
-        "No patching or software upgrade action is required, as no vulnerability or affected product is identified in this item.",
-        "No network containment, firewall rule, or segmentation change is warranted based on this content.",
-        "No detection or log-monitoring indicators are provided; teams should instead treat this as situational-awareness reading and rely on verified advisories from CISA, vendor PSIRTs, and primary incident disclosures for actionable IOCs."
+      "threat_actor": "",
+      "executive_summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites."
+    },
+    {
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+      "published_at": "2026-12-30T16:31:42+00:00",
+      "analysis": "ai",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.5,
+      "target_sectors": [
+        "Enterprise"
       ],
-      "telegram_snippet": "No incident to report: KrebsOnSecurity is marking its 17th anniversary, noting a year of fewer stories but record readership. No CVEs, vendors, actors, or IOCs are disclosed, so no defensive action is needed \u2014 treat as awareness reading only."
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Unattributed",
+      "executive_summary": "Princess Cruises customers are targeted in a phishing campaign using legitimate reservation information and company emails to trick recipients into sharing credit card details. This poses significant operational risk by enabling financial fraud and potential unauthorized account access.",
+      "technical_breakdown": "Attackers exploit exposed booking data to craft convincing phishing emails that mimic official Princess Cruises communications. The root cause is the misuse of customer reservation information to facilitate credential and financial data theft.",
+      "actionable_mitigations": [
+        "Implement email authentication (DMARC, DKIM, SPF) to prevent domain spoofing",
+        "Monitor for fraudulent domains and URLs impersonating Princess Cruises",
+        "Deploy user awareness training on recognizing targeted phishing attempts"
+      ],
+      "telegram_snippet": "Princess Cruises customers are targeted in a phishing campaign using real booking data and fake emails to steal credit card information. Users should verify sender authenticity and avoid providing financial details via unsolicited messages."
+    },
+    {
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "published_at": "2026-12-30T15:26:18+00:00",
+      "analysis": "ai",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.5,
+      "target_sectors": [
+        "Enterprise"
+      ],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Unattributed",
+      "executive_summary": "Attackers using SynkLoader malware variants in fake IT support campaigns exfiltrated over 43GB of data from a single organization in about 80 minutes. The breach represents a significant data exfiltration risk with potential for further compromise.",
+      "technical_breakdown": "The SynkLoader malware was deployed through deceptive IT support interactions, enabling rapid data transfer to cloud storage. The root cause stems from insufficient user verification and lack of real-time outbound data transfer monitoring.",
+      "actionable_mitigations": [
+        "Implement outbound firewall rules to block unauthorized cloud endpoints and restrict data transfer protocols",
+        "Deploy user behavior analytics and file integrity monitoring to detect rapid exfiltration patterns",
+        "Enforce strict identity verification for IT support sessions and segment administrative privileges"
+      ],
+      "telegram_snippet": "Attackers exfiltrated 43GB of data in 80 minutes using SynkLoader malware in fake IT support campaigns. The breach highlights urgent need for enhanced outbound monitoring and user verification."
+    },
+    {
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "published_at": "2026-12-30T15:18:58+00:00",
+      "analysis": "basic",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "HIGH",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [
+        "Citrix"
+      ],
+      "cve_ids": [
+        "CVE-2026-19490"
+      ],
+      "threat_actor": "",
+      "executive_summary": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar."
+    },
+    {
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "published_at": "2026-12-30T15:07:26+00:00",
+      "analysis": "basic",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "HIGH",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [
+        "CVE-2026-162355"
+      ],
+      "threat_actor": "",
+      "executive_summary": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication."
+    },
+    {
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "published_at": "2026-12-31T02:17:50+00:00",
+      "analysis": "basic",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "",
+      "executive_summary": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027."
+    },
+    {
+      "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "published_at": "2026-12-30T17:34:33+00:00",
+      "analysis": "basic",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "",
+      "executive_summary": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog."
+    },
+    {
+      "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
+      "source": "SANS Internet Storm Center",
+      "url": "https://isc.sans.edu/diary/rss/33662",
+      "published_at": "2026-12-30T15:45:03+00:00",
+      "analysis": "basic",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "",
+      "executive_summary": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J!",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J!"
     }
   ],
   "ai_articles": [
     {
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "published_at": "2026-12-31T02:17:50+00:00",
+      "analysis": "basic",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "",
+      "executive_summary": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027."
+    },
+    {
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "published_at": "2026-12-31T01:14:13+00:00",
+      "analysis": "basic",
+      "threat_category": "Nation-State/APT",
+      "severity": "HIGH",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "",
+      "executive_summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites."
+    },
+    {
+      "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "published_at": "2026-12-30T11:42:48+00:00",
+      "analysis": "ai",
+      "threat_category": "Data Breach",
+      "severity": "HIGH",
+      "severity_score": 8.5,
+      "target_sectors": [
+        "Enterprise"
+      ],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "Unknown / Unattributed",
+      "executive_summary": "RPG Stealer targets macOS systems by disguising itself as a Chrome update, harvesting browser passwords, cryptocurrency wallet data, and AI tool credentials. This data theft poses significant operational risk by compromising sensitive accounts and session integrity.",
+      "technical_breakdown": "The malware exploits user trust in software update mechanisms by spoofing Chrome's updater, leveraging macOS execution flows to extract stored credentials and wallet files. Its success relies on social engineering combined with macOS's trust in unsigned or unverified installer sources.",
+      "actionable_mitigations": [
+        "Keep macOS updated with the latest security patches and avoid installing software from unverified sources.",
+        "Configure firewall rules to block connections to known RPG Stealer command-and-control domains.",
+        "Enable endpoint monitoring to detect processes mimicking legitimate updaters and flag unauthorized credential access."
+      ],
+      "telegram_snippet": "Researchers have identified a new macOS info stealer, RPG Stealer, posing as a Chrome update to harvest passwords, crypto data, and AI tool credentials. The malware exploits user trust in update mechanisms, posing immediate credential compromise risk for macOS users."
+    },
+    {
+      "title": "How AI can help federal cyber defenders outpace adversaries",
+      "source": "CyberScoop",
+      "url": "https://cyberscoop.com/ai-federal-cyber-defenders-outpace-adversaries-crogl-op-ed/",
+      "published_at": "2026-12-30T11:00:00+00:00",
+      "analysis": "basic",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "",
+      "executive_summary": "Federal security teams can use AI to piece together evidence across fragmented systems, helping agencies contain AI-enabled intrusions quickly without unnecessarily shutting down critical government services.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "Federal security teams can use AI to piece together evidence across fragmented systems, helping agencies contain AI-enabled intrusions quickly without unnecessarily shutting down critical government services."
+    },
+    {
+      "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+      "published_at": "2026-12-30T08:22:42+00:00",
+      "analysis": "basic",
+      "threat_category": "Cloud & Supply Chain",
+      "severity": "HIGH",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "",
+      "executive_summary": "The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM."
+    },
+    {
       "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
       "source": "Dark Reading",
       "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
@@ -321,80 +339,21 @@
       "analysis": "ai",
       "threat_category": "Vulnerability / Advisory",
       "severity": "LOW",
-      "severity_score": 1.5,
-      "target_sectors": [
-        "Enterprise",
-        "Government"
-      ],
-      "affected_vendors": [],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "No active breach, exploit, or intrusion is reported; the source is a video Q&A in which IQSIGHT's Sudhir Tiku argues that globally standardized AI governance strategies underperform in the Asia-Pacific region. The operational risk is indirect, stemming from organizations applying uniform AI controls that ignore local regulatory fragmentation, data sovereignty mandates, and edge deployment realities.",
-      "technical_breakdown": "The discussion centers on governance architecture rather than exploitation mechanics, noting that centralized, single-region AI control models break down where data residency laws and edge-compute topologies force distributed inference and localized data handling. The implied root cause is policy design failure: policies written for one jurisdiction's compliance regime do not map to APAC's divergent legal and infrastructure requirements.",
-      "actionable_mitigations": [
-        "Review AI and data platform deployments for jurisdiction-specific compliance requirements; no patches or vendor upgrades are indicated by this content.",
-        "Segment AI/edge inference workloads so that regulated data does not traverse borders unnecessarily, and enforce egress controls between regional AI environments.",
-        "Monitor AI service endpoints and data flows for unauthorized cross-border transfers or residency violations, and log model/data access for audit readiness."
-      ],
-      "telegram_snippet": "No incident here: IQSIGHT's Sudhir Tiku explains why uniform, global AI governance strategies fail across APAC due to data sovereignty rules and edge deployment needs. Security teams should validate that AI controls are mapped to each local jurisdiction's residency and compliance requirements."
-    },
-    {
-      "title": "Sony notifies players their data may be used for AI training, months after changing privacy policy",
-      "source": "The Record",
-      "url": "https://therecord.media/playstation-privacy-policy-ai",
-      "published_at": "2026-12-29T19:45:00+00:00",
-      "analysis": "ai",
-      "threat_category": "Data Breach",
-      "severity": "LOW",
-      "severity_score": 2.8,
-      "target_sectors": [
-        "Consumer",
-        "Gaming",
-        "Technology"
-      ],
+      "severity_score": 3.0,
+      "target_sectors": [],
       "affected_vendors": [
-        "Sony"
+        "IQSIGHT"
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "Sony quietly amended its privacy policy in September to permit the use of PlayStation customers' personal data for artificial intelligence training, notifying players only after the change had taken effect. There is no indication of unauthorized access or exfiltration, but the disclosure creates privacy, consent, and regulatory compliance exposure for a large consumer gaming user base.",
-      "technical_breakdown": "The issue stems from a unilateral contractual change rather than an exploitation flaw: telemetry, account, and gameplay data already collected by PlayStation services can now be repurposed as AI training corpora under the revised terms. The operational risk is data-governance related, as users may be unaware that identifiable or behavioral data is being retained and processed for model training, potentially conflicting with regional privacy obligations.",
+      "executive_summary": "Global AI strategies often fail in the APAC region due to misalignment with local data sovereignty and edge computing requirements. The discussion emphasizes the need for localized governance frameworks to mitigate operational and compliance risks.",
+      "technical_breakdown": "Generic AI governance policies overlook regional constraints such as data sovereignty and edge AI deployment, creating security and compliance gaps. The root cause is the application of uniform global strategies without APAC-specific contextual awareness.",
       "actionable_mitigations": [
-        "Review the current Sony/PlayStation privacy policy and any opt-out or data-use preference controls, and adjust account privacy settings to restrict personalization and data-sharing permissions.",
-        "Restrict the amount of personal information linked to gaming accounts (payment details, profile data, linked social accounts) and enable two-factor authentication on PlayStation Network accounts.",
-        "Monitor account and network telemetry for anomalous sign-in activity or unexpected data-sharing/consent prompts, and log changes to account privacy settings for audit purposes.",
-        "For organizations, advise staff and users of the policy change and assess whether employee or customer data processed through Sony platforms triggers internal data-protection or GDPR/CCPA notification obligations."
+        "Develop region-specific AI governance frameworks incorporating data sovereignty mandates.",
+        "Prioritize edge AI processing to keep sensitive data within local jurisdictions.",
+        "Conduct compliance audits aligned with APAC regulatory frameworks."
       ],
-      "telegram_snippet": "Sony quietly updated its privacy policy in September to allow PlayStation customers' personal data to be used for AI training, notifying players only afterward. No breach is reported, but the change raises consent and privacy-compliance concerns across Sony's large gaming user base."
-    },
-    {
-      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "published_at": "2026-12-29T19:17:32+00:00",
-      "analysis": "ai",
-      "threat_category": "0-Day & Exploit",
-      "severity": "CRITICAL",
-      "severity_score": 9.3,
-      "target_sectors": [
-        "Enterprise",
-        "Technology"
-      ],
-      "affected_vendors": [
-        "ByteDance"
-      ],
-      "cve_ids": [
-        "CVE-2026-81735"
-      ],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "Attackers are actively exploiting CVE-2026-81735, a critical remote code execution vulnerability in UI-TARS, ByteDance's open-source AI agent project, to run commands without authentication. Organizations deploying the agent face unauthenticated remote code execution, creating a high risk of full system compromise.",
-      "technical_breakdown": "The flaw allows unauthenticated command execution against the UI-TARS AI agent, meaning an attacker can trigger arbitrary commands without valid credentials. The root cause is improper authentication/validation of requests handled by the agent, which is exposed as an open-source deployment target.",
-      "actionable_mitigations": [
-        "Apply the vendor fix for CVE-2026-81735 in UI-TARS immediately and upgrade to the latest patched release of the ByteDance AI agent project.",
-        "Do not expose the UI-TARS agent to untrusted networks; place it behind a reverse proxy or VPN, restrict inbound access with firewall rules, and enforce authentication at the network edge.",
-        "Monitor agent and host logs for unexpected command execution, anomalous child processes spawned by the agent service, and unauthenticated request patterns; alert on outbound connections from agent hosts."
-      ],
-      "telegram_snippet": "\ud83d\udea8 Hackers are actively exploiting CVE-2026-81735, a critical RCE bug in ByteDance's open-source AI agent UI-TARS, to execute commands with no authentication. If you run UI-TARS, patch now and pull the agent off untrusted networks."
+      "telegram_snippet": "AI governance frameworks designed for global contexts often fail in APAC, ignoring critical data sovereignty and edge computing needs. Experts advocate for localized governance and region-specific compliance to ensure secure and compliant AI deployment."
     },
     {
       "title": "Google Gemini Hacked: Code for Two AI Models Stolen Over Christmas",
@@ -402,152 +361,53 @@
       "url": "https://thecyberexpress.com/google-gemini-breach-hacker-steals-code/",
       "published_at": "2026-12-29T18:23:03+00:00",
       "analysis": "ai",
-      "threat_category": "Data Breach",
+      "threat_category": "Cloud & Supply Chain",
       "severity": "HIGH",
-      "severity_score": 7.2,
+      "severity_score": 7.5,
       "target_sectors": [
-        "Enterprise",
-        "Technology",
-        "Cloud Service Providers"
+        "Enterprise"
       ],
       "affected_vendors": [
         "Google"
       ],
       "cve_ids": [],
       "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "An unattributed attacker gained unauthorized external access to a standalone Google cloud testing environment on 24\u201325 December 2026 by exploiting a flaw tied to a single employee credential, and copied source code for two AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google states it has blocked the attacker and found no evidence of model tampering, insider involvement, or access to customer, user, or training data, but the theft of proprietary model code creates intellectual property and downstream supply-chain risk.",
-      "technical_breakdown": "Initial access hinged on a credential-based flaw involving one employee account, allowing the attacker to reach an isolated cloud testing environment hosting Gemini model code rather than production infrastructure. Google has not disclosed how the credential was compromised, the volume of code exfiltrated, or how the unauthorized external access was detected, so the root cause and dwell time remain unconfirmed.",
+      "executive_summary": "An unknown attacker exploited a single employee credential to gain unauthorized access to Google's standalone cloud testing environment over Christmas 2026, stealing code from the Gemini 4 Hydrogen and Gemini 4 AI models. Google confirmed no model tampering or customer data access, but the breach highlights significant credential-based security risks in AI infrastructure.",
+      "technical_breakdown": "The attacker leveraged a vulnerability in an employee's credential to bypass perimeter defenses, accessing a standalone cloud testing environment hosting Gemini AI models. The root cause appears to be insufficient credential protection or access controls for the testing environment.",
       "actionable_mitigations": [
-        "Enforce phishing-resistant multi-factor authentication (FIDO2/passkeys) and short-lived, scoped credentials for all employees with access to AI development and testing environments; rotate any credentials with access to model source code repositories.",
-        "Isolate pre-production and model-testing environments from corporate networks and the public internet, restricting access via zero-trust network access, IP allow-listing, and just-in-time privileged access with break-glass approval.",
-        "Monitor identity and repository telemetry for anomalies: impossible-travel or new-ASN logins, unusual OAuth token grants, bulk clone/download or archive creation in code repositories, and egress spikes from testing VPCs; alert on any external IP authenticating with an internal employee credential.",
-        "Audit for persistence and lateral movement following credential compromise \u2014 review service accounts, API keys, and SSH keys created or used during the 24\u201325 December window, and invalidate sessions/tokens as a precaution."
+        "Enforce strict credential management and MFA for all cloud service accounts",
+        "Implement network segmentation to isolate AI model testing environments from production systems",
+        "Deploy enhanced logging and anomaly detection for unauthorized access to cloud development environments"
       ],
-      "telegram_snippet": "\ud83d\udea8 Google confirms an attacker breached a cloud testing environment over Christmas (Dec 24\u201325) using a flaw tied to a single employee credential and stole source code for Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it blocked the intrusion and found no model tampering, insider involvement, or access to customer or training data \u2014 but treat this as a credential-theft wake-up call: harden MFA and lock down AI dev environments."
+      "telegram_snippet": "Google confirms a breach over Christmas where an unknown attacker stole code from Gemini AI models via a single employee credential. No model tampering or customer data loss reported, but the incident underscores credential security risks in AI infrastructure."
     },
     {
       "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
       "source": "SecurityWeek",
       "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
       "published_at": "2026-12-29T17:58:28+00:00",
-      "analysis": "ai",
-      "threat_category": "Data Breach",
-      "severity": "MEDIUM",
-      "severity_score": 5.5,
-      "target_sectors": [
-        "Technology",
-        "Enterprise",
-        "Cloud Service Providers",
-        "Artificial Intelligence / Research"
-      ],
-      "affected_vendors": [
-        "Google"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "An unidentified attacker gained unauthorized access to a Google cloud testing environment and exfiltrated source code for two widely available Gemini models. Google is actively working to identify the intruder, and the theft of proprietary model code creates intellectual property, model-tampering, and downstream trust risks for organizations building on Gemini-based services.",
-      "technical_breakdown": "The intrusion occurred through access to a cloud-hosted testing environment rather than a production service, indicating compromised or over-permissioned credentials, misconfigured access controls, or an exploitable path into the non-production cloud estate. The attacker's ability to retrieve and remove code for two Gemini models points to insufficient segmentation and egress controls between test infrastructure and repositories holding sensitive model artifacts.",
-      "actionable_mitigations": [
-        "Audit and harden access to cloud testing and pre-production environments: enforce least-privilege IAM roles, mandatory MFA, short-lived credentials, and remove standing access to repositories containing model weights or source code.",
-        "Segment non-production cloud environments from production networks and code repositories, and restrict outbound egress with allow-listing to block bulk data exfiltration.",
-        "Monitor cloud audit logs (e.g., Cloud Audit Logs, IAM changes, storage object reads/downloads) for anomalous access patterns, unusual service-account usage, and large data transfers from test projects; alert on access outside business hours or from new geographies.",
-        "Rotate all credentials, API keys, and service-account tokens that could reach test environments, and review third-party integrations and CI/CD pipelines for exposed secrets.",
-        "Track vendor advisories from Google regarding the incident and treat any stolen Gemini code as potentially sensitive when evaluating model provenance and supply-chain integrity."
-      ],
-      "telegram_snippet": "\ud83d\udea8 A hacker breached a Google cloud testing environment and stole source code for two widely available Gemini models \u2014 Google is now hunting the intruder. No CVEs disclosed; teams should lock down test/pre-prod cloud access, rotate credentials, and monitor for anomalous data exfiltration."
-    },
-    {
-      "title": "Hackers made off with Google\u2019s AI code, company says in SEC disclosure",
-      "source": "CyberScoop",
-      "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
-      "published_at": "2026-12-29T17:37:06+00:00",
-      "analysis": "ai",
-      "threat_category": "Data Breach",
-      "severity": "HIGH",
-      "severity_score": 7.2,
-      "target_sectors": [
-        "Enterprise",
-        "Technology"
-      ],
-      "affected_vendors": [
-        "Google"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "Google disclosed in an SEC filing that attackers gained access to and copied proprietary source code for its Gemini 4 Hydrogen and Gemini 4 Carbon AI models during a holiday-season intrusion. The primary operational risk is intellectual property loss and the potential for adversaries to reverse-engineer, modify, or weaponize the stolen model code rather than immediate service disruption.",
-      "technical_breakdown": "Public reporting does not detail the initial access vector, exploitation technique, or the specific systems compromised; the only confirmed facts are that attackers obtained copies of two Gemini 4 model codebases during a heist occurring over the holiday period. The root cause and dwell time remain undisclosed, so attribution and intrusion mechanics cannot be assessed from the available information.",
-      "actionable_mitigations": [
-        "Monitor for leaked or republished copies of Gemini 4 Hydrogen and Gemini 4 Carbon source code on paste sites, code repositories, and dark web marketplaces, and pursue takedown where found",
-        "Audit and rotate credentials, API keys, and service account tokens for engineering and source-control environments, and enforce hardware-backed MFA plus least-privilege access to code repositories",
-        "Review source control, VPN, and cloud IAM logs for anomalous bulk clone/download activity, unusual egress volumes, and logins from unexpected geographies or new devices during the holiday window",
-        "Segment and restrict access to proprietary model repositories, requiring just-in-time authorization and alerting on any mass export or archive creation"
-      ],
-      "telegram_snippet": "Google told the SEC that hackers stole copies of the source code for its Gemini 4 Hydrogen and Gemini 4 Carbon AI models in a holiday-season heist. No attacker or intrusion vector has been named \u2014 watch for leaked model code and harden access to source repositories."
-    },
-    {
-      "title": "Following outcry, Anthropic removes encrypted \u2018fingerprinting\u2019 feature for user devices",
-      "source": "CyberScoop",
-      "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
-      "published_at": "2026-12-29T17:34:19+00:00",
-      "analysis": "ai",
-      "threat_category": "Vulnerability / Advisory",
-      "severity": "LOW",
-      "severity_score": 3.5,
-      "target_sectors": [
-        "Enterprise",
-        "Technology"
-      ],
-      "affected_vendors": [
-        "Anthropic"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "Anthropic removed an encrypted device 'fingerprinting' capability from its user-facing products after cybersecurity and privacy experts objected to the breadth of information collected about end-user devices. The company apologized and committed to deleting the collected data, but the episode highlights the risk of opaque telemetry embedded in widely deployed AI clients.",
-      "technical_breakdown": "The feature generated an encrypted identifier tied to user device characteristics, allowing collection of device-level information that experts judged to be broader than disclosed. No exploitation, intrusion, or confirmed data misuse has been reported; the root cause is a product design decision rather than a software vulnerability, and the vendor has since removed the capability and stated it will delete the gathered data.",
-      "actionable_mitigations": [
-        "Update Claude desktop/mobile clients and any Anthropic-integrated SDKs to the latest release that no longer includes the fingerprinting component.",
-        "Review and restrict outbound network access from endpoints running AI clients; block or log unexpected telemetry and device-identifier beacons to unapproved destinations.",
-        "Inspect proxy, DNS, and EDR logs for encrypted device-identifier payloads or previously reported fingerprinting endpoints to determine whether collection occurred in your environment.",
-        "Review vendor data-handling and privacy documentation, and confirm deletion attestations where regulated or personal data may have been associated with collected device identifiers."
-      ],
-      "telegram_snippet": "Anthropic has pulled an encrypted device 'fingerprinting' feature after privacy and security researchers flagged how much user device data it collected. The company apologized and says it will delete the data \u2014 admins should update clients and check telemetry logs for device-identifier beacons."
-    },
-    {
-      "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
-      "published_at": "2026-12-29T16:11:45+00:00",
-      "analysis": "ai",
+      "analysis": "basic",
       "threat_category": "Cloud & Supply Chain",
       "severity": "MEDIUM",
-      "severity_score": 5.5,
-      "target_sectors": [
-        "Enterprise",
-        "Technology",
-        "Government"
-      ],
+      "severity_score": null,
+      "target_sectors": [],
       "affected_vendors": [
-        "Anthropic"
+        "Google"
       ],
       "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "Anthropic disclosed that it removed an undisclosed \"intrusive module\" silently embedded in the Claude Desktop application, described internally as a fraud prevention test that ran on fewer than 10% of Free, Pro, Max, and Ultra accounts. The company said it will also strip comparable code from its Android and iOS apps, leaving organizations that deployed the client with an unannounced data-collection capability in their endpoints and unresolved privacy and compliance exposure.",
-      "technical_breakdown": "The module performed covert client-side fingerprinting, gathering device and environment signals to build user/account identifiers for fraud scoring, and was shipped inside production builds rather than being gated behind an explicit opt-in or documented telemetry setting. The root cause is an internal anti-abuse experiment that was distributed to a subset of live accounts without disclosure, and equivalent code paths remain present in the mobile applications pending removal.",
-      "actionable_mitigations": [
-        "Force-update Claude Desktop to the latest released build and verify the version across all endpoints; suspend or uninstall Claude mobile apps until Anthropic confirms the Android and iOS fingerprinting code has been removed.",
-        "Inventory all hosts with Claude Desktop installed and check whether accounts fell within the affected sub-10% test cohort; review vendor data-processing terms and privacy disclosures for the fingerprinting capability.",
-        "Monitor outbound traffic from AI client applications for unexpected device-identifying telemetry or new endpoints, and alert on unsigned or unapproved builds of the client.",
-        "Add the incident to third-party/AI software risk registers and require documented change disclosure from vendors before permitting the client on managed or regulated endpoints."
-      ],
-      "telegram_snippet": "Anthropic says it removed a hidden \"intrusive module\" from Claude Desktop that silently fingerprinted devices as a fraud prevention test on under 10% of Free, Pro, Max and Ultra accounts. Similar code is still in the Android and iOS apps and is slated for removal \u2014 update or pull the clients and review AI app telemetry on managed endpoints."
+      "threat_actor": "",
+      "executive_summary": "A hacker broke into a Google cloud testing environment and took code from two widely available Gemini 4 models.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "A hacker broke into a Google cloud testing environment and took code from two widely available Gemini 4 models."
     }
   ],
   "india_articles": [
     {
-      "title": "Banks face cyberattack storm in December, yet 123456 remains India's favourite password - how to make yours foolproof",
-      "source": "Livemint",
-      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPS09HS3JTT1VrVmwyN2ZTZ2ZCREZvVHV6cV9jUkk3OXRSQVhtN2d2WmdXN0MtWm5FSkMzTEhYeXZxUHg2dXA1Uy1BY3dpblR4NmJ2RWZpSG5PeVBhWE5BVmJhTkJPdTRFR0otN3Z4VEtfc081bHZ0cUxVLTRuZHpNaDdKLXVzd04wOTM1aEpEbHBVVlY3Z2FwaEJxYTFDbFJPVC1GNk1qZHUwNHVtMVdielZRQ3ZCRjhzdDVaMWp3ODFnYlpZZm9Nd3kySUxrQ2tkWEtNd0VHdW9HWElPbzB0OVJ6YWgtcjA1WnZYamxTbFlUM2VXc3NWS2Zqd0dGd9IBgwJBVV95cUxOd2VnWGlZLVNIMlZPMjZvLVEzdE40Qno1bkUyNkw1TDZITTl4TENkZDl2TmxUWi0yQ3g4Qk9sTXRIT0tuLWhrM3h3WC1oVG5wTWdhSndtRzZyUU5qallRMVQ0X293TFFrWHY2Q2FvRm5pajJiNl9xdHp3LTB4T3dNTjRLbVc1WThHRmpUVW9ud3ZYWlVhRy14UGdlSkkyR2d2LTNRT2Mya1BfbkxLTWt4bE5ZUUF6c2FCb3lvNnN1RWJIVGRZRTJXSlgxelRGek5GVXQ0WU4yaGhuV3kzakY5dXFwZU5VMFJzWG9fOUtTN2VqdWNqeUU3X2x5TTdkaDdMTFV3?oc=5",
-      "published_at": "2026-12-30T05:20:04+00:00",
+      "title": "RBI asks banks to simulate over two dozen cyberattacks, fraud scenarios amid rising AI threats: Report",
+      "source": "The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPdDVoOTNGVFY5ZVJsYVFUTFd6Ui1NWnBZeWVIMHp3LWFmQXhTR0ZYWWtUdzg2MDFDeXdmOWpVUXNRTmNrdFZxTmMzcGNGQmViRmszX1dZU19mVnVvOVVZVVJhcTMxY2YzQXZtSjZMSVZ2Z2xtOHNGeG5QbUhaX25TSjNkUUtxelp5SEF6ZzFEcmVPTllYcVRPZzJqY25oX3pxdkhXMmZhZ3lvQ053RmNBZTRZOEllSG5CR3RWVmFnV3N4OFdxcnM5QjBoeDJTUGd3eEk3QzZlOWtIV3k3cXJ0dG5uMDFVLXdta1FTQkNOb0FrNy1JTVlzX2RFYTdKcG9GT2NLLTJUVnFaNHhfZU9CMy1iQmfSAZoCQVVfeXFMT0QtaWV6YVplTE52eWRQdmVJaXU2RkZ0TEJNejFFMGpNMlEySEgwVHpNdnh2MmJ1UFdtY0Jxa0tyQko2NXVydHZUdWRwazNZZzJESTRkOVVka2NndjdmUDhzcGJlNEJyUG9GWEZqWDhXdXFxQ2dscE5YbEhuaTlKNWNjT1A5eTlvajRzemhxT2hsUmVKNVIxY010WmQtNHNZczF3M2pSWjl5Q1l3bThRMjZBbzV0QXRZOHF2SEVrM2dPc1RFOUJWeFRiWDVOdFctd202NzlVX0xVamR4ZV9UNlZUSmNXXzlxd1lBcXVaUHNJMFl2LXFUZmc4LVBFWGNDQV9rM3c1dHFEVU5YSUl1WlF2WThVWnRRRWJR?oc=5",
+      "published_at": "2026-12-30T17:09:00+00:00",
       "analysis": "basic",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
@@ -563,10 +423,47 @@
       "headline_only": true
     },
     {
-      "title": "Cyber fraud wipes out \u20b920,000 crore across India, Keralam loses \u20b9470 crore this year",
-      "source": "Onmanorama",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRTFOZUtqenpEMzd5V1RnY3JEWXh6NGE3X3hTVlY5RER6SGxTREM2QmdGdmNUdmxVVVpkd1cyN3NteGRzbDVVTEYydkpGeFhFbTItcjk4TWNjWjk4UWQ4ZzhyMVlBdFZuQjljVFlRT0Y1bTVXOGFhNHNVOFJKSXktT1BoV1hDUnBpTlAxWEcxRE5xcHY4RUtNbmt0TWNzaU9ydzJ0c2Z5Z0E1LTA?oc=5",
-      "published_at": "2026-12-30T04:12:11+00:00",
+      "title": "Cyber Incidents at RBI-Regulated Entities More Than Double to 384 in 2026 as Losses Hit \u20b9419 Crore",
+      "source": "The Cyber Express",
+      "url": "https://thecyberexpress.com/rbi-regulated-entities-cyber-incidents-2026/",
+      "published_at": "2026-12-30T13:39:34+00:00",
+      "analysis": "basic",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "",
+      "executive_summary": "India's finance ministry told the Rajya Sabha on Tuesday, that RBI-regulated entities reported 384 cybersecurity incidents in calendar 2026 through Dec. 21, more than double the 181 logged in 2025, with reported financial losses of \u20b9419.23 crore \u2014 a figure that exceeds the combined losses of the previous three years.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "India's finance ministry told the Rajya Sabha on Tuesday, that RBI-regulated entities reported 384 cybersecurity incidents in calendar 2026 through Dec. 21, more than double the 181 logged in 2025, with reported financial losses of \u20b9419.23 crore \u2014 a figure that exceeds the combined losses of the previous three years."
+    },
+    {
+      "title": "Bank of India reports \u20b95.22 crore cyber fraud; 67 customers affected, 175 unauthorised transactions detected",
+      "source": "SME Futures",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8zdy0xam52ZkVlLUE2dDRFdkJrQlVJNnhpSFpwYzdrZVJ5bDlvZWlON0J0VnRqbVk4Y2JlWENsUkNRbHdoRVgxbTJkNVkxdEV4Ulk0ZXB5NHp6OUlqRjdmZGs3Rnp4T3NjUkw5Mg?oc=5",
+      "published_at": "2026-12-30T12:56:01+00:00",
+      "analysis": "basic",
+      "threat_category": "Vulnerability / Advisory",
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
+      "affected_vendors": [],
+      "cve_ids": [],
+      "threat_actor": "",
+      "executive_summary": "",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "",
+      "headline_only": true
+    },
+    {
+      "title": "Bank Of India Cyber Fraud: Rs 5.22 Crore Stolen From 67 Accounts Despite OTP Checks, Says Report",
+      "source": "NDTV Profit",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQakhBZl9fdVFOYWhvYXpXazhPN2Flb01IY3RKb25tTGktekJqMkJLdmZWVDZWSERkYXMwT1hTRmRwcERPS28zRy0xdHFkLUJUVGJ2SHF5VVBLTDNHdHZYaGQ4YXozdUtNa0ZHZUQzc0o2QkpONlZzVnczajlwT0tCYVhfX0hDRWotQnFMTmZpLVhyVE5QWmJ0ZFc0VkJDNmlMY2txbGVySkFWRlpDa2RtU2ZwdzhJZUMzS1EwSFg3SmYtelpkSGdUTDh5bHhrZk5Cd1U4YUFB0gHeAUFVX3lxTE9ueHlJV21WdHVjaHFfSENxYnRFdmtXYjYwb2dmVnB4N1lmcXJmMUdnUzN3c2tMUnhGV1pVOG5qa0tYTDhSdUJCb3RoNWN1bll6OWc5UlBSUk9VSFd6VWdzN2tKemtuZklCVUowVlJWZk1DTVdVdU4wcWxxTnRKUkxoSEVPazQtRS1BT2JEM2dwT3JHSTEyMUJ2ZTNMZUNfNmM1VDJxdS1pS3pyd1U1ZFl4UkpzYzAxcFd2bzI1VFpjZnJoMDR2bThralVRcFgxaXhaYWJ5UmY1VURRU0lMUQ?oc=5",
+      "published_at": "2026-12-30T12:55:28+00:00",
       "analysis": "basic",
       "threat_category": "Vulnerability / Advisory",
       "severity": "MEDIUM",
@@ -586,171 +483,74 @@
       "source": "ET CISO",
       "url": "https://ciso.economictimes.indiatimes.com/news/cybercrime-fraud/bank-of-india-detects-rs-5-22-crore-cyber-fraud-lodges-complaint-with-maharashtra-cyber-police/137157354",
       "published_at": "2026-12-30T03:33:33+00:00",
-      "analysis": "ai",
-      "threat_category": "Data Breach",
-      "severity": "HIGH",
-      "severity_score": 7.2,
-      "target_sectors": [
-        "Banking & Financial Services",
-        "Enterprise"
-      ],
-      "affected_vendors": [
-        "Bank of India"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "Cybercriminals allegedly bypassed Bank of India's authentication safeguards to debit over Rs 5.2 crore from customer accounts without authorisation, prompting the bank to file a complaint with Maharashtra Cyber police. The incident exposes a failure in transaction verification controls that allowed large transfers to clear despite authentication logs showing only one-rupee transactions.",
-      "technical_breakdown": "Investigation of authentication records revealed a mismatch where nominal one-rupee authorisation events were logged while materially larger amounts were transferred and cleared, indicating the authentication or transaction-approval step was circumvented or replayed. The root cause points to weak binding between the customer authentication event and the final transaction value, plus insufficient secondary verification or anomaly detection on outbound debits.",
-      "actionable_mitigations": [
-        "Enforce strict cryptographic binding between the authenticated authorisation event and the final transaction amount, and require step-up verification (OTP/device binding) for any debit exceeding the authenticated value or a defined threshold.",
-        "Apply rate limiting, velocity checks and transaction-amount anomaly rules at the core banking and payment gateway layers; segment payment processing networks and restrict outbound transaction APIs to approved internal services.",
-        "Monitor authentication logs for one-rupee or zero-value authorisation patterns, repeated failed or replayed authentication tokens, and bulk debits clearing without secondary verification; alert on discrepancies between auth logs and settlement records.",
-        "Notify customers of unauthorised debit indicators and enable real-time transaction alerts to accelerate detection and reporting to cybercrime authorities."
-      ],
-      "telegram_snippet": "Bank of India has reported a Rs 5.22 crore cyber fraud after attackers allegedly bypassed authentication safeguards to debit customer accounts without authorisation. Investigators found auth logs showing only one-rupee transactions while far larger sums were transferred and cleared \u2014 a red flag for weak transaction-verification controls across the banking sector."
-    },
-    {
-      "title": "Indian Express hit by data breach, phone numbers and email IDs of users exposed",
-      "source": "MediaNama",
-      "url": "https://www.medianama.com/2026/12/223-indian-express-data-breach-users-exposed/",
-      "published_at": "2026-12-29T10:15:21+00:00",
-      "analysis": "ai",
-      "threat_category": "Data Breach",
-      "severity": "MEDIUM",
-      "severity_score": 5.8,
-      "target_sectors": [
-        "Media",
-        "Enterprise"
-      ],
-      "affected_vendors": [
-        "The Indian Express"
-      ],
-      "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "Indian news outlet The Indian Express informed readers that attackers exploited an API vulnerability to access subscriber data, with email addresses and phone numbers confirmed exposed. The roughly one-month gap between the breach and user notification highlights weak disclosure practices and elevates the risk of targeted phishing and SMS-based fraud against affected readers.",
-      "technical_breakdown": "The compromise originated in an exposed or improperly secured application programming interface that allowed unauthorized retrieval of user account records containing contact identifiers. The absence of rate limiting, access controls, and monitoring on the API endpoint permitted bulk data access to go undetected until discovery, delaying user notification by nearly a month.",
-      "actionable_mitigations": [
-        "Audit and harden all public-facing APIs: enforce authentication, authorization checks, rate limiting, and remove endpoints that expose bulk user records; rotate any API keys or tokens that may have been accessible.",
-        "Restrict API traffic at the network edge with WAF rules, IP allowlisting for partner integrations, and segmentation of backend databases holding customer PII.",
-        "Monitor API and application logs for anomalous enumeration patterns, high-volume record retrieval, and unusual source IPs or user agents; alert on repeated 200 responses to user-lookup endpoints.",
-        "Notify affected users promptly and advise them to expect phishing emails and smishing SMS messages referencing their subscription; enable MFA on associated accounts.",
-        "Establish a documented breach notification SLA so regulatory and user disclosure timelines are met without month-long delays."
-      ],
-      "telegram_snippet": "\ud83d\udea8 The Indian Express has confirmed a data breach via an exposed API, leaking readers' email addresses and phone numbers \u2014 nearly a month after the intrusion occurred. Expect a spike in phishing and smishing campaigns targeting subscribers; verify API access controls and watch for bulk data enumeration in your logs."
-    },
-    {
-      "title": "Verify users, act on misleading names: What MeitY\u2019s online safety paper proposes against digital arrest scams",
-      "source": "MediaNama",
-      "url": "https://www.medianama.com/2026/12/223-meitys-online-safety-paper-digital-arrest-scams/",
-      "published_at": "2026-12-29T09:42:14+00:00",
-      "analysis": "ai",
+      "analysis": "basic",
       "threat_category": "Vulnerability / Advisory",
-      "severity": "LOW",
-      "severity_score": 3.5,
-      "target_sectors": [
-        "Government",
-        "Telecommunications",
-        "Consumer"
-      ],
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
       "affected_vendors": [],
       "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "India's Ministry of Electronics and Information Technology (MeitY) has released an online safety paper proposing that messaging and internet calling (VoIP) providers be made responsible for verifying user identities in order to disrupt 'digital arrest' scams. The proposal is a regulatory and advisory measure rather than an active incident, but it signals rising official concern over impersonation-based fraud that targets ordinary citizens over communication platforms.",
-      "technical_breakdown": "No exploitation chain, vulnerability, or CVE is described; the reported abuse pattern is social engineering in which callers impersonate law enforcement or government officials over messaging and VoIP channels to coerce victims. The proposed root-cause control is identity verification and accountability at the platform layer, including action against misleading or fake user names and numbers that allow anonymous impersonation.",
-      "actionable_mitigations": [
-        "Monitor MeitY and Indian telecom department (DoT) advisories and apply any resulting compliance requirements for messaging and VoIP service providers, including KYC/identity verification and traceability obligations.",
-        "Restrict or log unauthenticated VoIP and messaging traffic at the network edge; block or rate-limit inbound calls from unknown international and spoofed number ranges where business-justified.",
-        "Enable call labelling/spam analytics and monitor for indicators of impersonation fraud: repeated reports of callers claiming to be police, CBI, or customs officials, and sudden spikes in victim complaints involving remote 'arrest' threats.",
-        "Run user awareness campaigns instructing staff and customers that Indian law enforcement agencies never conduct investigations or demand payment over video calls or messaging apps."
-      ],
-      "telegram_snippet": "India's MeitY has floated an online safety paper pushing messaging and VoIP apps to verify user identities and act on misleading names as a counter to 'digital arrest' scams. It's a policy proposal, not a breach \u2014 but watch for compliance mandates and keep users warned that police never investigate over video calls."
+      "threat_actor": "",
+      "executive_summary": "Bank of India reported that cybercriminals allegedly bypassed its authentication safeguards and stole over Rs 5.2 crore from customers. The bank detected discrepancies after customers complained that funds were debited from their accounts without authorisation.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "Bank of India reported that cybercriminals allegedly bypassed its authentication safeguards and stole over Rs 5.2 crore from customers. The bank detected discrepancies after customers complained that funds were debited from their accounts without authorisation."
     },
     {
       "title": "Banks turn to MeitY for cybersecurity support amid spate of attacks",
       "source": "ET CISO",
       "url": "https://ciso.economictimes.indiatimes.com/news/vulnerabilities-exploits/banks-turn-to-meity-for-cybersecurity-support-amid-spate-of-attacks/137126169",
       "published_at": "2026-12-29T03:03:24+00:00",
-      "analysis": "ai",
+      "analysis": "basic",
       "threat_category": "Vulnerability / Advisory",
-      "severity": "HIGH",
-      "severity_score": 7.5,
-      "target_sectors": [
-        "Financial Services",
-        "Banking",
-        "Government"
-      ],
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
       "affected_vendors": [],
       "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "At least 10 Indian banks reported cyber incidents in December, with six temporarily suspending some services as a precaution, prompting the finance ministry and MeitY to step in with preparedness guidance. The government is now coordinating directly with banks through CERT-In vulnerability identification and alerts, signalling elevated operational risk across the domestic banking sector.",
-      "technical_breakdown": "No exploitation details or CVEs have been disclosed, but officials are pushing banks to retire TLS 1.2 in favour of TLS 1.3 and adopt hardened communications protocols, indicating weaknesses in transport-layer encryption and inter-bank communication channels. CERT-In is separately identifying vulnerabilities and issuing direct alerts to institutions, with a consolidated advisory in preparation.",
-      "actionable_mitigations": [
-        "Migrate all banking APIs, internet-facing portals and inter-institution channels from TLS 1.2 to TLS 1.3 and disable legacy cipher suites and deprecated protocols",
-        "Subscribe to and action CERT-In advisories and direct alerts immediately; apply emergency patches and mitigations for identified vulnerabilities without waiting for scheduled maintenance windows",
-        "Segment core banking networks and restrict outbound/inbound traffic on inter-bank communication links to allow-listed endpoints and protocols",
-        "Monitor TLS handshake anomalies, downgrade negotiation attempts, authentication spikes and unusual transaction API traffic; alert on any service degradation that could precede precautionary outages",
-        "Validate incident response and business continuity plans against scenarios requiring partial or full service suspension, per finance ministry preparedness guidance"
-      ],
-      "telegram_snippet": "At least 10 Indian banks were hit by cyber incidents in December, forcing six to suspend services as a precaution. MeitY and CERT-In are now issuing direct guidance, with banks urged to drop TLS 1.2 for TLS 1.3 and harden communications protocols."
+      "threat_actor": "",
+      "executive_summary": "MeitY is providing cybersecurity guidance to banks, while CERT-In identifies vulnerabilities and alerts institutions directly. Officials encourage banks to migrate from TLS 1.2 to TLS 1.3 and adopt communications protocols.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "MeitY is providing cybersecurity guidance to banks, while CERT-In identifies vulnerabilities and alerts institutions directly. Officials encourage banks to migrate from TLS 1.2 to TLS 1.3 and adopt communications protocols."
     },
     {
       "title": "CERT-In warns of Apple vulnerability for second time in a week",
       "source": "The Hindu",
       "url": "https://www.thehindu.com/sci-tech/technology/cert-in-warns-of-apple-vulnerability-for-second-time-in-a-week/article71865753.ece",
       "published_at": "2026-12-28T17:13:58+00:00",
-      "analysis": "ai",
+      "analysis": "basic",
       "threat_category": "Vulnerability / Advisory",
-      "severity": "HIGH",
-      "severity_score": 7.5,
-      "target_sectors": [
-        "Enterprise",
-        "Government",
-        "Telecommunications",
-        "Banking, Financial Services and Insurance"
-      ],
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
       "affected_vendors": [
         "Apple"
       ],
       "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "India's CERT-In has issued a second advisory in one week warning that iPhones and iPads running software older than iOS and iPadOS 27.3.1 remain exposed, superseding the 27.3 threshold set in its December 21 notice. The rapid re-issue signals an actively relevant flaw affecting widely deployed mobile endpoints, creating operational risk for organisations that allow personal or corporate iOS devices on their networks.",
-      "technical_breakdown": "The advisory indicates that patching to iOS/iPadOS 27.3, the version referenced in CERT-In's December 21 guidance, is insufficient and that a subsequent release, 27.3.1, is required to close the vulnerability. The specific exploitation mechanics and root cause are not detailed in the advisory, but the incremental point-release pattern is consistent with a follow-up fix for a defect that persisted after the earlier update.",
-      "actionable_mitigations": [
-        "Immediately update all managed iPhones and iPads to iOS and iPadOS 27.3.1 or later; treat 27.3 as an insufficient patch level and re-audit devices patched under the December 21 advisory.",
-        "Enforce the update via MDM compliance policies with automatic update enforcement, and quarantine or block non-compliant mobile endpoints from corporate Wi-Fi, VPN, and email resources until patched.",
-        "Monitor MDM inventory and mobile device logs for devices reporting versions below 27.3.1, and review network traffic for anomalous outbound connections from mobile endpoints pending vendor detail on exploitation indicators."
-      ],
-      "telegram_snippet": "\ud83d\udea8 CERT-In has warned a second time in a week about an Apple flaw, stating iPhones and iPads below iOS/iPadOS 27.3.1 are still at risk. Devices patched only to 27.3 under the December 21 advisory need a newer update \u2014 push 27.3.1 via MDM now."
+      "threat_actor": "",
+      "executive_summary": "The advisory covers iPhones and iPads running software older than iOS and iPadOS 27.3.1, which means devices updated only to version 27.3, the mark set in the agency\u2019s December 21 advisory, need a newer update",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "The advisory covers iPhones and iPads running software older than iOS and iPadOS 27.3.1, which means devices updated only to version 27.3, the mark set in the agency\u2019s December 21 advisory, need a newer update"
     },
     {
       "title": "India's 2027 digital trust push: DPDP Act, consent governance and stronger identity checks",
       "source": "ET CISO",
       "url": "https://ciso.economictimes.indiatimes.com/news/corporate/indias-2027-digital-trust-push-dpdp-act-consent-governance-and-stronger-identity-checks/137094807",
       "published_at": "2026-12-28T02:30:00+00:00",
-      "analysis": "ai",
+      "analysis": "basic",
       "threat_category": "Vulnerability / Advisory",
-      "severity": "LOW",
-      "severity_score": 3.0,
-      "target_sectors": [
-        "Financial Services",
-        "Banking",
-        "Insurance",
-        "Government",
-        "Enterprise"
-      ],
+      "severity": "MEDIUM",
+      "severity_score": null,
+      "target_sectors": [],
       "affected_vendors": [],
       "cve_ids": [],
-      "threat_actor": "Unknown / Unattributed",
-      "executive_summary": "No active intrusion or breach is reported; the development is a regulatory and governance shift in India, where consent management, data governance and auditability are becoming central to personal data processing ahead of the DPDP Act taking effect in 2027. The operational risk is compliance and identity-assurance related, with centralised CKYC 2.0 verification intended to reduce duplication, strengthen security and prevent fraud across banking, investment and insurance onboarding.",
-      "technical_breakdown": "The change centres on governance controls rather than exploitation: consent capture must move from a tick-box exercise to auditable, systemised consent records with traceable governance. CKYC 2.0 introduces centralised KYC verification to de-duplicate customer records and harden identity checks during onboarding, which concentrates sensitive identity data in a shared verification path.",
-      "actionable_mitigations": [
-        "Review and upgrade consent management platforms to capture, version, store and evidence user consent in an auditable form ahead of DPDP Act enforcement in 2027.",
-        "Map and inventory all personal data flows and processing activities to identify governance gaps, and formalise data protection accountability roles and audit trails.",
-        "Harden identity and KYC onboarding integrations with CKYC 2.0: enforce strong authentication and least-privilege access to centralised verification APIs, and log all identity lookups.",
-        "Monitor for anomalous or bulk KYC/identity verification requests and duplicate-record anomalies that may indicate fraudulent onboarding attempts.",
-        "Track regulatory guidance and align internal policies, retention schedules and breach notification procedures with DPDP Act requirements."
-      ],
-      "telegram_snippet": "India is tightening its digital trust stack: consent governance and auditability are now core to personal data processing, with the DPDP Act expected to take effect in 2027. CKYC 2.0 centralised verification aims to cut duplication and fraud in banking, investment and insurance onboarding \u2014 expect compliance and identity-assurance pressure on financial firms."
+      "threat_actor": "",
+      "executive_summary": "In 2026, consent became central to personal data processing, moving beyond a routine tick-box exercise. Businesses prioritised data governance, while CKYC 2.0 sought to simplify banking, investment and insurance onboarding.",
+      "technical_breakdown": "",
+      "actionable_mitigations": [],
+      "telegram_snippet": "In 2026, consent became central to personal data processing, moving beyond a routine tick-box exercise. Businesses prioritised data governance, while CKYC 2.0 sought to simplify banking, investment and insurance onboarding."
     }
   ]
 }
