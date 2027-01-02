@@ -1,5 +1,12 @@
 [
   {
+    "date": "2027-01-02",
+    "top_headline": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+    "total_incidents": 10,
+    "critical_threats": 2,
+    "overall_threat_level": "ELEVATED (LEVEL ORANGE)"
+  },
+  {
     "date": "2027-01-01",
     "top_headline": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
     "total_incidents": 10,
